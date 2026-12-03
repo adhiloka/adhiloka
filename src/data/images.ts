@@ -175,6 +175,8 @@ import lineSeafood from '../assets/images/line-seafood.jpg';
 import linePackaging from '../assets/images/line-packaging.jpg';
 import groupQuote from '../assets/images/group-quote.jpg';
 import aboutSea from '../assets/images/about-sea.jpg';
+import sustainSea from '../assets/images/sustain-sea.jpg';
+import sustainMaterials from '../assets/images/sustain-materials.jpg';
 import aboutPlastics from '../assets/images/about-plastics.jpg';
 import pkProducts from '../assets/images/pk-products.jpg';
 import pkGrades from '../assets/images/pk-grades.jpg';
@@ -426,6 +428,8 @@ import pmSealableCups from '../assets/images/pm-sealable-cups.jpg';
  *   line-seafood  lobster mutiara hidup di akuarium, close-up, keemasan (lini Fine Seafood, sejak 28 Nov 2026 malam; pemilik: lobster hidup close-up, bukan yang sudah dimasak; sebelumnya lobster tersaji)  [stock-photos/seafood/spiny-lobsters-aquarium-pexels-248455.jpg, Pexels License]
  *   line-packaging  roti dalam kemasan plastik bening, close-up, cahaya hangat keemasan (lini Packaging & Plastic Solutions, sejak 28 Nov 2026 malam; pemilik: cari yang lebih bagus; sebelumnya cling film di mangkuk)  [stock-photos/plastics-packaging/bread-rolls-clear-wrap-warm-pexels-15533810.jpg, Pexels License]
  *   group-quote  tangan chef menata hidangan di piring, nuansa krem hangat, tegak, tulisan di celemek dipotong (kutipan grup, sejak 28 Nov 2026 malam; sebelumnya perahu nelayan)  [stock-photos/group/chef-plating-warm-plate-pexels-28445970.jpg, Pexels License]
+ *   sustain-sea  ombak lembut di pasir keemasan saat senja, close-up (panel Sea akordeon keberlanjutan beranda, 3 Des 2026)  [stock-photos/group/golden-wave-on-sand-pexels-13416083.jpg, Pexels License]
+ *   sustain-materials  tangan menutup mangkuk dengan cling film di meja kayu, hangat (panel Materials akordeon keberlanjutan beranda, 3 Des 2026)  [stock-photos/plastics-packaging/hands-cling-film-bowl-pexels-7322628.jpg, Pexels License]
  *   about-sea  perahu kecil di air tenang di bawah langit senja (slider Who We Are)  [stock-photos/group/boats-calm-water-evening-pexels-33167436.jpg, Pexels License]
  *   about-plastics  stroberi dalam wadah plastik bening (slider Who We Are, sejak 28 Nov 2026; dulu biji plastik)  [stock-photos/plastics-packaging/strawberries-clear-plastic-punnets-pexels-175728.jpg, Pexels License]
  *   pk-products  krat plastik biru bertumpuk (banner Plastics & Packaging Products)  [stock-photos/plastics-packaging/blue-plastic-crates-pexels-24517725.jpg, Pexels License]
@@ -653,6 +657,8 @@ export const images = {
   'line-packaging': linePackaging,
   'group-quote': groupQuote,
   'about-sea': aboutSea,
+  'sustain-sea': sustainSea,
+  'sustain-materials': sustainMaterials,
   'about-plastics': aboutPlastics,
   'pk-products': pkProducts,
   'pk-grades': pkGrades,

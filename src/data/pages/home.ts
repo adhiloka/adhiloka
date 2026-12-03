@@ -58,35 +58,38 @@ export type Pillar = {
   alt: string;
 };
 
-/* Judul besar di panel yang terbuka. Sejak 18 Okt 2026 tiga pilar mengikuti
- * pola Nature / People / Communities Givaudan, tanpa angka target (disetujui
- * pemilik). */
-export const PILLAR_HEADLINE = ['Caring for', 'nature and', 'its people'];
+/* Judul besar di panel yang terbuka, tanpa angka target. 3 Des 2026
+ * (komentar pemilik: naskah dan foto hijau semua "kayak usaha pertanian",
+ * tidak nyambung dengan bisnis grup): tiga pilar = sumber daya tiga lini,
+ * Land (bahan alami), Sea (hasil laut), Materials (kemasan); foto hangat
+ * keemasan, bukan hutan atau sawah. Pola lama Nature / People / Communities
+ * (Givaudan, 18 Okt 2026) hanya cocok untuk lini bahan alami. */
+export const PILLAR_HEADLINE = ['Respect for', 'land, sea', 'and materials'];
 
 export const PILLARS: Pillar[] = [
   {
-    label: 'Nature',
-    stat: 'Respecting the land our ingredients come from',
+    label: 'Land',
+    stat: 'Natural ingredients harvested in season, with care for the land',
     cta: 'View Responsible Sourcing',
     href: '/sustainability/responsible-sourcing/',
-    image: 'rainforest-aerial',
-    alt: 'Rainforest seen from above',
+    image: 'spice-box',
+    alt: 'Wooden box of cinnamon, dried citrus, pink pepper and star anise',
   },
   {
-    label: 'People',
-    stat: 'Working side by side with our growers',
-    cta: 'View Progress for People',
-    href: '/sustainability/people/',
-    image: 'rice-planting',
-    alt: 'Planting rice by hand',
-  },
-  {
-    label: 'Communities',
-    stat: 'Lasting ties with the villages behind each harvest',
+    label: 'Sea',
+    stat: 'Seafood sourced with respect for the ocean and its seasons',
     cta: 'View Our Approach',
     href: '/sustainability/',
-    image: 'rice-terraces',
-    alt: 'Rice terraces seen from above',
+    image: 'sustain-sea',
+    alt: 'Gentle wave on golden sand at sunset',
+  },
+  {
+    label: 'Materials',
+    stat: 'Packaging that keeps food fresh and cuts waste',
+    cta: 'View Packaging & Plastic Solutions',
+    href: '/packaging-plastic-solutions/',
+    image: 'sustain-materials',
+    alt: 'Hands covering a bowl with cling film',
   },
 ];
 
