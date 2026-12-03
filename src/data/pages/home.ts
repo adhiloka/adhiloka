@@ -51,6 +51,8 @@ export type HeroSlide = {
 
 export type Pillar = {
   label: string;
+  /** Judul besar panel, satu elemen per baris. */
+  headline: string[];
   stat: string;
   cta: string;
   href: string;
@@ -65,12 +67,13 @@ export type Pillar = {
  * keemasan, bukan hutan atau sawah. Pola lama Nature / People / Communities
  * (Givaudan, 18 Okt 2026) hanya cocok untuk lini bahan alami. Naskah
  * diparafrase 3 Des 2026 (pemilik: lebih persuasif, luwes, ada hook):
- * judul satu kalimat niat ala pilar Robertet, tiap panel satu kalimat pendek. */
-export const PILLAR_HEADLINE = ['What we take,', 'we look after'];
+ * tiap panel satu kalimat pendek. Dipersingkat lagi hari itu; judul besar
+ * per panel (pemilik: "kok tiap slide judulnya sama"). */
 
 export const PILLARS: Pillar[] = [
   {
     label: 'Land',
+    headline: ['From', 'the land'],
     stat: 'Bought only when the plant is ready',
     cta: 'How We Source',
     href: '/sustainability/responsible-sourcing/',
@@ -79,6 +82,7 @@ export const PILLARS: Pillar[] = [
   },
   {
     label: 'Sea',
+    headline: ['From', 'the sea'],
     stat: 'Guided by the ocean’s seasons',
     cta: 'Our Approach',
     href: '/sustainability/',
@@ -87,6 +91,7 @@ export const PILLARS: Pillar[] = [
   },
   {
     label: 'Materials',
+    headline: ['For every', 'table'],
     stat: 'Fresh food, less waste',
     cta: 'Explore Our Packaging',
     href: '/packaging-plastic-solutions/',

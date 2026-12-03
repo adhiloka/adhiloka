@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { images } from '../../data/images';
-import { PILLARS, PILLAR_HEADLINE } from '../../data/pages/home';
+import { PILLARS } from '../../data/pages/home';
 
 /* Akordeon keberlanjutan ala `.sustainabilityCompWrap` adani.com: tiga panel
  * foto setinggi 92vh. Panel aktif melebar, dua lainnya menyempit jadi pita
@@ -27,7 +27,7 @@ import { PILLARS, PILLAR_HEADLINE } from '../../data/pages/home';
         </button>
         <div class="sa__content" data-acc-content>
           <p class="sa__headline">
-            {PILLAR_HEADLINE.map((l) => (
+            {p.headline.map((l) => (
               <span>{l}</span>
             ))}
           </p>
