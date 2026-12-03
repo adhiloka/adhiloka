@@ -53,3 +53,36 @@ export const specOf = (i: LineItem, key: string) => i.spec.find(([k]) => k === k
 /** Nama lokal item, hanya bila beda dari namanya (Lobster / Lobster tidak dicetak dua kali). */
 export const localOf = (i: { name: string; local?: string }) =>
   i.local && i.local.toLowerCase() !== i.name.toLowerCase() ? i.local : undefined;
+
+/* Facet laci Filters di katalog lini (pemilik 3 Des 2026: UI katalog lini sama
+ * dengan Ingredient Catalog). Nilainya diturunkan dari `spec`, jadi tidak ada
+ * data kedua yang bisa berbeda. Seafood: bentuk (Live/Dried). Plastik: bahan
+ * (laminasi berlapis = Laminate) dan pemakaian (Microwave/Freezer). */
+/** `sort`: pilihan diurut abjad (selain itu urut kemunculan). */
+export type LineFacet = { name: string; label: string; of: (i: LineItem) => string[]; sort?: boolean };
+
+const materialsOf = (i: LineItem) =>
+  (specOf(i, 'Material') ?? '')
+    .split(' · ')
+    .map((m) => m.replace(/\s*\(.*\)/, '').trim())
+    .map((m) => (m.includes('/') ? 'Laminate' : m))
+    .filter(Boolean);
+const yes = (v?: string) => !!v && /^(yes|short term)/i.test(v);
+
+export const LINE_FACETS: Record<LineKey, LineFacet[]> = {
+  seafood: [{ name: 'form', label: 'Form', of: (i) => [/^live/i.test(specOf(i, 'Form') ?? '') ? 'Live' : 'Dried'] }],
+  packaging: [
+    { name: 'material', label: 'Material', of: materialsOf, sort: true },
+    {
+      name: 'use',
+      label: 'Suitable for',
+      of: (i) => [...(yes(specOf(i, 'Microwave')) ? ['Microwave'] : []), ...(yes(specOf(i, 'Freezer')) ? ['Freezer'] : [])],
+    },
+  ],
+};
+
+/** Pilihan facet: semua nilai yang dipakai item. */
+export const facetOptions = (line: LineKey, f: LineFacet) => {
+  const all = [...new Set((LINE_CATALOG[line].items as readonly LineItem[]).flatMap(f.of))];
+  return f.sort ? all.sort((a, b) => a.localeCompare(b)) : all;
+};

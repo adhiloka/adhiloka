@@ -17,9 +17,13 @@
  *    2026); jenis produk dan keluarga di laci tetap centang ganda.
  *  - Tidak ada hitungan di mana pun (koreksi pemilik berulang).
  *  - Supaya tidak berkedip: tanpa animasi fade, kartu hanya dipindah di DOM
- *    saat urutan berubah, dan fx:refresh (ScrollSmoother) didebounce. */
+ *    saat urutan berubah, dan fx:refresh (ScrollSmoother) didebounce.
+ *  - Dipakai juga katalog lini Fine Seafood dan Packaging & Plastic Solutions
+ *    (LineCatalog, pemilik 3 Des 2026): kartu tanpa `[data-hit]` dicocokkan
+ *    langsung dengan teksnya, saran cukup satu kelompok. Facet tingkat kartu
+ *    dibaca dari `data-facets` di root; ALIAS hanya bila root `data-alias`. */
 
-const FACETS = ['family', 'scent'] as const;
+const DEFAULT_FACETS = ['family', 'scent'];
 const HIT_MAX = 3;
 const SUG_ING = 4;
 const SUG_PROD = 6;
@@ -82,9 +86,9 @@ const norm = (s: string) =>
     .replace(/[.]/g, '')
     .replace(/[^a-z0-9%]+/g, ' ')
     .trim();
-const tokensOf = (raw: string) => {
+const tokensOf = (raw: string, alias = true) => {
   let s = norm(raw);
-  for (const [re, to] of ALIAS) s = s.replace(re, to);
+  if (alias) for (const [re, to] of ALIAS) s = s.replace(re, to);
   return s.split(' ').filter(Boolean);
 };
 /** Tiap kata dicocokkan dari awal kata: "propylene" tidak menangkap
@@ -99,6 +103,8 @@ export function initCatalog() {
   const root = document.querySelector<HTMLElement>('[data-catalog]:not([data-ready])');
   if (!root) return;
   root.dataset.ready = '';
+  const FACETS = root.dataset.facets ? root.dataset.facets.split(' ') : DEFAULT_FACETS;
+  const useAlias = root.hasAttribute('data-alias');
 
   const form = root.querySelector<HTMLFormElement>('[data-cat-form]')!;
   const drawer = root.querySelector<HTMLDialogElement>('[data-cat-drawer]')!;
@@ -110,15 +116,15 @@ export function initCatalog() {
   const find = root.querySelector<HTMLElement>('[data-find]')!;
   const sug = root.querySelector<HTMLElement>('[data-suggest]')!;
   const sugIng = sug.querySelector<HTMLElement>('[data-sug-ing]')!;
-  const sugProd = sug.querySelector<HTMLElement>('[data-sug-prod]')!;
+  const sugProd = sug.querySelector<HTMLElement>('[data-sug-prod]');
   const sugIngWrap = sug.querySelector<HTMLElement>('[data-sug-ing-wrap]')!;
-  const sugProdWrap = sug.querySelector<HTMLElement>('[data-sug-prod-wrap]')!;
+  const sugProdWrap = sug.querySelector<HTMLElement>('[data-sug-prod-wrap]');
   const cards = [...grid.children] as HTMLElement[];
   const q = form.elements.namedItem('q') as HTMLInputElement;
   const sort = form.elements.namedItem('sort') as HTMLSelectElement;
   // Kotak centang laci + radio wangi; radio "All" bernilai kosong.
   const boxes = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]')];
-  const drawerBoxes = boxes.filter((b) => b.name !== 'scent');
+  const drawerBoxes = boxes.filter((b) => b.type !== 'radio');
 
   const checked = () => boxes.filter((b) => b.checked && b.value);
   const wanted = (facet: string) => checked().filter((b) => b.name === facet).map((b) => b.value);
@@ -203,15 +209,22 @@ export function initCatalog() {
   };
 
   const apply = () => {
-    const tokens = tokensOf(q.value);
-    const narrowing = tokens.length > 0 || wanted('type').length > 0;
+    const toks = tokensOf(q.value, useAlias);
+    const narrowing = toks.length > 0 || wanted('type').length > 0;
     let shown = 0;
     cards.forEach((card) => {
       const hits = [...card.querySelectorAll<HTMLElement>('[data-hit]')];
-      const box = card.querySelector<HTMLElement>('[data-hits]')!;
-      const more = card.querySelector<HTMLElement>('[data-hits-more]')!;
+      const box = card.querySelector<HTMLElement>('[data-hits]');
+      const more = card.querySelector<HTMLElement>('[data-hits-more]');
+      // Kartu tanpa kode (katalog lini): cocokkan teks kartunya sendiri.
+      if (!box || !more) {
+        const show = facetOk(card, FACETS) && textOk(card, toks);
+        if (card.hidden === show) card.hidden = !show;
+        if (show) shown++;
+        return;
+      }
       const matched = facetOk(card, FACETS)
-        ? hits.filter((h) => textOk(h, tokens) && (!wanted('type').length || wanted('type').includes(h.dataset.type ?? '')))
+        ? hits.filter((h) => textOk(h, toks) && (!wanted('type').length || wanted('type').includes(h.dataset.type ?? '')))
         : [];
       const show = matched.length > 0;
       if (card.hidden === show) card.hidden = !show;
@@ -248,7 +261,7 @@ export function initCatalog() {
     sugLinks[i]?.scrollIntoView({ block: 'nearest' });
   };
   const suggest = () => {
-    const tokens = tokensOf(q.value);
+    const tokens = tokensOf(q.value, useAlias);
     if (!tokens.length || norm(q.value).length < 2) return closeSug();
     // Bahan: namanya cocok dulu, lalu bahan yang punya kode cocok.
     const byName = cards.filter((c) => textOk(c, tokens));
@@ -263,19 +276,21 @@ export function initCatalog() {
       .slice(0, SUG_PROD);
     sugIng.innerHTML = ings
       .map((c) => {
-        const a = c.querySelector<HTMLAnchorElement>('.mat__link')!;
+        const a = c.querySelector<HTMLAnchorElement>('[data-card-link]')!;
         // Kandidat srcset terkecil (400w), bukan src ukuran asli.
         const el = c.querySelector('img');
         const img = el?.getAttribute('srcset')?.split(',')[0]?.trim().split(' ')[0] || el?.getAttribute('src');
-        const latin = c.querySelector('.mat__latin')?.textContent ?? '';
-        return `<li><a href="${a.getAttribute('href')}">${img ? `<img class="sug__img" src="${esc(img)}" alt="" loading="lazy">` : '<span class="sug__img"></span>'}<span><span class="sug__name">${esc(c.dataset.name ?? '')}</span><span class="sug__latin">${esc(latin)}</span></span></a></li>`;
+        const subEl = c.querySelector<HTMLElement>('[data-card-sub]');
+        const sub = subEl?.textContent ?? '';
+        const subCls = subEl?.dataset.cardSub === 'latin' ? 'sug__latin' : 'sug__sub';
+        return `<li><a href="${a.getAttribute('href')}">${img ? `<img class="sug__img" src="${esc(img)}" alt="" loading="lazy">` : '<span class="sug__img"></span>'}<span><span class="sug__name">${esc(c.dataset.name ?? '')}</span>${sub ? `<span class="${subCls}">${esc(sub)}</span>` : ''}</span></a></li>`;
       })
       .join('');
-    sugProd.innerHTML = prods
+    if (sugProd) sugProd.innerHTML = prods
       .map((h) => `<li><a href="${h.querySelector('a')!.getAttribute('href')}"><span class="sug__code">${esc(h.dataset.code ?? '')}</span><span class="sug__name">${esc(h.dataset.name ?? '')}</span></a></li>`)
       .join('');
     sugIngWrap.hidden = !ings.length;
-    sugProdWrap.hidden = !prods.length;
+    if (sugProdWrap) sugProdWrap.hidden = !prods.length;
     sugLinks = [...sug.querySelectorAll<HTMLAnchorElement>('a')];
     sugLinks.forEach((a) => a.setAttribute('tabindex', '-1'));
     active = -1;

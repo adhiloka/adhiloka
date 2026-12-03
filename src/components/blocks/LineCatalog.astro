@@ -1,68 +1,159 @@
 ---
 import { Image } from 'astro:assets';
 import { images } from '../../data/images';
-import { LINE_CATALOG, lineItemHref, localOf, specOf, type LineItem, type LineKey } from '../../data/line-products';
+import { LINE_CATALOG, LINE_FACETS, facetOptions, lineItemHref, localOf, specOf, type LineItem, type LineKey } from '../../data/line-products';
 import ComparePick from './ComparePick.astro';
 import CompareBar from './CompareBar.astro';
+import '../../styles/catalog-bar.css';
 
 /* Katalog lini di halaman lini (#catalog).
  * 28 Nov 2026 (pemilik): bentuknya sama dengan Ingredient Catalog dan tanpa
- * kode produk. Kotak cari bulat, tab kategori pilihan tunggal bergaris bawah
- * gradien, kartu berfoto 3 kolom yang seluruhnya satu tautan: nama, nama
- * ilmiah (seafood) atau nama Indonesia (plastik), baris hijau kapital (nama
- * lokal / bahan), lalu dua baris deskripsi. Plastik punya kotak "Compare" dan
- * tabel perbandingan. Tanpa hitungan, tanpa "Discover →", tanpa fade saat
- * menyaring. `?cat=` memilih tab. */
+ * kode produk. 3 Des 2026 (pemilik): UI-nya disamakan penuh dengan Ingredient
+ * Catalog: bilah cari dengan saran langsung, tombol Filters (laci facet dari
+ * LINE_FACETS), urutan, tab kategori pilihan tunggal, tag filter aktif. Gaya
+ * bilah bersama di styles/catalog-bar.css, logika di scripts/catalog-filter.ts
+ * (sama dengan katalog bahan). Kartu berfoto 3 kolom yang seluruhnya satu
+ * tautan: nama, nama ilmiah (seafood) atau nama Indonesia (plastik), baris
+ * hijau kapital (nama lokal / bahan), lalu dua baris deskripsi. Plastik punya
+ * kotak "Compare" dan tabel perbandingan. Tanpa hitungan, tanpa "Discover →",
+ * tanpa fade saat menyaring. `?cat=` memilih tab. */
 interface Props {
   line: LineKey;
 }
 const { line } = Astro.props;
 const { categories, compare } = LINE_CATALOG[line];
 const items = LINE_CATALOG[line].items as readonly LineItem[];
-const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-const haystack = (i: LineItem) => norm([i.name, i.local, i.latin, i.note, ...i.spec.map((s) => s[1])].join(' '));
+const facets = LINE_FACETS[line].map((f) => ({ ...f, options: facetOptions(line, f) }));
+/** Pasangan `norm` di scripts/catalog-filter.ts. */
+const norm = (s: string) =>
+  s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.]/g, '').replace(/[^a-z0-9%]+/g, ' ').trim();
+const haystack = (i: LineItem) =>
+  norm([i.name, i.local, i.latin, i.note, categories.find((c) => c.key === i.category)?.label, ...i.spec.map((s) => s[1])].join(' '));
 const sub = (i: LineItem) => (line === 'seafood' ? i.latin : localOf(i));
 const tag = (i: LineItem) => (line === 'seafood' ? localOf(i) : specOf(i, 'Material'));
+const sugId = `${line}-suggest`;
+const drawerId = `${line}-drawer`;
 ---
 
-<section class="sec lc" id="catalog" data-line-catalog data-compare-root={compare ? line : undefined}>
+<section
+  class="sec lc"
+  id="catalog"
+  data-catalog
+  data-facets={['cat', ...facets.map((f) => f.name)].join(' ')}
+  data-compare-root={compare ? line : undefined}
+>
   <div class="wrap">
-    <div class="lc__head">
-      <h2 class="h2" data-anim="title">Catalog</h2>
-      <label class="lc__search">
-        <span class="sr-only">Search</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
-        <input type="search" name="q" placeholder="Search" autocomplete="off" />
-      </label>
-    </div>
+    <h2 class="h2 lc__title" data-anim="title">Catalog</h2>
 
-    <div class="lc__tabs" role="radiogroup" aria-label="Category">
-      <label class="stab">
-        <input type="radio" name={`cat-${line}`} value="" checked />
-        <span>All</span>
-      </label>
-      {
-        categories.map((c) => (
-          <label class="stab">
-            <input type="radio" name={`cat-${line}`} value={c.key} />
-            <span>{c.label}</span>
+    <form class="cat__form" data-cat-form role="search" aria-label="Search the catalog">
+      <div class="cat__bar">
+        <div class="cat__find" data-find>
+          <label class="cat__search">
+            <span class="sr-only">Search</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <input
+              type="search"
+              name="q"
+              placeholder="Search"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls={sugId}
+              aria-expanded="false"
+            />
           </label>
-        ))
-      }
-    </div>
+          <div class="sug" id={sugId} data-suggest hidden>
+            <div class="sug__grp" data-sug-ing-wrap>
+              <p class="sug__h">Products</p>
+              <ul data-sug-ing></ul>
+            </div>
+          </div>
+        </div>
+        <button class="cat__all" type="button" data-cat-open aria-haspopup="dialog" aria-controls={drawerId}>
+          <svg viewBox="0 0 18 14" width="17" height="13" aria-hidden="true"><path d="M1 3h16M1 11h16" stroke="currentColor" stroke-width="1.4"></path><circle cx="6" cy="3" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="11" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"></circle></svg>
+          Filters
+          <span class="cat__dot" data-cat-badge hidden></span>
+        </button>
+        <label class="cat__sort">
+          <span class="sr-only">Sort by</span>
+          <select name="sort">
+            <option value="">Relevance</option>
+            <option value="az">Name A–Z</option>
+            <option value="za">Name Z–A</option>
+          </select>
+        </label>
+      </div>
 
-    <ul class="lc__grid">
+      <div class="cat__tabs" role="radiogroup" aria-label="Category">
+        <label class="stab">
+          <input type="radio" name="cat" value="" checked />
+          <span>All</span>
+        </label>
+        {
+          categories.map((c) => (
+            <label class="stab">
+              <input type="radio" name="cat" value={c.key} />
+              <span>{c.label}</span>
+            </label>
+          ))
+        }
+      </div>
+
+      <dialog class="cat__drawer" id={drawerId} data-cat-drawer aria-labelledby={`${drawerId}-title`}>
+        <div class="drw">
+          <div class="drw__head">
+            <h2 class="drw__title" id={`${drawerId}-title`}>Filters</h2>
+            <button type="button" class="drw__x" data-cat-close aria-label="Close filters">
+              <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="m1 1 12 12M13 1 1 13" stroke="currentColor" stroke-width="1.5"></path></svg>
+            </button>
+          </div>
+          <div class="drw__body">
+            {
+              facets.map((f) => (
+                <details class="fct" open>
+                  <summary class="fct__head">{f.label}</summary>
+                  <fieldset class="fct__list">
+                    <legend class="sr-only">{f.label}</legend>
+                    {f.options.map((o) => (
+                      <label class="fct__opt">
+                        <input type="checkbox" name={f.name} value={o} data-label={o} />
+                        <span>{o}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                </details>
+              ))
+            }
+          </div>
+          <div class="drw__foot">
+            <button type="button" class="drw__reset" data-cat-reset>Clear all</button>
+            <button type="submit" class="drw__show">Show results</button>
+          </div>
+        </div>
+      </dialog>
+    </form>
+
+    <ul class="cat__tags" data-cat-tags aria-label="Active filters" hidden></ul>
+
+    <ul class="lc__grid" data-filter-grid>
       {
-        items.map((i) => (
-          <li class="lc__card" data-cat={i.category} data-text={haystack(i)}>
+        items.map((i, n) => (
+          <li
+            class="lc__card"
+            data-order={n}
+            data-name={i.name}
+            data-cat={i.category}
+            data-text={haystack(i)}
+            {...Object.fromEntries(facets.map((f) => [`data-${f.name}`, f.of(i).join('|')]))}
+          >
             <div class="lc__media cover">
               <Image quality={70} src={images[i.image]} alt={i.alt} widths={[400, 720]} sizes="(max-width: 640px) 100vw, (max-width: 1026px) 46vw, 30vw" loading="lazy" />
             </div>
             <div class="lc__body">
               <h3 class="lc__name">
-                <a class="lc__link" href={lineItemHref(i)}>{i.name}</a>
+                <a class="lc__link" data-card-link href={lineItemHref(i)}>{i.name}</a>
               </h3>
-              {sub(i) && <p class:list={['lc__sub', { 'is-latin': line === 'seafood' }]}>{sub(i)}</p>}
+              {sub(i) && <p class:list={['lc__sub', { 'is-latin': line === 'seafood' }]} data-card-sub={line === 'seafood' ? 'latin' : 'local'}>{sub(i)}</p>}
               {tag(i) && <p class="lc__tag">{tag(i)}</p>}
               <p class="lc__desc">{i.note}</p>
               {compare && <ComparePick id={i.slug} name={i.name} />}
@@ -71,7 +162,7 @@ const tag = (i: LineItem) => (line === 'seafood' ? localOf(i) : specOf(i, 'Mater
         ))
       }
     </ul>
-    <p class="lc__empty" hidden>Nothing matches your search.</p>
+    <p class="cat__empty" data-cat-empty hidden>Nothing matches your search.</p>
   </div>
 
   {
@@ -86,118 +177,14 @@ const tag = (i: LineItem) => (line === 'seafood' ? localOf(i) : specOf(i, 'Mater
 </section>
 
 <script>
+  import { initCatalog } from '../../scripts/catalog-filter';
   import { initCompare } from '../../scripts/compare';
-  /* Tab kategori + kotak cari. Kartu tampil bila kategorinya cocok dan semua
-     kata pencarian ada di teksnya (nama, nama Indonesia, nama ilmiah, isi
-     spesifikasi). ?cat= memilih tab awal dan diperbarui tanpa memuat ulang. */
-  const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  document.querySelectorAll<HTMLElement>('[data-line-catalog]').forEach((root) => {
-    const radios = [...root.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
-    const search = root.querySelector<HTMLInputElement>('input[type="search"]')!;
-    const cards = [...root.querySelectorAll<HTMLElement>('[data-cat]')];
-    const empty = root.querySelector<HTMLElement>('.lc__empty')!;
-    const apply = () => {
-      const cat = radios.find((r) => r.checked)?.value ?? '';
-      const words = norm(search.value).trim().split(/\s+/).filter(Boolean);
-      let shown = 0;
-      cards.forEach((c) => {
-        const on = (!cat || c.dataset.cat === cat) && words.every((w) => c.dataset.text!.includes(w));
-        c.hidden = !on;
-        if (on) shown++;
-      });
-      empty.hidden = shown > 0;
-      window.dispatchEvent(new CustomEvent('fx:refresh'));
-    };
-    const initial = new URLSearchParams(location.search).get('cat') ?? '';
-    const start = radios.find((r) => r.value === initial);
-    if (start) start.checked = true;
-    apply();
-    radios.forEach((r) =>
-      r.addEventListener('change', () => {
-        apply();
-        const url = new URL(location.href);
-        if (r.value) url.searchParams.set('cat', r.value);
-        else url.searchParams.delete('cat');
-        history.replaceState(null, '', url);
-      }),
-    );
-    search.addEventListener('input', apply);
-  });
+  initCatalog();
   initCompare();
 </script>
 
 <style>
-  .lc__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 40px;
-    flex-wrap: wrap;
-  }
-  .lc__search {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: min(100%, 380px);
-    height: 52px;
-    padding: 0 22px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--ink-muted);
-    transition: border-color var(--t-fast) var(--ease-std);
-  }
-  .lc__search:hover { border-color: var(--ink-muted); }
-  .lc__search:focus-within { border-color: var(--ink); }
-  .lc__search input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: calc(16px * var(--fs));
-    color: var(--ink);
-    outline: 0;
-  }
-
-  .lc__tabs {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-top: 32px;
-    border-bottom: 1px solid var(--line);
-    scrollbar-width: none;
-  }
-  .lc__tabs::-webkit-scrollbar { display: none; }
-  .stab { position: relative; flex: none; cursor: pointer; }
-  .stab input { position: absolute; opacity: 0; pointer-events: none; }
-  .stab span {
-    position: relative;
-    display: block;
-    padding: 10px 14px 12px;
-    font-size: calc(16px * var(--fs));
-    font-weight: 440;
-    line-height: 1.2;
-    color: var(--ink-muted);
-    white-space: nowrap;
-    transition: color var(--t) var(--ease-std);
-  }
-  .stab span::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 3px;
-    background: var(--grad-bar);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s var(--ease-out);
-  }
-  .stab:hover span,
-  .stab input:checked + span { color: var(--ink); }
-  .stab input:checked + span::after { transform: none; }
-  .stab input:focus-visible + span { outline: 2px solid var(--brand-green-light); outline-offset: -2px; }
+  .lc__title { margin-bottom: 32px; }
 
   /* Kartu: takaran sama dengan kartu Ingredient Catalog (.mat). */
   .lc__grid {
@@ -252,13 +239,9 @@ const tag = (i: LineItem) => (line === 'seafood' ? localOf(i) : specOf(i, 'Mater
     font-size: calc(15px * var(--fs));
     line-height: 1.55;
   }
-  .lc__empty { margin-top: 32px; font-size: calc(16px * var(--fs)); color: var(--ink-muted); }
 
   @media (max-width: 1026px) {
     .lc__grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 767px) {
-    .lc__tabs { margin-inline: -5.56vw; padding-inline: 5.56vw; }
   }
   @media (max-width: 640px) {
     .lc__grid { grid-template-columns: 1fr; }
