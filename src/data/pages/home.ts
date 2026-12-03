@@ -66,12 +66,12 @@ export type Pillar = {
  * (Givaudan, 18 Okt 2026) hanya cocok untuk lini bahan alami. Naskah
  * diparafrase 3 Des 2026 (pemilik: lebih persuasif, luwes, ada hook):
  * judul satu kalimat niat ala pilar Robertet, tiap panel satu kalimat pendek. */
-export const PILLAR_HEADLINE = ['What we take', 'from nature,', 'we look after'];
+export const PILLAR_HEADLINE = ['What we take,', 'we look after'];
 
 export const PILLARS: Pillar[] = [
   {
     label: 'Land',
-    stat: 'We buy when the plant is ready, not when the market says so',
+    stat: 'Bought only when the plant is ready',
     cta: 'How We Source',
     href: '/sustainability/responsible-sourcing/',
     image: 'spice-box',
@@ -79,7 +79,7 @@ export const PILLARS: Pillar[] = [
   },
   {
     label: 'Sea',
-    stat: 'The ocean keeps its own calendar, and we buy by it',
+    stat: 'Guided by the ocean’s seasons',
     cta: 'Our Approach',
     href: '/sustainability/',
     image: 'sustain-sea',
@@ -87,7 +87,7 @@ export const PILLARS: Pillar[] = [
   },
   {
     label: 'Materials',
-    stat: 'Food that stays fresh is food nobody throws away',
+    stat: 'Fresh food, less waste',
     cta: 'Explore Our Packaging',
     href: '/packaging-plastic-solutions/',
     image: 'sustain-materials',
