@@ -63,30 +63,32 @@ export type Pillar = {
  * tidak nyambung dengan bisnis grup): tiga pilar = sumber daya tiga lini,
  * Land (bahan alami), Sea (hasil laut), Materials (kemasan); foto hangat
  * keemasan, bukan hutan atau sawah. Pola lama Nature / People / Communities
- * (Givaudan, 18 Okt 2026) hanya cocok untuk lini bahan alami. */
-export const PILLAR_HEADLINE = ['Respect for', 'land, sea', 'and materials'];
+ * (Givaudan, 18 Okt 2026) hanya cocok untuk lini bahan alami. Naskah
+ * diparafrase 3 Des 2026 (pemilik: lebih persuasif, luwes, ada hook):
+ * judul satu kalimat niat ala pilar Robertet, tiap panel satu kalimat pendek. */
+export const PILLAR_HEADLINE = ['What we take', 'from nature,', 'we look after'];
 
 export const PILLARS: Pillar[] = [
   {
     label: 'Land',
-    stat: 'Natural ingredients harvested in season, with care for the land',
-    cta: 'View Responsible Sourcing',
+    stat: 'We buy when the plant is ready, not when the market says so',
+    cta: 'How We Source',
     href: '/sustainability/responsible-sourcing/',
     image: 'spice-box',
     alt: 'Wooden box of cinnamon, dried citrus, pink pepper and star anise',
   },
   {
     label: 'Sea',
-    stat: 'Seafood sourced with respect for the ocean and its seasons',
-    cta: 'View Our Approach',
+    stat: 'The ocean keeps its own calendar, and we buy by it',
+    cta: 'Our Approach',
     href: '/sustainability/',
     image: 'sustain-sea',
     alt: 'Gentle wave on golden sand at sunset',
   },
   {
     label: 'Materials',
-    stat: 'Packaging that keeps food fresh and cuts waste',
-    cta: 'View Packaging & Plastic Solutions',
+    stat: 'Food that stays fresh is food nobody throws away',
+    cta: 'Explore Our Packaging',
     href: '/packaging-plastic-solutions/',
     image: 'sustain-materials',
     alt: 'Hands covering a bowl with cling film',
