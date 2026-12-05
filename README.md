@@ -29,8 +29,9 @@ bilah sub-menu tiap lini: `src/data/businesses.ts`.
 | `/` | **Beranda grup**: hero empat slide (We Are Adhiloka, tiga lini; `GROUP_HERO_SLIDES`) · kutipan grup (`GROUP_QUOTE`) · Our Businesses **tanpa tab** (`GROUP_PANES`: empat tile 2 x 2 + foto besar berchip, 28 Nov 2026) · keberlanjutan · berita · Join Us |
 | `/our-businesses/` | Banner · pembuka · satu blok Feature per lini (pola adani.com/businesses). `/about/our-business/` dialihkan ke sini (halamannya diparkir jadi `_our-business.astro`) |
 | `/natural-ingredients-perfumery/` | Sub-halaman lini ringkas: banner · pembuka + satu tombol · dua kartu (Ingredients, Perfumery). Tanpa bilah sub-menu lini (`BusinessSubnav` tidak dipakai): remah banner + kartu, pola adani.com/businesses/materials |
-| `/fine-seafood/` · `/packaging-plastic-solutions/` | Banner · pembuka + Request a Quotation · **katalog** (`LineCatalog`, `#catalog`) berbentuk Ingredient Catalog, **tanpa kode produk** (28 Nov 2026): cari, tab kategori (`?cat=`; seafood = kelompok spesies), kartu berfoto 3 kolom. Plastik: kotak Compare + tabel perbandingan (`CompareBar`) |
-| `/fine-seafood/<spesies>/` · `/packaging-plastic-solutions/<item>/` | Halaman item (`LineItemPage`): kepala berwarna lini, strip fakta, Overview/Uses + Storage & packing, **Specification** (tabel), Samples & Quotations, slider item lain |
+| `/fine-seafood/` | Banner · pembuka + Request a Quotation · **katalog** (`LineCatalog`, `#catalog`) berbentuk Ingredient Catalog, **tanpa kode produk** (28 Nov 2026): cari, tab kategori (`?cat=` = kelompok spesies), kartu berfoto 3 kolom |
+| `/packaging-plastic-solutions/` | Banner · pembuka + Request a Quotation · **tujuh produk umum berderet** (`#products`, blok `Feature` berselang kiri-kanan, pola karyagroup.co.id/products; 5 Des 2026): foto plastik, satu kalimat, daftar varian (`types`), Discover More ke halaman produk. Tanpa cari, filter, kategori, atau tabel perbandingan |
+| `/fine-seafood/<spesies>/` · `/packaging-plastic-solutions/<produk>/` | Halaman item (`LineItemPage`): kepala berwarna lini, strip fakta, Overview/Uses + Storage & packing, **Specification** (tabel), Samples & Quotations, slider item lain |
 Nama lini sejak 28 Nov 2026 = baris kecil slide hero beranda: **Natural Ingredients & Perfumery**
 (`/natural-ingredients-perfumery/`), **Fine Seafood** (`/fine-seafood/`), **Packaging & Plastic Solutions** (`/packaging-plastic-solutions/`);
 slug ikut nama sejak 28 Nov 2026 malam, alamat lama dialihkan di `public/_redirects` (keputusan `decisions/2026-11-28 Line catalogs without product codes.md`; sebelumnya
@@ -40,7 +41,7 @@ How We Work dihapus dari About dan Perfumery; Working With Us diparkir (`_workin
 Hub Ingredients memuat empat anaknya (Natural Ingredients, Catalog, Map, Technology) sebagai kartu 2 x 2.
 Kunci internal di kode tetap `naturals`, `seafood`, `packaging`.
 
-- Data katalog: `src/data/seafood.ts` (satu item per spesies), `src/data/packaging.ts` (susunan pabrik kemasan Jepang, `PACKAGING_COMPARE`), tipe dan helper di `line-products.ts`. Tanpa kode produk di situs (28 Nov 2026).
+- Data katalog: `src/data/seafood.ts` (satu item per spesies), `src/data/packaging.ts` (tujuh produk umum sejak 5 Des 2026: Garbage Bags, T-Shirt Bags, Kitchen Bags, Food Bags & Pouches, Food Containers, Cups & Lids, Wraps & Films; alamat 14 item lama dialihkan di `public/_redirects`), tipe dan helper di `line-products.ts`. Tanpa kode produk di situs (28 Nov 2026).
 - Tabel perbandingan Ingredient Catalog dan plastik: `ComparePick`, `CompareBar`, `scripts/compare.ts`.
 - Formulir kontak: Netlify Forms (`enquiry`, notifikasi ke info@adhiloka.com), tanpa analytics (Plausible dibatalkan pemilik 28 Nov 2026; Google Search Console untuk data pencarian), header cache `public/_headers`, alt gambar `data/alt.ts`.
 - Menu atas: About Us · Our Businesses · Sustainability · Media · Connect. Perfumery dan Ingredients tidak di header; dicapai dari kartu halaman Fragrance dan remah banner (bilah sub-menu lini dilepas 27 Nov 2026).
