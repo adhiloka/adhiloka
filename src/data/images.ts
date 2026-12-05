@@ -227,6 +227,10 @@ import pmTakeawayContainers from '../assets/images/pm-takeaway-containers.jpg';
 import pmClearContainers from '../assets/images/pm-clear-containers.jpg';
 import pmSauceCups from '../assets/images/pm-sauce-cups.jpg';
 import pmSealableCups from '../assets/images/pm-sealable-cups.jpg';
+import pmTshirtBags from '../assets/images/pm-tshirt-bags.jpg';
+import pmFoodBags from '../assets/images/pm-food-bags.jpg';
+import pmFoodContainers from '../assets/images/pm-food-containers.jpg';
+import pmWraps from '../assets/images/pm-wraps.jpg';
 
 /* Satu-satunya tempat berkas gambar dipetakan ke kunci yang dipakai data.
  *
@@ -426,7 +430,7 @@ import pmSealableCups from '../assets/images/pm-sealable-cups.jpg';
  * 26 Nov 2026, situs grup (lini Seafood dan Plastics & Packaging), semua Pexels License.
  *   biz-overview  kapal kontainer di laut saat senja (Our Businesses)  [stock-photos/group/container-ship-sunset-pexels-14392678.jpg, Pexels License]
  *   line-seafood  lobster mutiara hidup di akuarium, close-up, keemasan (lini Fine Seafood, sejak 28 Nov 2026 malam; pemilik: lobster hidup close-up, bukan yang sudah dimasak; sebelumnya lobster tersaji)  [stock-photos/seafood/spiny-lobsters-aquarium-pexels-248455.jpg, Pexels License]
- *   line-packaging  roti dalam kemasan plastik bening, close-up, cahaya hangat keemasan (lini Packaging & Plastic Solutions, sejak 28 Nov 2026 malam; pemilik: cari yang lebih bagus; sebelumnya cling film di mangkuk)  [stock-photos/plastics-packaging/bread-rolls-clear-wrap-warm-pexels-15533810.jpg, Pexels License]
+ *   line-packaging  deretan gelas plastik bening di meja, tirai keemasan di belakang (lini Packaging & Plastic Solutions, sejak 5 Des 2026; pemilik: foto harus jelas plastik seperti karyagroup.co.id, roti ditolak)  [stock-photos/plastics-packaging/clear-disposable-cups-pexels-7829819.jpg, Pexels License]
  *   group-quote  tangan chef menata hidangan di piring, nuansa krem hangat, tegak, tulisan di celemek dipotong (kutipan grup, sejak 28 Nov 2026 malam; sebelumnya perahu nelayan)  [stock-photos/group/chef-plating-warm-plate-pexels-28445970.jpg, Pexels License]
  *   sustain-sea  ombak lembut di pasir keemasan saat senja, close-up (panel Sea akordeon keberlanjutan beranda, 3 Des 2026)  [stock-photos/group/golden-wave-on-sand-pexels-13416083.jpg, Pexels License]
  *   sustain-materials  tangan menutup mangkuk dengan cling film di meja kayu, hangat (panel Materials akordeon keberlanjutan beranda, 3 Des 2026)  [stock-photos/plastics-packaging/hands-cling-film-bowl-pexels-7322628.jpg, Pexels License]
@@ -484,6 +488,10 @@ import pmSealableCups from '../assets/images/pm-sealable-cups.jpg';
  *   pm-clear-containers  dua donat dalam mika engsel bening (Clear Containers)  [stock-photos/plastics-packaging/donuts-clear-hinged-container-pexels-1028431.jpg, Pexels License]
  *   pm-sauce-cups  tangan memegang cup saus kecil, dipotong mendatar (Sauce Cups)  [stock-photos/plastics-packaging/hands-sauce-portion-cups-pexels-5056828.jpg, Pexels License]
  *   pm-sealable-cups  tiga gelas bubble tea bersegel di meja (Sealable Cups)  [stock-photos/plastics-packaging/three-bubble-tea-sealed-cups-pexels-12666797.jpg, Pexels License]
+ *   pm-tshirt-bags  tangan memegang kantong kresek kuning di latar putih (T-Shirt Bags)  [stock-photos/plastics-packaging/yellow-tshirt-bag-white-pexels-9902698.jpg, Pexels License]
+ *   pm-food-bags  deretan plastik klip berisi camilan dan buah di latar putih (Food Bags & Pouches)  [stock-photos/plastics-packaging/snacks-zipper-bags-flatlay-pexels-10361128.jpg, Pexels License]
+ *   pm-food-containers  wadah takeaway engsel hitam terbuka di latar putih (Food Containers)  [stock-photos/plastics-packaging/black-takeaway-clamshell-white-pexels-38215430.jpg, Pexels License]
+ *   pm-wraps  tangan membuka plastik wrap dari nampan adonan di dapur (Wraps & Films)  [stock-photos/plastics-packaging/chef-plastic-wrap-dough-pexels-32293383.jpg, Pexels License]
  */
 export const images = {
   'hero-still-hall': heroStillHall,
@@ -706,6 +714,10 @@ export const images = {
   'pm-clear-containers': pmClearContainers,
   'pm-sauce-cups': pmSauceCups,
   'pm-sealable-cups': pmSealableCups,
+  'pm-tshirt-bags': pmTshirtBags,
+  'pm-food-bags': pmFoodBags,
+  'pm-food-containers': pmFoodContainers,
+  'pm-wraps': pmWraps,
 } satisfies Record<string, ImageMetadata>;
 
 export type ImageKey = keyof typeof images;

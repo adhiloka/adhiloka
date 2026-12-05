@@ -82,7 +82,7 @@ export const BUSINESSES: Business[] = [
     href: '/packaging-plastic-solutions/',
     paths: ['/packaging-plastic-solutions/'],
     image: 'line-packaging',
-    alt: 'Bread rolls packed in clear plastic wrap',
+    alt: 'Clear plastic cups lined up on a table',
     line: 'Plastic bags, wraps, cups and takeaway containers for the kitchens and shops that use them every day.',
     color: '#45596a',
     pages: [],

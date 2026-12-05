@@ -46,15 +46,21 @@ const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m
     <div class="wrap">
       <nav class="ph__crumbs" aria-label="Breadcrumb">
         <a href={biz.href}>{biz.name}</a>
-        <span aria-hidden="true">/</span>
-        <a href={lineCategoryHref(m.line, m.category)}>{cat}</a>
+        {
+          m.category && (
+            <>
+              <span aria-hidden="true">/</span>
+              <a href={lineCategoryHref(m.line, m.category)}>{cat}</a>
+            </>
+          )
+        }
       </nav>
       <div class="ph__grid">
         <div class="ph__media cover">
           <Image quality={75} src={images[m.image]} alt={m.alt} widths={[360, 720]} sizes="(max-width: 767px) 90vw, 320px" loading="eager" />
         </div>
         <div class="ph__text">
-          <p class="ph__fam">{cat}</p>
+          <p class="ph__fam">{cat || biz.name}</p>
           <h1 class="ph__name">{m.name}</h1>
           {sea && m.latin ? <p class="ph__latin">{m.latin}</p> : localOf(m) && <p class="ph__latin is-plain">{m.local}</p>}
           <a class="ph__sample" href={contact('quotation')}>Request a quotation</a>
@@ -137,7 +143,7 @@ const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m
 
   <CardSlider
     title={`More from ${biz.name}`}
-    viewAll={`${biz.href}#catalog`}
+    viewAll={`${biz.href}${sea ? '#catalog' : '#products'}`}
     items={others.map((o) => ({ href: lineItemHref(o), title: o.name, image: o.image, shot: o.alt, tag: localOf(o) }))}
   />
 </BaseLayout>

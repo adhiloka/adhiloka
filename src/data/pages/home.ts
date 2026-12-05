@@ -1,6 +1,6 @@
 import type { ImageKey } from '../images';
 import { businessByKey } from '../businesses';
-import { LINE_CATALOG, lineCategoryHref } from '../line-products';
+import { LINE_CATALOG, lineCategoryHref, lineItemHref } from '../line-products';
 
 /* Naskah beranda, disusun menurut urutan section adani.com:
  * hero slider → kutipan terbelah → Our Business → akordeon keberlanjutan →
@@ -112,6 +112,8 @@ export type BusinessPane = {
   key: string;
   label: string;
   image: ImageKey;
+  /** object-position foto, bila subjek tidak di tengah. */
+  focus?: string;
   chips: { label: string; href: string }[];
   href: string;
 };
@@ -211,8 +213,8 @@ export const GROUP_HERO_SLIDES: HeroSlide[] = [
     line: ['Packaging & Plastic Solutions'],
     href: '/packaging-plastic-solutions/',
     image: 'line-packaging',
-    focus: '50% 50%',
-    alt: 'Bread rolls packed in clear plastic wrap',
+    focus: '50% 75%',
+    alt: 'Clear plastic cups lined up on a table',
   },
 ];
 
@@ -234,13 +236,16 @@ export const GROUP_QUOTE = {
  * vertical sama product nya dihapus aja"): tanpa tab, satu set empat tile
  * 2 x 2 + foto besar berchip (bentuk tile Adani tetap): tiga lini +
  * Sustainability. Foto = foto halaman tujuan (lini: businesses.ts), chip = isi
- * lini (kategori katalog untuk laut dan kemasan). */
+ * lini (kategori katalog untuk laut; produk untuk kemasan sejak 5 Des 2026). */
 const catChips = (line: 'seafood' | 'packaging') =>
-  LINE_CATALOG[line].categories.map((c) => ({ label: c.label, href: lineCategoryHref(line, c.key) }));
+  line === 'packaging'
+    ? LINE_CATALOG.packaging.items.map((i) => ({ label: i.name, href: lineItemHref(i) }))
+    : LINE_CATALOG[line].categories.map((c) => ({ label: c.label, href: lineCategoryHref(line, c.key) }));
 
 const linePane = (line: 'seafood' | 'packaging'): BusinessPane => {
   const b = businessByKey(line);
-  return { key: `v-${line}`, label: b.name, image: b.image, chips: catChips(line), href: b.href };
+  /* Foto kemasan: gelas plastik ada di sepertiga bawah bingkai. */
+  return { key: `v-${line}`, label: b.name, image: b.image, focus: line === 'packaging' ? '50% 80%' : undefined, chips: catChips(line), href: b.href };
 };
 
 const fragrance = businessByKey('naturals');

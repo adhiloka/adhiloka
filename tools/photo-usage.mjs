@@ -178,6 +178,9 @@ function contextAt(text, pos, file) {
   if (LINE_FILES[rel(file)]) {
     const cat = owner?.endsWith('_CATEGORIES') ? full.match(/\bkey\s*:\s*'([\w-]+)'/)?.[1] : full.match(/\bcategory\s*:\s*'([\w-]+)'/)?.[1];
     if (cat) return { ctx: `${LINE_FILES[rel(file)]}?cat=${cat}#catalog`, how: `${owner?.endsWith('_CATEGORIES') ? 'kategori' : 'item'} ${title ?? cat}`, lineNo };
+    /* Plastik sejak 5 Des 2026: tanpa kategori, satu produk = satu halaman. */
+    const slug = full.match(/\bslug\s*:\s*'([\w-]+)'/)?.[1];
+    if (slug) return { ctx: `${LINE_FILES[rel(file)]}${slug}/`, how: `produk ${title ?? slug}`, lineNo };
   }
   if (anchor && rel(file) === 'src/data/pages/perfumery.ts') return { ctx: `/perfumery/#${anchor}`, how: `bagian ${title ?? anchor}`, lineNo };
   if (href) return { ctx: norm(href), how: `tautan ${href}`, lineNo };
