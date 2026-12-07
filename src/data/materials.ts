@@ -154,7 +154,7 @@ export const FAMILY_FILTERS: { value: 'All' | Family; label: string }[] = [
   { value: 'All', label: 'All' },
   { value: 'Resin', label: 'Resins' },
   { value: 'Root', label: 'Roots' },
-  { value: 'Leaf', label: 'Leaf' },
+  { value: 'Leaf', label: 'Leaves' },
   { value: 'Wood', label: 'Woods' },
   { value: 'Spice', label: 'Spices' },
   { value: 'Flower', label: 'Flowers' },
@@ -171,7 +171,8 @@ export const FAMILY_IMAGE: Record<Family, { image: ImageKey; shot: string }> = {
   Root: { image: 'fragrance-resin', shot: 'dried root pieces' },
   Leaf: { image: 'green-leaves', shot: 'broad green leaves, close' },
   Wood: { image: 'wood-slice', shot: 'a cut slice of wood' },
-  Spice: { image: 'chili-sacks', shot: 'sacks of dried chillies and spices' },
+  /* 7 Des 2026: cengkih, bukan karung cabai (cabai tidak ada di katalog). */
+  Spice: { image: 'cloves-scattered', shot: 'dried cloves scattered on a grey surface' },
   Flower: { image: 'white-blossom', shot: 'white blossom, close' },
   Citrus: { image: 'lemongrass-basket', shot: 'lemongrass stalks in a basket' },
   Herbal: { image: 'herb-basket', shot: 'a basket of fresh herbs' },

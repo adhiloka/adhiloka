@@ -76,7 +76,7 @@ ikut sendiri. "Life at Adhiloka" dilepas.
 | Jalur | Susunan |
 | --- | --- |
 | `/` (beranda naturals lama, dilepas 27 Nov 2026) | Hero slider empat slide tetap (About, Perfumery, Ingredients, Sustainability; pemilik 21 Nov 2026, foto slide = banner tujuan) · kutipan terbelah (tanpa label, garis dan nama, 15 Nov 2026) · Our Business (22 Nov 2026: tanpa tab, empat tile 2 x 2 Natural Ingredients, Perfumery, Technology, Sustainability yang memilih foto besar berchip + Explore More, dari `BUSINESS_PANES`) · akordeon keberlanjutan · Latest News · Join Us |
-| `/about/` | Pola /about-us Adani: banner · kutipan · Who We Are (slider foto fade dalam panel inset) · How We Work · nilai · kartu |
+| `/about/` | Pola /about-us Adani: banner · Who We Are (slider foto fade dalam panel inset, naskah pemilik) · kartu Explore More. Kutipan grup dan Our Values dilepas 7 Des 2026 (sama persis dengan kutipan beranda dan nilai di Our Purpose) |
 | `/about/our-business/`, `/about/our-purpose/` | Banner · pembuka · isi halaman · Explore More |
 | `/about/our-leadership/`, `our-history/`, `our-locations/` | **Diparkir** (lihat "Halaman yang diparkir"); rutenya dialihkan ke `/about/` |
 | `/perfumery/` | **Satu halaman, tanpa subhalaman** (12 Nov 2026): banner · pembuka · Fine Fragrance · Consumer Fragrance · Fragrance Innovation · How We Work · Our Palette · penutup. Subhalaman lama dialihkan ke sini |
@@ -84,7 +84,7 @@ ikut sendiri. "Life at Adhiloka" dilepas.
 | `/ingredients/` | Banner · pembuka · Discover More (slider lima halaman anak) · From Plant to Perfumer · Technologies · pita unduhan katalog · penutup berfoto |
 | `/ingredients/natural-ingredients/` | Pola *Natural ingredients* Givaudan: banner · Collections per keluarga (ke katalog `?family=`) · pita menuju katalog · Explore More |
 | `/ingredients/map/` | Meniru Raw Materials Map Robertet: tab wilayah · peta Indonesia (build-time, `data/map.ts`) dengan penanda per pulau · daftar wilayah berfoto kecil (tanpa angka ringkas dan hitungan, 15 Nov 2026) · kartu wilayah berisi bahannya. Wilayah di `data/regions.ts`, bahan per wilayah di `materials.ts` (`regions`). Satu-satunya tempat asal ditulis lebih rinci dari "Indonesia" |
-| `/sustainability/` | Banner · pembuka dengan Read More · kartu anak · penutup berfoto dua tombol |
+| `/sustainability/` | Banner · pembuka · kartu anak (Our Approach) · penutup berfoto dengan tombol Partner with Us. Akordeon Land/Sea/Materials hanya di beranda (dilepas dari sini 7 Des 2026 karena kembar) |
 | `/media/` | Banner "Media" (sama dengan menunya) · slider News · Media Centre · kontak pers. Promosi Media Kit dilepas 15 Nov 2026 |
 | `/media/media-resources/` | About Adhiloka (paragraf siap kutip) · Downloads (katalog PDF) · kontak pers · Explore More. Logo dan simbol dilepas (pemilik, 15 Nov 2026); rujukan Robertet, Symrise, dsm-firmenich |
 | `/ingredients/catalog/` | Dirombak 15 Nov 2026 (pemilik; rujukan Ingredient Catalog dsm-firmenich Studio). Kartu berfoto 3 kolom, satu per bahan; **seluruh kartu satu tautan** (tanpa penanda "Discover →" sejak 22 Nov 2026); wangi di kartu = kelompok wangi (`SCENTS`/`scentsOf` di `materials.ts`, dipetakan dari nota; nota baru yang belum terpetakan menggagalkan build), teks biasa bukan chip. Bilah: kotak cari dengan **saran langsung** (bahan + kode produk, tiap baris menuju halamannya), Filters (laci: jenis produk, keluarga), urutan; di bawahnya **tab wangi pilihan tunggal** (All, Citrus, Floral…; dulu chip centang ganda yang membingungkan, 15 Nov 2026). Pencarian per kata dari awal kata membaca semua kode di bawah bahan ("terpene", "co2 extract", "955671", "floral"); kalau yang cocok hanya sebagian, kodenya muncul di kartu (maks 3 + More products). Istilah Indonesia lewat `ALIAS` (`catalog-filter.ts`). **Tanpa hitungan, tanpa sakelar Product codes, tanpa grid/list, tanpa fade** (berkedip). Pita unduhan katalog PDF |
@@ -228,6 +228,16 @@ Tab, penyaring, "Read More" dan formulir mengirim event `fx:refresh` karena ting
 berubah. Dengan `prefers-reduced-motion` atau tanpa JS, semuanya tampil diam.
 
 ## Naskah
+
+**Audit total 7 Des 2026 (pemilik: "jangan double double", "jangan overexplain dan terlalu jujur,
+secara general aja").** Tidak ada lagi blok yang tampil sama persis di dua halaman: kutipan grup
+hanya di beranda, Our Values hanya di Our Purpose, akordeon keberlanjutan hanya di beranda, dan
+blok Our Businesses punya ringkasan sendiri (naskah pemilik tetap di halaman lini). Halaman grup
+(Our Purpose, Sustainability, People, Partner with Us, Careers, Media, Legal) ditulis umum untuk
+ketiga lini; paragraf "About Adhiloka" di Media Resources tidak lagi menyebut ikan dan resin
+polimer. Tombol yang tujuannya sama dengan kartu Explore More di halaman yang sama dilepas.
+Strip fakta di halaman item lini tidak diulang di tabel Specification. Nama halaman People
+seragam "Driving Progress for People". Hitungan "6 items" di News hanya untuk pembaca layar.
 
 **Dilenturkan 14 Nov 2026 (pemilik: masih kaku, berbau AI, terlalu rinci).** 63 blok naskah di
 `data/pages/` ditulis ulang mengikuti cara Robertet, Givaudan, dsm-firmenich, Indesso dan Symrise

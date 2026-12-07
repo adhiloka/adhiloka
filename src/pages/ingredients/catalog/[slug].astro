@@ -33,7 +33,13 @@ const products = productsOf(m.slug);
    jenis produknya + nama botani, mis. "Clove Essential Oil & Oleoresin
    (Syzygium aromaticum)". */
 const titleCase = (t: string) => t.replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\bCo2\b/g, 'CO2');
-const types = [...new Set(products.map((p) => titleCase(p.type)))].slice(0, 2);
+/* Jenis kedua hanya bila kata akhirnya beda dari jenis pertama (audit 7 Des
+   2026): tidak lagi "Essential Oil & Rectified Essential Oil" atau
+   "CO2 Extract & Extract". */
+const last = (t: string) => t.split(' ').pop();
+const types = [...new Set(products.map((p) => titleCase(p.type)))]
+  .slice(0, 2)
+  .filter((t, i, a) => i === 0 || last(t) !== last(a[0]));
 const pageTitle = `${m.name}${types.length ? ` ${types.join(' & ')}` : ''} (${m.latin})`;
 
 const facts = [
@@ -60,7 +66,7 @@ const facts = [
           <p class="ph__fam">{m.family}</p>
           <h1 class="ph__name">{m.name}</h1>
           <p class="ph__latin">{m.latin}</p>
-          <a class="ph__sample" href={contact('sample')}>Request sample</a>
+          <a class="ph__sample" href={contact('sample')}>Request a Sample</a>
         </div>
       </div>
     </div>

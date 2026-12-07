@@ -65,7 +65,8 @@ const years = [...new Set(articles.map((a) => a.date.slice(0, 4)))].sort().rever
 
       <div class="nf__meta">
         <ul class="nf__tags" data-nf-tags aria-label="Active filters" hidden></ul>
-        <p class="nf__count" role="status" aria-live="polite" data-filter-count>{articles.length} items</p>
+        {/* Hanya untuk pembaca layar: situs tidak menampilkan hitungan (pemilik, 15 Nov 2026). */}
+        <p class="nf__count sr-only" role="status" aria-live="polite" data-filter-count>{articles.length} items</p>
       </div>
 
       <NewsCards articles={articles} filterable headingLevel="h3" />

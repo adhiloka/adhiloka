@@ -107,32 +107,35 @@ export const PURPOSE_INTRO: PageIntro = {
   title: 'Our Purpose',
   lede: '',
   description:
-    'The purpose and values of Adhiloka: growing together with nature, and bringing its ingredients to perfumery with care.',
+    'The purpose and values of Adhiloka Group: growing together with nature, and caring for the people and places behind our products.',
   caption: 'golden terraced fields in morning mist',
   image: 'hero-misty-terraces',
   focus: '50% 55%',
 };
 
+/* Situs grup (audit 7 Des 2026, pemilik: "secara general aja"): tujuan dan
+   nilai ditulis untuk ketiga lini, tidak lagi khusus bahan alami. Nilai
+   hanya di halaman ini; hub About tidak mengulangnya. */
 export const PURPOSE_BODY = [
-  'Every scent begins with a living plant and the hands that tend it. We look after the land our ingredients come from, keep fair and lasting ties with the people who grow them, and give each material the time it deserves. We call it growing together with nature.',
+  'Everything we supply begins in nature, on land or at sea, and with the people who work there. We look after both, and give every product the care it deserves.',
 ];
 
 export const PURPOSE_VALUES: { title: string; body: string }[] = [
   {
     title: 'Respect for Nature',
-    body: 'We take from the land only what it can give. Harvests follow the season and plants are given time to recover, so the land stays healthy for the growers who come after us.',
+    body: 'We take from the land and the sea only what they can give. Every harvest and every catch follows its season.',
   },
   {
     title: 'Care for People',
-    body: 'Our ingredients carry the work of many hands. We keep fair, lasting relationships with growers, gatherers and partners, and we value what they know.',
+    body: 'We keep fair, lasting relationships with the growers, fishers and partners behind our products. We value what they know and grow with them.',
   },
   {
-    title: 'Craft',
-    body: 'Good naturals take time. We select, process and evaluate each material with patience, and keep to the methods that bring out its character.',
+    title: 'Quality',
+    body: 'Every product is selected with care and checked before it reaches a customer. The same standard holds for an essential oil, a lobster or a food container.',
   },
   {
-    title: 'Openness',
-    body: 'We speak plainly about what we make and how we make it. Clients, growers and partners can expect a straight answer.',
+    title: 'Reliability',
+    body: 'We keep our word on quality, quantity and timing. Customers and partners know what to expect from us, order after order.',
   },
 ];
 

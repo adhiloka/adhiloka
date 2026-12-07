@@ -12,27 +12,27 @@ Tidak ada.
 
 | Foto | Isi foto | Orientasi | Rumah (konteks) | Dipakai di |
 | --- | --- | --- | --- | --- |
-| `about-plastics` | stroberi dalam wadah plastik bening (slider Who We Are, sejak 28 Nov 2026; dulu biji plastik) | mendatar | `blok /about/ · baris 33` | src/pages/about/index.astro:33 (blok baris 33) |
-| `about-sea` | perahu kecil di air tenang di bawah langit senja (slider Who We Are) | mendatar | `blok /about/ · baris 32` | src/pages/about/index.astro:32 (blok baris 32) |
-| `about-table` |  | mendatar |  | src/data/pages/about.ts:164 (banner LEADERSHIP_INTRO (halaman diparkir)) |
-| `agroforest-canopy` |  | mendatar |  | src/data/pages/about.ts:199 (banner LOCATIONS_INTRO (halaman diparkir))<br>src/data/pages/media.ts:204 (banner SOCIAL_INTRO (halaman diparkir)) |
+| `about-sea` | perahu kecil di air tenang di bawah langit senja (slider Who We Are) | mendatar | `blok /about/ · baris 22` | src/pages/about/index.astro:22 (blok baris 22) |
+| `about-table` |  | mendatar |  | src/data/pages/about.ts:167 (banner LEADERSHIP_INTRO (halaman diparkir)) |
+| `agroforest-canopy` |  | mendatar |  | src/data/pages/about.ts:202 (banner LOCATIONS_INTRO (halaman diparkir))<br>src/data/pages/media.ts:204 (banner SOCIAL_INTRO (halaman diparkir)) |
 | `basil-plant` | basil-plant-6133135.jpg | mendatar | `/ingredients/catalog/sweet-basil/` | catalog-data.json (bahan Sweet Basil) |
 | `betel-leaves` | betel-leaves-40190512.jpg | mendatar | `/ingredients/catalog/betel-leaf/` | catalog-data.json (bahan Betel Leaf) |
-| `biz-overview` | kapal kontainer di laut saat senja (Our Businesses) | mendatar | `/our-businesses/` | src/data/pages/about.ts:36 (tautan /our-businesses/)<br>src/data/pages/group.ts:16 (banner OUR_BUSINESSES_INTRO)<br>src/data/site.ts:71 (tautan /our-businesses/) |
+| `biz-overview` | kapal kontainer di laut saat senja (Our Businesses) | mendatar | `/our-businesses/` | src/data/pages/about.ts:36 (tautan /our-businesses/)<br>src/data/pages/group.ts:13 (banner OUR_BUSINESSES_INTRO)<br>src/data/site.ts:71 (tautan /our-businesses/) |
 | `black-peppercorns` | black-peppercorns-macro-8559086.jpg | mendatar | `/ingredients/catalog/black-pepper/` | catalog-data.json (bahan Black Pepper) |
 | `brown-bottles-close` | botol kaca coklat kecil, dekat (pita unduh katalog di hub Ingredients) | mendatar | `/ingredients/catalog/#download` | src/pages/ingredients/index.astro:34 (tautan /ingredients/catalog/#download) |
 | `cajeput-tree` | melaleuca-leucadendra-ayuwadala-1.jpg | tegak | `/ingredients/catalog/cajeput/` | catalog-data.json (bahan Cajeput) |
 | `cananga-flowers` | cananga-odorata-prenn-02.jpg | mendatar | `/ingredients/catalog/cananga/` | catalog-data.json (bahan Cananga) |
+| `canopy-from-below` | tajuk pohon dilihat dari bawah | mendatar | `blok src/data/pages/sustainability.ts · Land` | src/data/pages/sustainability.ts:146 (blok Land) |
 | `cardamom-pods` | cardamom-pods-split-unsplash-bF404j83DH0.jpg | mendatar | `/ingredients/catalog/cardamom/` | catalog-data.json (bahan Cardamom) |
 | `cargo-ship` | kapal kontainer di laut saat senja | mendatar |  | src/data/pages/ingredients.ts:224 (banner ORDERING_INTRO (halaman diparkir)) |
-| `chili-sacks` | karung goni berisi cabai kering dan rempah (keluarga Spices) | mendatar | `/ingredients/catalog/?family=Spice` | src/data/materials.ts:174 (keluarga Spice) |
 | `cinnamon-quills` | tumpukan gulungan kulit kayu manis, close-up tajam, latar gelap | mendatar | `/ingredients/catalog/cinnamon-kerinci/` | catalog-data.json (bahan Cinnamon Kerinci) |
 | `citronella-grass` | cymbopogon-nardus-steakley-DITSL.jpg | mendatar | `/ingredients/catalog/citronella-java/` | catalog-data.json (bahan Citronella Java) |
 | `cloves-dried` | cengkih kering, makro | mendatar | `/ingredients/catalog/clove/` | catalog-data.json (bahan Clove) |
-| `cloves-in-hand` | cengkih kering di telapak tangan | mendatar | `/contact/?kind=partnership` | src/data/pages/connect.ts:62 (tautan /contact/?kind=partnership) |
-| `cloves-sorting` | cengkih disortir di rak jemur (bukan petani Adhiloka) | mendatar | `/sustainability/responsible-sourcing/` | src/data/pages/sustainability.ts:69 (tautan /sustainability/responsible-sourcing/) |
+| `cloves-in-hand` | cengkih kering di telapak tangan | mendatar | `/contact/?kind=partnership` | src/data/pages/connect.ts:64 (tautan /contact/?kind=partnership) |
+| `cloves-scattered` | cengkih kering berserakan di permukaan abu (slider Who We Are) | mendatar | `/ingredients/catalog/?family=Spice` | src/data/materials.ts:175 (keluarga Spice) |
+| `cloves-sorting` | cengkih disortir di rak jemur (bukan petani Adhiloka) | mendatar | `blok src/data/pages/sustainability.ts · Knowledge` | src/data/pages/sustainability.ts:74 (blok Knowledge) |
 | `cocoa-beans` | cocoa-beans-dry-32597040.jpg | mendatar | `/ingredients/catalog/cocoa/` | catalog-data.json (bahan Cocoa) |
-| `cocoa-pod` | buah kakao dan biji kakao (keluarga Gourmand) | mendatar | `/ingredients/catalog/?family=Gourmand` | src/data/materials.ts:178 (keluarga Gourmand) |
+| `cocoa-pod` | buah kakao dan biji kakao (keluarga Gourmand) | mendatar | `/ingredients/catalog/?family=Gourmand` | src/data/materials.ts:179 (keluarga Gourmand) |
 | `coffee-cherries` | arabica-coffee-cherries-30658799.jpg | mendatar | `/ingredients/catalog/coffee-arabica/` | catalog-data.json (bahan Coffee Arabica) |
 | `coffee-roasted` | roasted-coffee-beans-30444143.jpg | mendatar | `/ingredients/catalog/coffee-robusta/` | catalog-data.json (bahan Coffee Robusta) |
 | `contact-phone-call` | perempuan tersenyum menelepon sambil mencatat di meja kantor terang (Contact Us, ganti tagged-sample-bottles; pemilik 22 Nov 2026) | mendatar | `/contact/` | src/data/pages/connect.ts:17 (tautan /contact/)<br>src/data/pages/contact.ts:11 (banner CONTACT_INTRO)<br>src/data/site.ts:110 (tautan /contact/) |
@@ -40,10 +40,9 @@ Tidak ada.
 | `coriander-seeds` | coriander-seeds-bowl-unsplash-nOyjlj-dse0.jpg | mendatar | `/ingredients/catalog/coriander/` | catalog-data.json (bahan Coriander) |
 | `cubeb-dried` | piper-cubeba-dried-pannet.jpg | mendatar | `/ingredients/catalog/cubeb/` | catalog-data.json (bahan Cubeb) |
 | `dried-bark` | dried-bark-for-herbal-tea-and-natural-remedies-36863456.jpg | mendatar | `/ingredients/catalog/massoia/` | catalog-data.json (bahan Massoia) |
-| `farmer-portrait` | petani tua bercaping tersenyum di sawah (kutipan People) | mendatar | `kutipan PEOPLE_QUOTE` | src/pages/sustainability/people.astro:11 (kutipan PEOPLE_QUOTE) |
-| `farmers-standing` | tiga petani berdiri di kebun di bawah pohon (Close to the Source) | mendatar | `blok src/data/pages/sustainability.ts · Close to the Source` | src/data/pages/sustainability.ts:132 (blok Close to the Source) |
+| `farmers-standing` | tiga petani berdiri di kebun di bawah pohon (Close to the Source) | mendatar | `blok src/data/pages/sustainability.ts · Close to the Source` | src/data/pages/sustainability.ts:137 (blok Close to the Source) |
 | `fenugreek-jar` | fenugreek-seeds-jar-pexels-35156984.jpg | persegi | `/ingredients/catalog/fenugreek/` | catalog-data.json (bahan Fenugreek) |
-| `footer-leaves` | daun muda hijau kekuningan disinari matahari, latar kabur (latar footer, ganti agroforest-canopy; pemilik 22 Nov 2026) | mendatar | `blok src/components/SiteFooter.astro · ICONS` | src/components/SiteFooter.astro:82 (blok ICONS) |
+| `footer-leaves` | daun muda hijau kekuningan disinari matahari, latar kabur (latar footer, ganti agroforest-canopy; pemilik 22 Nov 2026) | mendatar | `blok src/components/SiteFooter.astro · ICONS` | src/components/SiteFooter.astro:83 (blok ICONS) |
 | `fragrance-petal` |  | mendatar | `blok /perfumery/ · Contact Us` | src/pages/perfumery/index.astro:30 (blok Contact Us) |
 | `fragrance-resin` |  | tegak | `/ingredients/catalog/?family=Root` | src/data/materials.ts:171 (keluarga Root) |
 | `fs-abalone` | abalon kering bertumpuk (Abalone) | persegi | `/fine-seafood/?cat=abalone#catalog` | src/data/seafood.ts:255 (item Donkey’s Ear Abalone) |
@@ -67,28 +66,27 @@ Tidak ada.
 | `ginger-roots` | roots-of-ginger-20234970.jpg | mendatar | `/ingredients/catalog/red-ginger/` | catalog-data.json (bahan Red Ginger) |
 | `golden-sap` | golden-sap-dripping-pexels-28343754.jpg | tegak | `/ingredients/catalog/gurjun-balsam/` | catalog-data.json (bahan Gurjun Balsam) |
 | `grain-drying` | petani perempuan meratakan hasil panen yang dijemur (berita The Rhythm of the Harvest) | mendatar | `blok src/data/pages/media.ts · The Rhythm of the Harvest` | src/data/pages/media.ts:127 (blok The Rhythm of the Harvest) |
-| `green-hills-tea` | bukit kebun teh hijau di bawah langit cerah (penutup Sustainability) | mendatar | `blok /sustainability/ · Responsible Sourcing` | src/pages/sustainability/index.astro:21 (blok Responsible Sourcing) |
+| `green-hills-tea` | bukit kebun teh hijau di bawah langit cerah (penutup Sustainability) | mendatar | `blok /sustainability/ · Partner with Us` | src/pages/sustainability/index.astro:24 (blok Partner with Us) |
 | `green-leaves` | daun hijau lebar, dekat (keluarga Leaf) | tegak | `/ingredients/catalog/?family=Leaf` | src/data/materials.ts:172 (keluarga Leaf) |
 | `group-quote` | tangan chef menata hidangan di piring, nuansa krem hangat, tegak, tulisan di celemek dipotong (kutipan grup, sejak 28 Nov 2026 malam; sebelumnya perahu nelayan) | tegak | `kutipan GROUP_QUOTE` | src/data/pages/home.ts:231 (kutipan GROUP_QUOTE) |
-| `growers-field` | dua petani berdiri di ladang dengan hasil panen (Partnerships) | mendatar | `blok src/data/pages/sustainability.ts · Partnerships` | src/data/pages/sustainability.ts:53 (blok Partnerships) |
-| `herb-basket` | keranjang berisi daun herba segar di meja kayu (keluarga Herbal) | mendatar | `/ingredients/catalog/?family=Herbal` | src/data/materials.ts:177 (keluarga Herbal) |
+| `growers-field` | dua petani berdiri di ladang dengan hasil panen (Partnerships) | mendatar | `blok src/data/pages/sustainability.ts · Partnerships` | src/data/pages/sustainability.ts:58 (blok Partnerships) |
+| `herb-basket` | keranjang berisi daun herba segar di meja kayu (keluarga Herbal) | mendatar | `/ingredients/catalog/?family=Herbal` | src/data/materials.ts:178 (keluarga Herbal) |
 | `hero-blossom-golden` | kuncup bunga apel disinari matahari senja, latar keemasan (hero Ingredients dan halaman Ingredients) | mendatar | `/ingredients/` | src/data/pages/ingredients.ts:19 (banner INGREDIENTS_INTRO)<br>src/data/pages/naturals-line.ts:29 (tautan /ingredients/) |
 | `hero-extraction-rig` | close-up rangkaian alat ekstraksi kaca dan baja nirkarat di laboratorium terang (hero Our Expertise dan halaman Technology) | mendatar | `/ingredients/technology/` | src/data/pages/home.ts:153 (tautan /ingredients/technology/) |
 | `hero-farmer-lychees` | petani perempuan tertawa memegang tandan leci, latar kebun hijau (hero The Source Collection dan Ingredient Catalog; bukan petani Adhiloka) | mendatar | `/ingredients/catalog/` | src/data/pages/about.ts:90 (tautan /ingredients/catalog/)<br>src/data/pages/ingredients.ts:32 (tautan /ingredients/catalog/)<br>src/data/pages/ingredients.ts:103 (banner CATALOG_INTRO) |
 | `hero-hands-peppercorns` | dua tangan menangkup lada hijau segar, latar bokeh (hero Our Expertise dan halaman Technology) | mendatar | `/ingredients/technology/` | src/data/pages/about.ts:81 (tautan /ingredients/technology/)<br>src/data/pages/ingredients.ts:34 (tautan /ingredients/technology/)<br>src/data/pages/ingredients.ts:127 (banner TECHNOLOGY_INTRO) |
 | `hero-hands-seedling` | tangan menangkup tunas di segenggam tanah, cahaya hangat (hero Sustainability dan halaman Sustainability) | mendatar | `/sustainability/` | src/data/pages/about.ts:45 (blok ABOUT_MORE)<br>src/data/pages/sustainability.ts:19 (banner SUSTAINABILITY_INTRO)<br>src/data/site.ts:82 (tautan /sustainability/) |
-| `hero-misty-terraces` | sawah berundak keemasan dengan dua orang kecil di puncaknya, kabut tebal di lembah (hero Growing Together dan Our Purpose) | mendatar | `/about/our-purpose/` | src/data/pages/about.ts:37 (tautan /about/our-purpose/)<br>src/data/pages/about.ts:112 (banner PURPOSE_INTRO)<br>src/data/pages/sustainability.ts:141 (tautan /about/our-purpose/) |
+| `hero-misty-terraces` | sawah berundak keemasan dengan dua orang kecil di puncaknya, kabut tebal di lembah (hero Growing Together dan Our Purpose) | mendatar | `/about/our-purpose/` | src/data/pages/about.ts:37 (tautan /about/our-purpose/)<br>src/data/pages/about.ts:112 (banner PURPOSE_INTRO) |
 | `hero-perfumer-blending` | perfumer meracik dengan pipet di botol berisi cairan amber, close-up (Fine Fragrance sejak 22 Nov 2026; bukan staf Adhiloka) | mendatar | `/perfumery/#fine-fragrance` | src/data/pages/home.ts:141 (tautan /perfumery/#fine-fragrance)<br>src/data/pages/perfumery.ts:44 (bagian Fine Fragrance)<br>src/data/pages/perfumery.ts:101 (tautan /perfumery/#fine-fragrance) |
 | `hero-rose-dew` | makro mawar merah muda berembun | mendatar | `/ingredients/catalog/` | src/data/pages/home.ts:128 (tautan /ingredients/catalog/) |
 | `hero-smelling-vial` | perempuan memejamkan mata mencium botol kecil, cahaya jendela lembut (hero Perfumery dan halaman Perfumery; bukan staf Adhiloka) | mendatar | `/perfumery/` | src/data/pages/about.ts:99 (tautan /perfumery/)<br>src/data/pages/naturals-line.ts:30 (tautan /perfumery/)<br>src/data/pages/perfumery.ts:28 (banner PERFUMERY_INTRO) |
 | `hero-still-hall` |  | mendatar | `/media/news/` | src/data/pages/media.ts:27 (tautan /media/news/)<br>src/data/pages/media.ts:50 (banner NEWS_INTRO) |
 | `hero-tea-hills` | perbukitan kebun teh hijau di bawah matahari cerah (hero The Source Collection dan Ingredient Catalog) | mendatar | `/sustainability/` | src/data/pages/home.ts:165 (tautan /sustainability/) |
-| `hero-woman-golden-light` | perempuan tersenyum disinari matahari sore dari belakang, latar kabur (hero We Are Adhiloka dan halaman About; bukan staf Adhiloka) | mendatar | `/about/` | src/components/blocks/SiblingCards.astro:28 (tautan /about/)<br>src/data/pages/about.ts:19 (banner ABOUT_INTRO)<br>src/data/pages/home.ts:192 (tautan /about/)<br>src/data/site.ts:55 (tautan /about/) |
+| `hero-woman-golden-light` | perempuan tersenyum disinari matahari sore dari belakang, latar kabur (hero We Are Adhiloka dan halaman About; bukan staf Adhiloka) | mendatar | `/about/` | src/components/blocks/SiblingCards.astro:36 (tautan /about/)<br>src/data/pages/about.ts:19 (banner ABOUT_INTRO)<br>src/data/pages/home.ts:192 (tautan /about/)<br>src/data/site.ts:55 (tautan /about/) |
 | `homalomena-leaves` | homalomena-stang-1zz.jpg | mendatar | `/ingredients/catalog/homalomena/` | catalog-data.json (bahan Homalomena) |
 | `jasmine-grandiflorum-flowers` | jasmine-white-flowers-unsplash--cF4m5LEmlA.jpg | mendatar | `/ingredients/catalog/jasmine-grandiflorum/` | catalog-data.json (bahan Jasmine Grandiflorum) |
 | `jasmine-sambac` | jasmine-sambac-bud-unsplash-Zqai2COyXBw.jpg | mendatar | `/ingredients/catalog/jasmine-sambac/` | catalog-data.json (bahan Jasmine Sambac) |
 | `jungle-stream` | sungai kecil di hutan bercahaya | tegak | `/ingredients/map/` | src/data/pages/ingredients.ts:33 (tautan /ingredients/map/)<br>src/data/pages/ingredients.ts:88 (banner MAP_INTRO) |
-| `jungle-waterfall` | hutan hujan lebat dengan air terjun kecil (wilayah Kalimantan) | mendatar | `blok src/data/regions.ts · Kalimantan` | src/data/regions.ts:43 (blok Kalimantan) |
 | `kaffir-lime-leaves` |  | mendatar | `/ingredients/catalog/kaffir-lime-leaf/` | catalog-data.json (bahan Kaffir Lime Leaf) |
 | `kencur-dried` | kaempferia-galanga-dried-sagisavas.jpg | persegi | `/ingredients/catalog/kencur/` | catalog-data.json (bahan Kencur) |
 | `lab-flash-point` | alat uji titik nyala Pensky-Martens | tegak | `/contact/?kind=specification` | src/data/pages/ingredients.ts:211 (tautan /contact/?kind=specification) |
@@ -96,23 +94,25 @@ Tidak ada.
 | `lab-woman-hall` | peneliti perempuan bekerja di laboratorium terang (Working at Adhiloka) | mendatar | `/contact/?kind=careers` | src/data/pages/connect.ts:39 (tautan /contact/?kind=careers) |
 | `labelled-bottles` | tangan menata botol amber berlabel di meja marmer | mendatar | `/natural-ingredients-perfumery/` | src/data/businesses.ts:55 (tautan /natural-ingredients-perfumery/)<br>src/data/pages/home.ts:200 (tautan /natural-ingredients-perfumery/)<br>src/data/pages/naturals-line.ts:13 (banner NATURALS_INTRO) |
 | `lavender-flowers` | lavender-bed-closeup-unsplash-bIHJ4oxQlYs.jpg | mendatar | `/ingredients/catalog/lavender/` | catalog-data.json (bahan Lavender) |
-| `lemongrass-basket` | batang serai di keranjang bersama sayuran hijau (keluarga Citrus) | mendatar | `/ingredients/catalog/?family=Citrus` | src/data/materials.ts:176 (keluarga Citrus) |
+| `lemongrass-basket` | batang serai di keranjang bersama sayuran hijau (keluarga Citrus) | mendatar | `/ingredients/catalog/?family=Citrus` | src/data/materials.ts:177 (keluarga Citrus) |
 | `lemongrass-field` | pexels-38004213.jpg | mendatar | `/ingredients/catalog/lemongrass/` | catalog-data.json (bahan Lemongrass) |
 | `line-packaging` | deretan gelas plastik bening di meja, tirai keemasan di belakang (lini Packaging & Plastic Solutions, sejak 5 Des 2026; pemilik: foto harus jelas plastik seperti karyagroup.co.id, roti ditolak) | mendatar | `/packaging-plastic-solutions/` | src/data/businesses.ts:84 (tautan /packaging-plastic-solutions/)<br>src/data/pages/home.ts:215 (tautan /packaging-plastic-solutions/)<br>src/data/pages/packaging-line.ts:15 (banner PACKAGING_INTRO) |
 | `line-seafood` | lobster mutiara hidup di akuarium, close-up, keemasan (lini Fine Seafood, sejak 28 Nov 2026 malam; pemilik: lobster hidup close-up, bukan yang sudah dimasak; sebelumnya lobster tersaji) | mendatar | `/fine-seafood/` | src/data/businesses.ts:73 (tautan /fine-seafood/)<br>src/data/pages/home.ts:207 (tautan /fine-seafood/)<br>src/data/pages/seafood-line.ts:15 (banner SEAFOOD_INTRO) |
-| `material-benzoin` |  | persegi | `/ingredients/catalog/benzoin-sumatra/` | src/data/pages/about.ts:184 (banner HISTORY_INTRO (halaman diparkir))<br>catalog-data.json (bahan Benzoin Sumatra) |
-| `material-nutmeg` |  | mendatar | `blok /ingredients/ · Ingredient Catalog` | src/pages/ingredients/index.astro:40 (blok Ingredient Catalog) |
-| `misty-palm-forest` | hutan berkabut dengan pohon palem (wilayah Papua) | mendatar | `blok src/data/regions.ts · Papua` | src/data/regions.ts:64 (blok Papua) |
+| `material-benzoin` |  | persegi | `/ingredients/catalog/benzoin-sumatra/` | src/data/pages/about.ts:187 (banner HISTORY_INTRO (halaman diparkir))<br>catalog-data.json (bahan Benzoin Sumatra) |
+| `material-nutmeg` |  | mendatar | `blok /ingredients/ · Request a Sample` | src/pages/ingredients/index.astro:40 (blok Request a Sample) |
+| `misty-palm-forest` | hutan berkabut dengan pohon palem (wilayah Papua) | mendatar | `blok src/data/regions.ts · Papua` | src/data/regions.ts:65 (blok Papua) |
 | `notebook-pens` | buku catatan bergaris dan dua pena (Legal) | mendatar | `/legal/` | src/pages/legal.astro:17 (banner intro) |
 | `nutmeg-in-hand` | buah pala terbelah di telapak tangan (Close to the Source) | mendatar | `kutipan PURPOSE_QUOTE` | src/pages/about/our-purpose.astro:14 (kutipan PURPOSE_QUOTE) |
 | `nutmeg-mace` | buah pala terbelah dengan fuli merah | mendatar | `/ingredients/catalog/nutmeg-mace/` | catalog-data.json (bahan Nutmeg & Mace) |
-| `nutmeg-on-tree` | buah pala di pohon | tegak | `blok src/data/regions.ts · Maluku` | src/data/regions.ts:57 (blok Maluku) |
+| `nutmeg-on-tree` | buah pala di pohon | tegak | `blok src/data/regions.ts · Maluku` | src/data/regions.ts:58 (blok Maluku) |
 | `oil-on-palm` | minyak diteteskan dari botol amber ke telapak tangan (berita From Raw Material) | mendatar | `blok src/data/pages/media.ts · From Raw Material to Fragrance` | src/data/pages/media.ts:97 (blok From Raw Material to Fragrance) |
 | `palmarosa-grass` | cymbopogon-martini-upadhyay.jpg | tegak | `/ingredients/catalog/palmarosa/` | catalog-data.json (bahan Palmarosa) |
 | `partner-hands-coffee` | empat pasang tangan menangkup buah kopi merah, dari atas (Partner with Us, ganti chili-pickers; pemilik 22 Nov 2026) | mendatar | `/contact/partners/` | src/data/pages/connect.ts:16 (tautan /contact/partners/)<br>src/data/pages/connect.ts:51 (banner PARTNERS_INTRO)<br>src/data/pages/home.ts:283 (tautan /contact/partners/) |
 | `patchouli-leaves` | daun nilam asli, Pogostemon cablin | mendatar | `/ingredients/catalog/patchouli/` | catalog-data.json (bahan Patchouli) |
+| `pepper-harvest-hands` | tangan memetik buah lada dari sulurnya, tegak | tegak | `kutipan PEOPLE_QUOTE` | src/pages/sustainability/people.astro:12 (kutipan PEOPLE_QUOTE) |
 | `perfume-workshop` | meja racik parfum dari atas | mendatar |  | src/data/pages/about.ts:60 (banner BUSINESS_INTRO (halaman diparkir)) |
-| `plantation-rows` | barisan kebun di lereng bukit (wilayah Sulawesi) | mendatar | `blok src/data/regions.ts · Sulawesi` | src/data/regions.ts:50 (blok Sulawesi) |
+| `pk-food` | wadah clamshell plastik bening (Food Containers) | mendatar | `blok /about/ · baris 23` | src/pages/about/index.astro:23 (blok baris 23) |
+| `plantation-rows` | barisan kebun di lereng bukit (wilayah Sulawesi) | mendatar | `blok src/data/regions.ts · Sulawesi` | src/data/regions.ts:51 (blok Sulawesi) |
 | `pm-clear-bags` | bawang putih dalam kantong plastik bening di latar putih (Clear Bags) | mendatar | `/packaging-plastic-solutions/kitchen-bags/` | src/data/packaging.ts:70 (produk Kitchen Bags) |
 | `pm-food-bags` | deretan plastik klip berisi camilan dan buah di latar putih (Food Bags & Pouches) | mendatar | `/packaging-plastic-solutions/food-bags-pouches/` | src/data/packaging.ts:93 (produk Food Bags & Pouches) |
 | `pm-food-containers` | wadah takeaway engsel hitam terbuka di latar putih (Food Containers) | mendatar | `/packaging-plastic-solutions/food-containers/` | src/data/packaging.ts:115 (produk Food Containers) |
@@ -120,12 +120,14 @@ Tidak ada.
 | `pm-trash-bags` | kantong sampah plastik hitam terikat (Trash Bags) | mendatar | `/packaging-plastic-solutions/garbage-bags/` | src/data/packaging.ts:28 (produk Garbage Bags) |
 | `pm-tshirt-bags` | tangan memegang kantong kresek kuning di latar putih (T-Shirt Bags) | mendatar | `/packaging-plastic-solutions/t-shirt-bags/` | src/data/packaging.ts:48 (produk T-Shirt Bags) |
 | `pm-wraps` | tangan membuka plastik wrap dari nampan adonan di dapur (Wraps & Films) | mendatar | `/packaging-plastic-solutions/wraps-films/` | src/data/packaging.ts:158 (produk Wraps & Films) |
-| `rainforest-aerial` | hutan hujan dari udara | mendatar | `/sustainability/responsible-sourcing/` | src/data/pages/about.ts:72 (tautan /sustainability/responsible-sourcing/)<br>src/data/pages/sustainability.ts:30 (tautan /sustainability/responsible-sourcing/)<br>src/data/pages/sustainability.ts:86 (banner SOURCING_INTRO) |
+| `rainforest-aerial` | hutan hujan dari udara | mendatar | `/sustainability/responsible-sourcing/` | src/data/pages/about.ts:72 (tautan /sustainability/responsible-sourcing/)<br>src/data/pages/sustainability.ts:35 (tautan /sustainability/responsible-sourcing/)<br>src/data/pages/sustainability.ts:91 (banner SOURCING_INTRO) |
+| `rainforest-sunbeams` | sinar matahari menembus pohon tinggi hutan hujan | mendatar | `blok src/data/regions.ts · Kalimantan` | src/data/regions.ts:44 (blok Kalimantan) |
 | `reed-diffuser-home` |  | mendatar | `/perfumery/#consumer-fragrance` | src/data/pages/perfumery.ts:51 (bagian Consumer Fragrance)<br>src/data/pages/perfumery.ts:107 (tautan /perfumery/#consumer-fragrance) |
 | `resin-bark-close` | getah damar mengeras di kulit kayu, makro (berita Benzoin; bukan benzoin) | mendatar | `blok src/data/pages/media.ts · Benzoin, Tapped From Living Trees` | src/data/pages/media.ts:155 (blok Benzoin, Tapped From Living Trees) |
 | `resin-pieces` | bongkah damar amber, makro (bukan benzoin) | mendatar | `/ingredients/catalog/?family=Resin` | src/data/materials.ts:170 (keluarga Resin) |
 | `rhubarb-plant` | rheum-officinale-salicyna-8064.jpg | mendatar | `/ingredients/catalog/rhubarb/` | catalog-data.json (bahan Rhubarb) |
-| `rice-planting` | orang menanam padi | mendatar | `/sustainability/people/` | src/data/pages/sustainability.ts:29 (tautan /sustainability/people/)<br>src/data/pages/sustainability.ts:44 (banner PEOPLE_INTRO) |
+| `rice-planting` | orang menanam padi | mendatar | `/sustainability/people/` | src/data/pages/sustainability.ts:34 (tautan /sustainability/people/)<br>src/data/pages/sustainability.ts:49 (banner PEOPLE_INTRO) |
+| `rice-terraces` | sawah berundak dari udara | mendatar | `blok src/data/pages/media.ts · Where Our Ingredients Begin` | src/data/pages/media.ts:112 (blok Where Our Ingredients Begin) |
 | `rose-bush` | pink-roses-bush-unsplash--pldRipVgx4.jpg | mendatar | `/ingredients/catalog/rose/` | catalog-data.json (bahan Rose) |
 | `sandalwood-chips` | sandalwood-chips-unsplash-iOx1F024kXk.jpg | mendatar | `/ingredients/catalog/sandalwood/` | catalog-data.json (bahan Sandalwood) |
 | `seed-spoons` | sendok berisi biji dan rempah kering di meja gelap (berita katalog online) | mendatar | `blok src/data/pages/media.ts · Our Ingredient Catalog, Now Online` | src/data/pages/media.ts:82 (blok Our Ingredient Catalog, Now Online) |
@@ -133,23 +135,22 @@ Tidak ada.
 | `spice-box` | kotak kayu bersekat berisi kayu manis, jeruk kering, lada merah muda, adas bintang | mendatar | `/sustainability/responsible-sourcing/` | src/data/pages/home.ts:80 (tautan /sustainability/responsible-sourcing/) |
 | `spice-market-trays` | deretan nampan rempah dan biji kering (berita katalog online) | mendatar | `/ingredients/natural-ingredients/` | src/data/pages/ingredients.ts:31 (tautan /ingredients/natural-ingredients/)<br>src/data/pages/ingredients.ts:70 (banner NATURAL_INTRO) |
 | `spices-spoons` | rempah utuh di sendok kayu | mendatar | `/ingredients/catalog/` | src/pages/ingredients/natural-ingredients.astro:41 (tautan /ingredients/catalog/) |
-| `star-anise-mace` | adas bintang dan fuli di permukaan gelap (slider Who We Are) | mendatar | `blok /about/ · baris 31` | src/pages/about/index.astro:31 (blok baris 31) |
+| `star-anise-mace` | adas bintang dan fuli di permukaan gelap (slider Who We Are) | mendatar | `blok /about/ · baris 21` | src/pages/about/index.astro:21 (blok baris 21) |
 | `stationery-flatlay` | buku catatan, pena dan kartu di meja putih (Media Resources) | mendatar | `/media/media-resources/` | src/data/pages/media.ts:32 (tautan /media/media-resources/)<br>src/data/pages/media.ts:187 (banner RESOURCES_INTRO) |
 | `sustain-materials` | tangan menutup mangkuk dengan cling film di meja kayu, hangat (panel Materials akordeon keberlanjutan beranda, 3 Des 2026) | mendatar | `/packaging-plastic-solutions/` | src/data/pages/home.ts:98 (tautan /packaging-plastic-solutions/) |
 | `sustain-sea` | ombak lembut di pasir keemasan saat senja, close-up (panel Sea akordeon keberlanjutan beranda, 3 Des 2026) | mendatar | `/sustainability/` | src/data/pages/home.ts:89 (tautan /sustainability/) |
 | `tamarind-pods` | tamarind-pods-basket-11536825.jpg | mendatar | `/ingredients/catalog/tamarind/` | catalog-data.json (bahan Tamarind) |
 | `tea-hills-mist` | kebun teh berbukit di bawah kabut (wilayah Sulawesi) | mendatar | `blok src/data/regions.ts · Java` | src/data/regions.ts:36 (blok Java) |
 | `tea-leaves` | tea-plant-close-11669658.jpg | mendatar | `/ingredients/catalog/tea/` | catalog-data.json (bahan Tea) |
-| `tea-picker` | pemetik teh bercaping di kebun (Continuity) | mendatar | `blok src/data/pages/sustainability.ts · Continuity` | src/data/pages/sustainability.ts:60 (blok Continuity) |
+| `tea-picker` | pemetik teh bercaping di kebun (Continuity) | mendatar | `blok src/data/pages/sustainability.ts · Continuity` | src/data/pages/sustainability.ts:65 (blok Continuity) |
 | `temulawak-rhizomes` |  | mendatar | `/ingredients/catalog/temulawak/` | catalog-data.json (bahan Temulawak) |
-| `terraces-mist` | sawah berundak di lereng berkabut (berita Where Our Ingredients Begin) | mendatar | `blok src/data/pages/media.ts · Where Our Ingredients Begin` | src/data/pages/media.ts:112 (blok Where Our Ingredients Begin) |
 | `toba-hills` | bukit hijau di tepi danau besar (wilayah Sumatra) | mendatar | `blok src/data/regions.ts · Sumatra` | src/data/regions.ts:29 (blok Sumatra) |
 | `turmeric-roots` | turmeric-roots-31346461.jpg | mendatar | `/ingredients/catalog/turmeric/` | catalog-data.json (bahan Turmeric) |
 | `vanilla-beans` | vanilla-beans-bundle-unsplash-fIGw-jVGy5g.jpg | mendatar | `/ingredients/catalog/vanilla-planifolia/` | catalog-data.json (bahan Vanilla Planifolia) |
 | `vanilla-beans-white` | vanilla-beans-two-white-unsplash-GA6WtJ7DtSo.jpg | mendatar | `/ingredients/catalog/vanilla-tahitensis/` | catalog-data.json (bahan Vanilla Tahitensis) |
 | `vetiver-clump` | rumpun akar wangi, Chrysopogon zizanioides | tegak | `/ingredients/catalog/vetiver-java/` | catalog-data.json (bahan Vetiver Java) |
 | `vials-dried-flowers` | bunga kering dalam botol kaca | mendatar | `/perfumery/#palette` | src/data/pages/perfumery.ts:89 (blok PERFUMERY_PALETTE) |
-| `white-blossom` | bunga putih, makro | mendatar | `/ingredients/catalog/?family=Flower` | src/data/materials.ts:175 (keluarga Flower) |
+| `white-blossom` | bunga putih, makro | mendatar | `/ingredients/catalog/?family=Flower` | src/data/materials.ts:176 (keluarga Flower) |
 | `white-pepper-bowl` | white-pepper-bowl-pexels-10902536.jpg | tegak | `/ingredients/catalog/white-pepper/` | catalog-data.json (bahan White Pepper) |
 | `wood-slice` | potongan batang kayu (keluarga Woods) | mendatar | `/ingredients/catalog/?family=Wood` | src/data/materials.ts:173 (keluarga Wood) |
 | `ylang-flowers` | cananga-odorata-starr-071024-0356.jpg | mendatar | `/ingredients/catalog/ylang-ylang/` | catalog-data.json (bahan Ylang Ylang) |
@@ -163,11 +164,8 @@ Tidak ada.
 - `purpose-generations` · mendatar · 
 - `about-chick` · mendatar · 
 - `fragrance-bloom` · mendatar · 
-- `rainforest-sunbeams` · mendatar · sinar matahari menembus pohon tinggi hutan hujan
-- `canopy-from-below` · mendatar · tajuk pohon dilihat dari bawah
 - `misty-hills` · mendatar · bukit hijau berkabut
 - `tea-hills-dusk` · mendatar · bukit hijau di kaki gunung saat senja
-- `rice-terraces` · mendatar · sawah berundak dari udara
 - `resin-on-bark` · mendatar · damar amber di kulit pohon (bukan benzoin)
 - `resin-bowl` · tegak · butir damar amber di mangkuk kayu (bukan benzoin)
 - `cinnamon-sticks` · mendatar · batang kayu manis diikat (jenis tak diketahui)
@@ -191,19 +189,22 @@ Tidak ada.
 - `temulawak-plant` · tegak · curcuma-zanthorrhiza-rahmatlahay-01.jpg
 - `homalomena-plant` · tegak · homalomena-aromatica-medhijyoti.jpg
 - `dipterocarp-tree` · mendatar · dipterocarpus-turbinatus-anupsadi-3.jpg
-- `pepper-harvest-hands` · tegak · tangan memetik buah lada dari sulurnya, tegak
 - `tagged-sample-bottles` · mendatar · tangan meraih botol sampel amber berlabel gantung (Connect/Contact, 15 Nov 2026)
+- `chili-sacks` · mendatar · karung goni berisi cabai kering dan rempah (keluarga Spices)
 - `hills-lake-view` · mendatar · perbukitan hijau di tepi danau dari ketinggian (banner Our Purpose)
+- `terraces-mist` · mendatar · sawah berundak di lereng berkabut (berita Where Our Ingredients Begin)
 - `lab-balance-flask` · mendatar · tangan bersarung meletakkan labu di neraca analitik (Areas of Work)
 - `lab-scientist-vial` · mendatar · peneliti memeriksa vial di laboratorium (Co-development)
 - `lab-glassware` · mendatar · gelas ukur dan tabung laboratorium berisi cairan merah (Research & Education)
-- `cloves-scattered` · mendatar · cengkih kering berserakan di permukaan abu (slider Who We Are)
 - `fine-fragrance-bottles` · mendatar · deretan botol parfum kaca; JANGAN DIPAKAI: label merek Lancôme terbaca (dilepas 22 Nov 2026)
 - `desk-laptop` · mendatar · meja kerja putih dengan laptop dan tanaman (How to Apply)
 - `spice-sacks` · mendatar · karung berisi rempah dan biji kering (What We Buy)
 - `cloves-bowl` · mendatar · cengkih kering di mangkuk keramik (What We Look For)
 - `warehouse-boxes` · mendatar · tumpukan kardus di gudang (Distribution)
+- `jungle-waterfall` · mendatar · hutan hujan lebat dengan air terjun kecil (wilayah Kalimantan)
+- `farmer-portrait` · mendatar · petani tua bercaping tersenyum di sawah (kutipan People)
 - `chili-pickers` · mendatar · dua petani bercaping memetik cabai (Partner with Us)
+- `about-plastics` · mendatar · stroberi dalam wadah plastik bening (slider Who We Are, sejak 28 Nov 2026; dulu biji plastik)
 - `pk-products` · mendatar · krat plastik biru bertumpuk (banner Plastics & Packaging Products)
 - `pk-grades` · mendatar · botol bergerak di jalur mesin pengisian (The Right Grade for the Process)
 - `pk-ldpe` · mendatar · sayuran di nampan berbalut film plastik bening (LDPE)
@@ -217,7 +218,6 @@ Tidak ada.
 - `pk-pouches` · mendatar · dua standing pouch putih polos (Bags & Pouches)
 - `pk-bottles` · mendatar · botol PET bening kosong berjajar (Plastic Bottles)
 - `pk-jars` · mendatar · tiga jar kosmetik kecil bertutup metalik (Jars & Closures)
-- `pk-food` · mendatar · wadah clamshell plastik bening (Food Containers)
 - `pk-perfume-bottles` · mendatar · deretan botol parfum kaca kosong (Perfume Bottles)
 - `pk-sprayers` · mendatar · jari menekan pompa semprot botol parfum (Sprayers & Caps)
 - `pk-vials` · mendatar · deretan vial kaca kecil (Sample Vials)

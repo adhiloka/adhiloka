@@ -37,7 +37,11 @@ const facts = (
         { label: 'Microwave', value: specOf(m, 'Microwave') ?? '' },
       ]
 ).filter((f) => f.value);
-const spec = m.spec.filter(([k]) => !(sea && k === 'Scientific name'));
+/* Yang sudah tampil di strip fakta tidak diulang di tabel Specification dan
+   kotak Storage & packing (audit 7 Des 2026; dulu hanya nama ilmiah). */
+const shown = new Set(facts.map((f) => f.label));
+const spec = m.spec.filter(([k]) => !shown.has(k));
+const handling = m.handling.filter(([, v]) => !facts.some((f) => f.value === v));
 const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m, 'Material')})`;
 ---
 
@@ -63,7 +67,7 @@ const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m
           <p class="ph__fam">{cat || biz.name}</p>
           <h1 class="ph__name">{m.name}</h1>
           {sea && m.latin ? <p class="ph__latin">{m.latin}</p> : localOf(m) && <p class="ph__latin is-plain">{m.local}</p>}
-          <a class="ph__sample" href={contact('quotation')}>Request a quotation</a>
+          <a class="ph__sample" href={contact('quotation')}>Request a Quotation</a>
         </div>
       </div>
     </div>
@@ -99,7 +103,7 @@ const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m
           <h2 class="pd__h">Storage &amp; packing</h2>
           <dl class="kv">
             {
-              m.handling.map(([k, v]) => (
+              handling.map(([k, v]) => (
                 <div>
                   <dt>{k}</dt>
                   <dd>{v}</dd>

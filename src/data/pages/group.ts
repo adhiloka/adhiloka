@@ -1,7 +1,4 @@
 import type { PageIntro } from './types';
-import { NATURALS_OPENING } from './naturals-line';
-import { SEAFOOD_OPENING } from './seafood-line';
-import { PACKAGING_OPENING } from './packaging-line';
 
 /* Halaman Our Businesses (situs grup, pemilik 26 Nov 2026), pola
  * adani.com/businesses: banner, pembuka, lalu satu blok bergambar per lini.
@@ -19,13 +16,18 @@ export const OUR_BUSINESSES_INTRO: PageIntro = {
 
 export const OUR_BUSINESSES_OPENING = {
   title: 'One Group, Rooted in Indonesia',
-  body: 'Adhiloka Group brings together three businesses with one way of working. We know where every product comes from, we check it before it leaves us, and we stay with our customers long after the first order.',
+  body: 'Adhiloka Group brings together three businesses that share one way of working. We know where every product comes from, and we stay with our customers long after the first order.',
 };
 
-/* Naskah blok tiap lini = naskah pembuka halaman lini itu (naskah pemilik,
-   komentar review 28 Nov 2026), supaya Our Businesses dan halaman lini sama. */
+/* Naskah blok tiap lini. 7 Des 2026 (audit, pemilik: "jangan double double"):
+   dulu sama persis dengan naskah pembuka halaman lini (naskah pemilik), jadi
+   paragraf yang sama tampil dua kali; kini ringkasan sendiri, dua kalimat,
+   pola portofolio adani.com/businesses. Naskah pemilik tetap di halaman lini. */
 export const BUSINESS_BODY: Record<string, string> = {
-  naturals: NATURALS_OPENING.paragraphs.join(' '),
-  seafood: SEAFOOD_OPENING.paragraphs.join(' '),
-  packaging: PACKAGING_OPENING.paragraphs.join(' '),
+  naturals:
+    'Essential oils, resinoids and extracts from resins, leaves, roots and spices, for perfumers and fragrance houses. Our perfumery also creates fragrances for fine fragrance and consumer products.',
+  seafood:
+    'Live lobster and the prized dried delicacies of the sea, from sea cucumber and fish maw to abalone. We select them for the dishes that mark a celebration.',
+  packaging:
+    'Garbage bags, carry bags, food containers, cups and wraps for the kitchens, cafés and shops that use them every day. Available in the sizes, colours and prints each business needs.',
 };

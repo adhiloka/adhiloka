@@ -13,7 +13,7 @@ export const MEDIA_INTRO: PageIntro = {
   metaTitle: 'Media',
   lede: 'News, stories and resources from the world of Adhiloka.',
   description:
-    'The Adhiloka newsroom: news, stories and media resources about natural ingredients and perfumery from Indonesia.',
+    'News, stories and media resources from Adhiloka Group: natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
   image: 'smelling-flowers',
   focus: '50% 15%',
   caption: 'smelling a handful of dried flowers',
@@ -45,7 +45,7 @@ export const NEWS_INTRO: PageIntro = {
   title: 'News',
   lede: 'News and stories from Adhiloka.',
   description:
-    'News and stories from Adhiloka, on natural ingredients, the people who grow them and the craft of perfumery.',
+    'News and stories from Adhiloka Group and its businesses.',
   caption: 'a rose with water drops, close',
   image: 'hero-still-hall',
 };
@@ -108,8 +108,8 @@ export const NEWS: Article[] = [
       "Indonesia's islands are home to some of the most familiar materials in perfumery: resins, woods, roots, leaves and spices. Each comes from its own landscape, with its own season.",
       'We work close to that source, so that what reaches the perfumer still carries the character of where it grew.',
     ],
-    shot: 'terraced fields on a misty hillside',
-    image: 'terraces-mist',
+    shot: 'terraced fields seen from above',
+    image: 'rice-terraces',
   },
   {
     slug: 'the-rhythm-of-the-harvest',
@@ -190,7 +190,7 @@ export const RESOURCES_INTRO: PageIntro = {
 /** Paragraf baku tentang perusahaan, untuk dikutip pers apa adanya. */
 export const BOILERPLATE = {
   title: 'About Adhiloka',
-  body: 'Adhiloka Group is a family of businesses in Indonesia. It supplies natural aromatic ingredients and creates fragrances, exports frozen and dried fish and shellfish, and supplies polymer resins, films and containers.',
+  body: 'Adhiloka Group is a family of businesses in Indonesia. It supplies natural aromatic ingredients and creates fragrances, offers live lobster and dried delicacies of the sea, and provides plastic packaging for food service and retail.',
 };
 
 /* ── Social Media (diparkir) ─────────────────────────────────────────── */

@@ -23,7 +23,7 @@ export const CAREERS_INTRO: PageIntro = {
   eyebrow: 'Connect',
   title: 'Careers',
   lede: '',
-  description: 'Careers at Adhiloka, in natural aromatic ingredients and perfumery.',
+  description: 'Careers at Adhiloka Group, in natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
   caption: 'technician at work in a laboratory',
   image: 'lab-technician',
 };
@@ -46,7 +46,7 @@ export const PARTNERS_INTRO: PageIntro = {
   eyebrow: 'Connect',
   title: 'Partner with Us',
   lede: '',
-  description: 'Partner with Adhiloka in natural aromatic ingredients and perfumery.',
+  description: 'Partner with Adhiloka Group as a supplier or business partner.',
   caption: 'four pairs of hands holding red coffee cherries',
   image: 'partner-hands-coffee',
 };
@@ -55,7 +55,9 @@ export const PARTNERS_PASSAGES: Passage[] = [
   {
     id: 'suppliers-partners',
     title: 'Suppliers & Partners',
-    body: 'Every great ingredient is the work of many hands. If you share our care for the plant and the people who grow it, there is a place for you alongside us.',
+    /* 7 Des 2026: umum untuk ketiga lini; "work of many hands" cukup di
+       kutipan halaman People. */
+    body: 'Good products begin with good partnerships. If you share our standards for quality and care, there is a place for you alongside us.',
     cta: 'Get in Touch',
     href: '/contact/?kind=partnership',
     caption: 'dried cloves in an open hand',

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { SOCIAL } from '../data/site';
 import { images } from '../data/images';
 import { BUSINESSES } from '../data/businesses';
+import { PEOPLE_TITLE } from '../data/pages/sustainability';
 
 /* Footer ala adani.com: logo dan ikon sosial di kiri, dua kolom berjudul,
  * satu kolom tautan tebal, lalu bar abu #c1c1c1 berisi hak cipta dan tautan
@@ -32,7 +33,7 @@ const COLUMNS = [
     head: { label: 'Sustainability', href: '/sustainability/' },
     links: [
       { label: 'Responsible Sourcing', href: '/sustainability/responsible-sourcing/' },
-      { label: 'Progress for People', href: '/sustainability/people/' },
+      { label: PEOPLE_TITLE, href: '/sustainability/people/' },
     ],
   },
 ];

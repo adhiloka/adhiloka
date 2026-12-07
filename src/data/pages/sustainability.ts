@@ -21,25 +21,30 @@ export const SUSTAINABILITY_INTRO: PageIntro = {
 };
 
 export const SUSTAINABILITY_OPENING = [
-  /* Situs grup (26 Nov 2026): pembuka untuk ketiga lini. */
-  'Our businesses depend on healthy land, healthy seas and the people who work them. We buy from growers and fishers we know, respect the seasons of each harvest and catch, and use materials with care, so the places behind our products can thrive for generations to come.',
+  /* Situs grup (26 Nov 2026): pembuka untuk ketiga lini. Dipadatkan 7 Des 2026. */
+  'Our businesses depend on healthy land, healthy seas and the people who work them. We buy from growers and fishers we know, follow the seasons of every harvest and catch, and use materials with care.',
 ];
 
+/* Nama halaman anak ditulis sama di menu, banner, kartu, chip beranda dan
+   footer (audit 7 Des 2026; dulu "Driving progress for people" di menu dan
+   "Progress for People" di footer). */
+export const PEOPLE_TITLE = 'Driving Progress for People';
+
 export const SUSTAINABILITY_CARDS: LinkCard[] = [
-  { title: 'Driving progress for people', href: '/sustainability/people/', image: 'rice-planting' },
+  { title: PEOPLE_TITLE, href: '/sustainability/people/', image: 'rice-planting' },
   { title: 'Responsible Sourcing', href: '/sustainability/responsible-sourcing/', image: 'rainforest-aerial' },
 ];
 
-export const SUSTAINABILITY_CLOSING = 'Good ingredients begin with respect, for nature and for people.';
+export const SUSTAINABILITY_CLOSING = 'Good products begin with respect, for nature and for people.';
 
-/* ── Driving progress for people ─────────────────────────────────────── */
+/* ── Driving Progress for People ─────────────────────────────────────── */
 
 export const PEOPLE_INTRO: PageIntro = {
   eyebrow: 'Sustainability',
-  title: 'Driving progress for people',
+  title: PEOPLE_TITLE,
   lede: '',
   description:
-    'How Adhiloka works with growers and their communities: direct relationships, a long-term view and respect for local knowledge.',
+    'How Adhiloka Group works with the growers, fishers and partners behind its products: direct relationships, a long-term view and respect for local knowledge.',
   caption: 'planting rice by hand',
   image: 'rice-planting',
 };
@@ -48,30 +53,30 @@ export const PEOPLE_PASSAGES: Passage[] = [
   {
     id: 'partnerships',
     title: 'Partnerships',
-    body: 'We work side by side with the people who grow and gather our ingredients. Buying close to the source keeps the chain short, and lets us agree on price and quality face to face.',
+    body: 'We work side by side with the growers, gatherers and fishers behind our products. Buying close to the source keeps the chain short and the relationship personal.',
     caption: 'two growers in a field with their harvest',
     image: 'growers-field',
   },
   {
     id: 'continuity',
     title: 'Continuity',
-    body: 'Our relationships last beyond one harvest. Growers who can count on a buyer season after season can plan ahead and look after their land, and quality stays steady from year to year.',
+    body: 'Our relationships last beyond one season. Suppliers who can count on us year after year can plan ahead and look after their land and waters, and quality stays steady.',
     caption: 'a tea picker at work on a hillside',
     image: 'tea-picker',
   },
   {
+    /* Tombol Responsible Sourcing dilepas 7 Des 2026: tujuannya sama dengan
+       kartu Explore More di bawahnya. */
     id: 'knowledge',
     title: 'Knowledge',
-    body: 'When to harvest, how to dry, how to tell good material by touch and smell: this is knowledge learned in the field and handed down between generations. We respect it, learn from it and help pass it on.',
-    cta: 'Responsible Sourcing',
-    href: '/sustainability/responsible-sourcing/',
+    body: 'When to harvest, how to dry, how to judge quality by touch and smell: this knowledge is learned in the field and at sea, and handed down between generations. We respect it and learn from it.',
     caption: 'cloves sorted by hand',
     image: 'cloves-sorting',
   },
 ];
 
 export const PEOPLE_QUOTE: Quote = {
-  text: 'Every ingredient carries the work of *many hands*. Each of them deserves *our respect*.',
+  text: 'Everything we supply carries the work of *many hands*. Each of them deserves *our respect*.',
   attribution: 'Adhiloka',
 };
 
@@ -127,17 +132,17 @@ export const SOURCING_PASSAGES: Passage[] = [
   {
     id: 'source',
     title: 'Close to the Source',
-    body: 'We stay close to the places where our ingredients grow. We know the growers, the land and the season behind each material, and can say where it comes from.',
+    body: 'We stay close to the places where our ingredients grow. We know the growers, the land and the season behind each material.',
     caption: 'growers standing in their garden',
     image: 'farmers-standing',
   },
   {
+    /* 7 Des 2026: tombol Our Purpose dan foto banner Our Purpose dilepas,
+       karena kartu Our Purpose dengan foto yang sama ada tepat di bawahnya. */
     id: 'land',
     title: 'Land',
-    body: 'We take only what nature can give, so that plants recover and landscapes stay alive. Resins are tapped with care for the tree, leaves and spices are harvested in season, and we favour material grown among the forest.',
-    cta: 'Our Purpose',
-    href: '/about/our-purpose/',
-    caption: 'golden terraced fields in morning mist',
-    image: 'hero-misty-terraces',
+    body: 'Resins are tapped with care for the tree, and leaves and spices are harvested in season. We favour material grown among the forest, so the land stays alive for the next harvest.',
+    caption: 'tree canopy seen from below',
+    image: 'canopy-from-below',
   },
 ];

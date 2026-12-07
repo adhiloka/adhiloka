@@ -165,7 +165,7 @@ export const NATURALS_PANES: BusinessPane[] = [
     image: 'hero-tea-hills',
     chips: [
       { label: 'Responsible Sourcing', href: '/sustainability/responsible-sourcing/' },
-      { label: 'Progress for People', href: '/sustainability/people/' },
+      { label: 'Driving Progress for People', href: '/sustainability/people/' },
       { label: 'Partnerships', href: '/sustainability/people/#partnerships' },
     ],
     href: '/sustainability/',

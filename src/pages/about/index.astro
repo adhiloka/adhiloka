@@ -1,42 +1,28 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import QuoteSplit from '../../components/QuoteSplit.astro';
 import VisionSlider from '../../components/blocks/VisionSlider.astro';
-import InfoGrid from '../../components/blocks/InfoGrid.astro';
 import CardGrid from '../../components/blocks/CardGrid.astro';
-import {
-  ABOUT_INTRO,
-  ABOUT_WHO,
-  ABOUT_CARDS,
-  ABOUT_MORE,
-  PURPOSE_VALUES,
-} from '../../data/pages/about';
-import { GROUP_QUOTE } from '../../data/pages/home';
+import { ABOUT_INTRO, ABOUT_WHO, ABOUT_CARDS, ABOUT_MORE } from '../../data/pages/about';
 
-/* Susunan halaman /about-us adani.com: banner, kutipan terbelah, visi
- * (slider foto fade), konten + foto, nilai, kartu. Angka sekilas, pimpinan
- * dan teaser Our Journey dilepas 10 Nov 2026 sampai datanya ada (lihat
- * catatan "Diparkir" di data/pages/about.ts). "Awards & Accolades" dilewati:
- * tidak ada penghargaan untuk dicantumkan. */
+/* Susunan halaman /about-us adani.com: banner, visi (slider foto fade), kartu.
+ * Angka sekilas, pimpinan dan teaser Our Journey dilepas 10 Nov 2026 sampai
+ * datanya ada (lihat catatan "Diparkir" di data/pages/about.ts). "Awards &
+ * Accolades" dilewati: tidak ada penghargaan untuk dicantumkan.
+ * Audit 7 Des 2026 (pemilik: "jangan double double"): kutipan grup dan Our
+ * Values dilepas dari halaman ini karena sama persis dengan kutipan beranda
+ * dan nilai di Our Purpose. */
 ---
 
 <PageLayout intro={ABOUT_INTRO} bannerTitle="About Us">
-  {/* Situs grup (26 Nov 2026): kutipan grup, foto sama dengan kutipan beranda. */}
-  <QuoteSplit text={GROUP_QUOTE.text} cta="Discover More" href="/about/our-purpose/" image={GROUP_QUOTE.image} alt={GROUP_QUOTE.alt} />
-
   <VisionSlider
     heading="Who We Are"
     body={ABOUT_WHO}
     slides={[
       { image: 'star-anise-mace', alt: 'Star anise and mace, close' },
       { image: 'about-sea', alt: 'Fishing boats at anchor on calm water' },
-      { image: 'about-plastics', alt: 'Strawberries in clear plastic punnets' },
+      { image: 'pk-food', alt: 'Clear hinged plastic food container' },
     ]}
   />
-
-
-
-  <InfoGrid title="Our Values" items={PURPOSE_VALUES} grey />
 
   <CardGrid title="Explore More" cards={[...ABOUT_CARDS, ABOUT_MORE]} />
 </PageLayout>

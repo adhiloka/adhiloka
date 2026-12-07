@@ -40,8 +40,9 @@ export const REGIONS: RegionInfo[] = [
     name: 'Kalimantan',
     coords: [114.0, 0.3],
     note: 'Balsams and pepper from the lowland forest.',
-    image: 'jungle-waterfall',
-    shot: 'dense rainforest with a small waterfall',
+    /* 7 Des 2026: dulu jungle-waterfall, nyaris kembar dengan foto banner peta (jungle-stream). */
+    image: 'rainforest-sunbeams',
+    shot: 'sunlight through tall rainforest trees',
   },
   {
     name: 'Sulawesi',

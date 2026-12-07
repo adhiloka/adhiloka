@@ -81,7 +81,7 @@ export const NAV: NavItem[] = [
       shot: 'hands holding a seedling in soil',
       image: 'hero-hands-seedling',
       links: [
-        { label: 'Driving progress for people', href: '/sustainability/people/' },
+        { label: 'Driving Progress for People', href: '/sustainability/people/' },
         { label: 'Responsible Sourcing', href: '/sustainability/responsible-sourcing/' },
       ],
     },
@@ -132,8 +132,8 @@ export const SOCIAL: { label: string; href: string }[] = [];
 export const SEARCH_SUGGESTIONS = [
   { label: 'Benzoin Sumatra', href: '/ingredients/catalog/benzoin-sumatra/' },
   { label: 'Patchouli', href: '/ingredients/catalog/patchouli/' },
-  { label: 'Fine seafood', href: '/fine-seafood/' },
-  { label: 'Packaging & plastic solutions', href: '/packaging-plastic-solutions/' },
+  { label: 'Fine Seafood', href: '/fine-seafood/' },
+  { label: 'Packaging & Plastic Solutions', href: '/packaging-plastic-solutions/' },
   { label: 'Perfumery', href: '/perfumery/' },
   { label: 'Sample request', href: '/contact/?kind=sample' },
 ];

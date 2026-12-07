@@ -22,7 +22,7 @@ export const INGREDIENTS_INTRO: PageIntro = {
 
 /* Juga dipakai katalog PDF (tools/pdf/build.mjs). */
 export const INGREDIENTS_OPENING = [
-  'Resins, leaves, roots and spices have shaped perfumery for generations. We follow each one from the plant to the finished material, so that what reaches the perfumer keeps the character of where it grew. Our palette serves fine fragrance, personal care and home care.',
+  'Resins, leaves, roots and spices have shaped perfumery for generations. We follow each one from the plant to the finished ingredient, for fine fragrance, personal care and home care.',
 ];
 
 /* Lima halaman anak, urutan sama dengan menu (NAV di site.ts). Dipakai
@@ -73,7 +73,7 @@ export const NATURAL_INTRO: PageIntro = {
 
 export const NATURAL_CATALOG = {
   title: 'Ingredient Catalog',
-  text: 'Every ingredient in our range, with its botanical name, olfactive profile and place in perfumery. Samples and specifications can be requested from each page.',
+  text: 'Every ingredient in our range, with its botanical name, olfactive profile and place in perfumery.',
   cta: 'Explore the Catalog',
 };
 
@@ -98,7 +98,7 @@ export const CATALOG_INTRO: PageIntro = {
   title: 'Ingredient Catalog',
   lede: '',
   description:
-    'The Adhiloka ingredients catalog: essential oils, resinoids, absolutes, CO2 extracts and extracts from benzoin, patchouli, vetiver, clove, nutmeg, cinnamon and other Indonesian botanicals, each with its product code and typical specification.',
+    'The Adhiloka ingredient catalog: essential oils, resinoids, absolutes and CO2 extracts from benzoin, patchouli, vetiver, clove, nutmeg, cinnamon and other Indonesian botanicals, each with its product code and specification.',
   caption: 'grower holding freshly picked lychees',
   image: 'hero-farmer-lychees',
 };

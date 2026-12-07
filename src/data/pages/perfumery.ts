@@ -39,7 +39,7 @@ export const PERFUMERY_AREAS: Passage[] = [
   {
     id: 'fine-fragrance',
     title: 'Fine Fragrance',
-    body: 'Perfumes with a signature of their own, composed hand in hand with each brand. Our perfumers start from the story a brand wants to tell and refine the fragrance until it tells it. Naturals sit at the heart of the work, for depth and a sense of life on the skin.',
+    body: 'Perfumes with a signature of their own, composed hand in hand with each brand. Our perfumers start from the story a brand wants to tell and build the fragrance around it, with naturals for depth and a sense of life on the skin.',
     caption: 'perfumer blending with a pipette',
     image: 'hero-perfumer-blending',
   },
@@ -55,7 +55,7 @@ export const PERFUMERY_AREAS: Passage[] = [
 export const PERFUMERY_INNOVATION: { title: string; body: string }[] = [
   {
     title: 'Long-Lasting Freshness',
-    body: 'Encapsulation and controlled release hold a fragrance on skin, hair and fabric, then let it go with movement and touch. Freshness lasts through the day.',
+    body: 'Encapsulation and controlled release hold a fragrance on skin, hair and fabric, then let it go with movement and touch throughout the day.',
   },
   {
     title: 'Bloom',
@@ -75,7 +75,7 @@ export const PERFUMERY_INNOVATION: { title: string; body: string }[] = [
   },
   {
     title: 'Mindful Design',
-    body: 'Fragrances built with biodegradable and renewable ingredients, in concentrated formats that use less material and less packaging. Responsibility is part of the formula from the start.',
+    body: 'Fragrances built with biodegradable and renewable ingredients. Concentrated formats use less material and less packaging.',
   },
 ];
 

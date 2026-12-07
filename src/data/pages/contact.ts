@@ -19,7 +19,7 @@ export const OFFICES = [
   {
     role: 'General enquiries',
     city: 'Adhiloka Group',
-    address: 'Samples, quotations, fragrance projects, fine seafood, packaging and plastic solutions, and press.',
+    address: 'Samples, quotations, partnerships and press, for all our businesses.',
     contact: 'info@adhiloka.com',
     href: 'mailto:info@adhiloka.com',
   },
