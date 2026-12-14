@@ -46,7 +46,7 @@ export const PERFUMERY_AREAS: Passage[] = [
   {
     id: 'consumer-fragrance',
     title: 'Consumer Fragrance',
-    body: 'Fragrance is often the first thing people notice about a product, and the reason they choose it again. We create scents for personal care, home care and fabric care that stay true in use.',
+    body: 'We create scents for personal care, home care and fabric care that stay true in use.',
     caption: 'reed diffuser in an amber glass bottle at home',
     image: 'reed-diffuser-home',
   },
