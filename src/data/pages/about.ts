@@ -65,7 +65,7 @@ export const BUSINESS_PASSAGES: Passage[] = [
   {
     id: 'source',
     title: 'Sourcing',
-    body: 'Our work starts where the plants grow. We buy from growers and gatherers we know, follow each harvest through its season and choose the raw material by eye and by nose.',
+    body: 'Our work starts where the plants grow. We stay close to the land, the seasons and the growers behind every ingredient.',
     cta: 'Responsible Sourcing',
     href: '/sustainability/responsible-sourcing/',
     caption: 'rainforest seen from above',
@@ -83,7 +83,7 @@ export const BUSINESS_PASSAGES: Passage[] = [
   {
     id: 'ingredients',
     title: 'Ingredients',
-    body: 'Essential oils, resinoids and extracts for fragrance houses, independent perfumers and makers of scented products. Every ingredient is evaluated before it is released, and most conversations begin with a sample.',
+    body: 'Essential oils, resinoids and extracts for fragrance houses, independent perfumers and makers of scented products.',
     cta: 'Ingredient Catalog',
     href: '/ingredients/catalog/',
     caption: 'grower holding freshly picked lychees',
@@ -92,7 +92,7 @@ export const BUSINESS_PASSAGES: Passage[] = [
   {
     id: 'perfumery',
     title: 'Perfumery',
-    body: 'Alongside our ingredients, we create fragrances for fine fragrance and consumer products. Our perfumers work closely with each client, from the first brief to the final formula, with the naturals we know best at the heart of the palette.',
+    body: 'Alongside our ingredients, we create fragrances for fine fragrance and consumer products. The naturals we know best give each one its depth.',
     cta: 'Perfumery',
     href: '/perfumery/',
     caption: 'smelling a handful of dried flowers',
@@ -131,7 +131,7 @@ export const PURPOSE_VALUES: { title: string; body: string }[] = [
   },
   {
     title: 'Quality',
-    body: 'Every product is selected with care and checked before it reaches a customer. The same standard holds for an essential oil, a lobster or a food container.',
+    body: 'Quality comes first in everything we supply. The same standard holds for an essential oil, a lobster or a food container.',
   },
   {
     title: 'Reliability',

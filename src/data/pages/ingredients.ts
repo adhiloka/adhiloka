@@ -47,7 +47,7 @@ export const INGREDIENTS_MILESTONES: Milestone[] = [
 
 export const INGREDIENTS_COLLECTIONS_BODY: Record<string, string> = {
   Resin: 'Warm, balsamic materials tapped from the bark of living trees. Resins bring depth, sweetness and lasting power to amber, oriental and gourmand accords.',
-  Root: 'Earthy, woody materials from roots that are dried and rested before processing. They give structure and elegance to the base of a fragrance.',
+  Root: 'Earthy, woody materials from the roots of aromatic plants. They give structure and elegance to the base of a fragrance.',
   Leaf: 'Green, deep and lasting materials distilled from dried leaves. They anchor chypre and woody compositions and grow richer as they dry down.',
   Spice: 'Warm, vivid materials from buds, seeds, barks, arils and rhizomes. Spices add brightness to an opening and warmth to the heart of a fragrance.',
   Wood: 'Sandalwood, barks and woody materials with a creamy or earthy depth. They give body and softness to the heart and base of a composition.',
@@ -134,31 +134,31 @@ export type Route = { name: string; note: string };
 export const ROUTES: Route[] = [
   {
     name: 'Steam Distillation',
-    note: 'The classic route to essential oils from leaves, roots, woods, barks and spices. Each material is distilled on its own terms, for oils that are clear, true to the plant and the backbone of most natural palettes.',
+    note: 'The classic route to essential oils from leaves, roots, woods, barks and spices. Each material is distilled on its own terms, for oils that are clear and true to the plant.',
   },
   {
     name: 'Solvent Extraction',
-    note: 'Flowers and resins give their scent more fully to extraction than to steam. The concretes, absolutes and resinoids that result are rich and deep, and give a fragrance warmth and body.',
+    note: 'Concretes, absolutes and resinoids from flowers and resins. Rich and deep, they give a fragrance warmth and body.',
   },
   {
     name: 'Supercritical CO₂ Extraction',
-    note: 'Carbon dioxide at low temperature gives extracts that stay remarkably close to the raw material. Delicate notes are kept intact and no solvent remains, a natural choice for clean formulas.',
+    note: 'Extracts that stay close to the living material, with their most delicate notes intact. A natural choice for clean formulas.',
   },
   {
     name: 'Molecular Distillation',
-    note: 'A gentle refinement that lightens colour and removes unwanted facets from oils and absolutes. The material keeps its character and becomes easier to use in fine fragrance and delicate bases.',
+    note: 'Oils and absolutes that are lighter in colour and cleaner in profile, with all their character. Refined for fine fragrance and delicate bases.',
   },
   {
     name: 'Fractional Distillation',
-    note: 'An essential oil is a blend of many molecules. Fractionation lets us offer a single facet, a heart or a natural isolate on its own, for greater precision in the formula.',
+    note: 'A single facet, a heart or a natural isolate, taken from the whole oil. Fractions give the perfumer greater precision in the formula.',
   },
   {
     name: 'Cold Expression',
-    note: 'Citrus oils are pressed from the peel without heat, which keeps their bright, sparkling freshness. They give the lift and radiance that open so many fragrances, from colognes to modern florals.',
+    note: 'Citrus oils with all their bright, sparkling freshness. They give the lift and radiance that open so many fragrances, from colognes to modern florals.',
   },
   {
     name: 'Infusion & Tincture',
-    note: 'Some naturals are best steeped slowly in alcohol. Tinctures and infusions give soft, rounded materials with a texture of their own, prized in fine fragrance for their warmth and natural feel.',
+    note: 'Soft, rounded materials with a texture of their own. Tinctures and infusions are prized in fine fragrance for their warmth and natural feel.',
   },
   {
     name: 'Co-Distillation',
@@ -166,26 +166,26 @@ export const ROUTES: Route[] = [
   },
   {
     name: 'Pyrogenation',
-    note: 'Woods and resins heated in a closed vessel release dark, smoky and leathery notes. Used in small touches, these materials add depth and a tactile warmth to woody, amber and leather accords.',
+    note: 'Dark, smoky and leathery notes from woods and resins. In small touches, they add depth and a tactile warmth to woody, amber and leather accords.',
   },
 ];
 
 export const TECHNOLOGY_SCIENCE: Route[] = [
   {
     name: 'Headspace Analysis',
-    note: 'The scent of a living flower is not the same as that of its oil. Headspace analysis captures the air around the plant, so perfumers can recreate nature as it is, without harvesting a thing.',
+    note: 'The scent of a living flower, captured as it is in nature. Headspace gives perfumers notes that no extraction can reach.',
   },
   {
     name: 'Biotechnology',
-    note: 'Fermentation turns renewable feedstocks into fragrance ingredients that nature makes only in tiny amounts. It opens new notes to the perfumer and eases the pressure on scarce natural resources.',
+    note: 'Fragrance ingredients from fermentation, made with renewable feedstocks. They open new notes to the perfumer and ease the pressure on scarce natural resources.',
   },
   {
     name: 'Green Chemistry',
-    note: 'Molecules and processes designed around renewable carbon, less energy and fewer steps. The ingredients that result are made to biodegrade, and still perform as they should in the formula.',
+    note: 'Molecules designed around renewable carbon and made to biodegrade. In the formula, they perform as a perfumer expects.',
   },
   {
     name: 'Upcycling',
-    note: 'By-products of the food and spice trades still hold valuable scent. Recovering it gives these materials a second life and adds new naturals to the palette with a lighter footprint.',
+    note: 'New naturals from the by-products of the food and spice trades. A second life for the material, and a lighter footprint for the palette.',
   },
 ];
 
@@ -203,8 +203,8 @@ export const TECHNOLOGY_RANGE: string[] = [
 export const TECHNOLOGY_PASSAGES: Passage[] = [
   {
     id: 'quality',
-    title: 'Quality & Compliance',
-    body: 'Every batch is checked against its specification before it leaves us, by analysis and by nose. Each delivery matches the one before, and travels with the documents its market asks for.',
+    title: 'Quality in Every Batch',
+    body: 'Every ingredient is held to its specification, batch after batch. Perfumers and regulatory teams can rely on what arrives.',
     cta: 'Request Documents',
     href: '/contact/?kind=specification',
     caption: 'flash point tester in a laboratory',

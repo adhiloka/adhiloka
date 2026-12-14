@@ -27,7 +27,7 @@ export const PACKAGING_ITEMS: LineItem[] = [
     local: 'Kantong Sampah',
     image: 'pm-trash-bags' as ImageKey,
     alt: 'Black garbage bag tied at the top',
-    note: 'Bin liners for kitchens, dining areas and back of house, used every day and always in demand.',
+    note: 'Bin liners for kitchens, dining areas and back of house.',
     usage: 'Kitchens, dining rooms, rooms and public areas, back of house and waste stations.',
     types: ['Sizes from 10 to 150 L', 'Black, clear or colour-coded', 'Printed or plain', 'Co-extruded or single-layer film', 'Flat or star-sealed', 'Flat packs or rolls'],
     spec: [

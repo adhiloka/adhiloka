@@ -31,7 +31,7 @@ export const PERFUMERY_INTRO: PageIntro = {
 };
 
 export const PERFUMERY_OPENING = [
-  'Scent stirs memory, sets a mood and gives a product its character. Our perfumers, evaluators and technical teams work as one, from the first brief to the finished fragrance, bringing naturals and molecules together in compositions people remember.',
+  'Scent stirs memory and gives a product its character. Our perfumers bring naturals and molecules together in fragrances people remember.',
 ];
 
 /** Dua bidang kreasi. Id-nya ditaut mega-menu, footer dan tile beranda. */
@@ -39,14 +39,14 @@ export const PERFUMERY_AREAS: Passage[] = [
   {
     id: 'fine-fragrance',
     title: 'Fine Fragrance',
-    body: 'Perfumes with a signature of their own, composed hand in hand with each brand. Our perfumers start from the story a brand wants to tell and build the fragrance around it, with naturals for depth and a sense of life on the skin.',
+    body: 'Perfumes with a signature of their own, composed hand in hand with each brand. Naturals give them depth and a sense of life on the skin.',
     caption: 'perfumer blending with a pipette',
     image: 'hero-perfumer-blending',
   },
   {
     id: 'consumer-fragrance',
     title: 'Consumer Fragrance',
-    body: 'Fragrance is often the first thing people notice about a product, and the reason they choose it again. We create scents for personal care, home care and fabric care that stay true in use and fit the base, the brief and the market.',
+    body: 'Fragrance is often the first thing people notice about a product, and the reason they choose it again. We create scents for personal care, home care and fabric care that stay true in use.',
     caption: 'reed diffuser in an amber glass bottle at home',
     image: 'reed-diffuser-home',
   },
@@ -55,34 +55,34 @@ export const PERFUMERY_AREAS: Passage[] = [
 export const PERFUMERY_INNOVATION: { title: string; body: string }[] = [
   {
     title: 'Long-Lasting Freshness',
-    body: 'Encapsulation and controlled release hold a fragrance on skin, hair and fabric, then let it go with movement and touch throughout the day.',
+    body: 'Fragrance that stays on skin, hair and fabric, and comes alive with movement and touch throughout the day.',
   },
   {
     title: 'Bloom',
-    body: 'A fragrance should open at the right moment: as a shampoo lathers, a candle warms or laundry is unfolded. We design and test for that moment.',
+    body: 'A fragrance that opens at the right moment: as a shampoo lathers, a candle warms or laundry is unfolded.',
   },
   {
     title: 'Malodour Control',
-    body: 'Unwanted odours in the home, on fabric and on the body are neutralised rather than covered up. The fragrance is left to be enjoyed on a clean background.',
+    body: 'Unwanted odours in the home, on fabric and on the body are neutralised at the source. The fragrance is enjoyed on a clean background.',
   },
   {
     title: 'Emotion & Wellbeing',
-    body: 'Scent acts directly on mood. We study how a fragrance is felt as well as smelled, and create scents that calm, refresh or lift the spirit.',
+    body: 'Scent acts directly on mood. We create fragrances that calm, refresh or lift the spirit.',
   },
   {
     title: 'Digital Creation',
-    body: 'Data and AI tools work at the perfumer’s side, suggesting directions and predicting performance. The creative decisions stay with the perfumer.',
+    body: 'Data and AI at the perfumer’s side, opening new directions in creation.',
   },
   {
     title: 'Mindful Design',
-    body: 'Fragrances built with biodegradable and renewable ingredients. Concentrated formats use less material and less packaging.',
+    body: 'Fragrances built with biodegradable and renewable ingredients, in concentrated formats that use less material and less packaging.',
   },
 ];
 
 export const PERFUMERY_PALETTE: Passage = {
   id: 'palette',
   title: 'Our Palette',
-  body: 'Essential oils, absolutes, resinoids and extracts sit alongside fragrance molecules and specialty bases. Naturals bring depth and a sense of origin, molecules bring lift and stability, and our perfumers are free to make each fragrance its own.',
+  body: 'Essential oils, absolutes, resinoids and extracts sit alongside fragrance molecules and specialty bases. A full palette, for fragrances with depth, lift and a character of their own.',
   cta: 'Explore Ingredients',
   href: '/ingredients/',
   caption: 'dried flowers in glass vials',

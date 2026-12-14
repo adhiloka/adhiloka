@@ -16,7 +16,7 @@ export const OUR_BUSINESSES_INTRO: PageIntro = {
 
 export const OUR_BUSINESSES_OPENING = {
   title: 'One Group, Rooted in Indonesia',
-  body: 'Adhiloka Group brings together three businesses that share one way of working. We know where every product comes from, and we stay with our customers long after the first order.',
+  body: 'Adhiloka Group works across three industries, each with its own customers and its own craft. The same care goes into everything we supply.',
 };
 
 /* Naskah blok tiap lini. 7 Des 2026 (audit, pemilik: "jangan double double"):

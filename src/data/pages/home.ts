@@ -74,7 +74,7 @@ export const PILLARS: Pillar[] = [
   {
     label: 'Land',
     headline: ['From', 'the land'],
-    stat: 'Bought only when the plant is ready',
+    stat: 'Gathered when the plant is ready',
     cta: 'How We Source',
     href: '/sustainability/responsible-sourcing/',
     image: 'spice-box',

@@ -32,7 +32,7 @@ export const CAREERS_PASSAGES: Passage[] = [
   {
     id: 'working-here',
     title: 'Working at Adhiloka',
-    body: 'We welcome applications at any time. Send your CV and a short note, and we will be in touch when a role fits.',
+    body: 'We welcome people who share our care for quality, in every one of our businesses. Applications are open throughout the year.',
     cta: 'Send Your CV',
     href: '/contact/?kind=careers',
     caption: 'researcher at work in a bright laboratory',

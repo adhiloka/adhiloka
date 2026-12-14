@@ -22,7 +22,7 @@ export const SUSTAINABILITY_INTRO: PageIntro = {
 
 export const SUSTAINABILITY_OPENING = [
   /* Situs grup (26 Nov 2026): pembuka untuk ketiga lini. Dipadatkan 7 Des 2026. */
-  'Our businesses depend on healthy land, healthy seas and the people who work them. We buy from growers and fishers we know, follow the seasons of every harvest and catch, and use materials with care.',
+  'Our businesses depend on healthy land, healthy seas and the people who work them. We stay close to all three, and treat what they give us with care.',
 ];
 
 /* Nama halaman anak ditulis sama di menu, banner, kartu, chip beranda dan
@@ -35,7 +35,7 @@ export const SUSTAINABILITY_CARDS: LinkCard[] = [
   { title: 'Responsible Sourcing', href: '/sustainability/responsible-sourcing/', image: 'rainforest-aerial' },
 ];
 
-export const SUSTAINABILITY_CLOSING = 'Good products begin with respect, for nature and for people.';
+export const SUSTAINABILITY_CLOSING = 'For nature, and for the people behind every product.';
 
 /* ── Driving Progress for People ─────────────────────────────────────── */
 
@@ -52,15 +52,15 @@ export const PEOPLE_INTRO: PageIntro = {
 export const PEOPLE_PASSAGES: Passage[] = [
   {
     id: 'partnerships',
-    title: 'Partnerships',
-    body: 'We work side by side with the growers, gatherers and fishers behind our products. Buying close to the source keeps the chain short and the relationship personal.',
+    title: 'Side by Side at the Source',
+    body: 'We work side by side with the growers, gatherers and fishers behind our products. They are partners in everything we supply.',
     caption: 'two growers in a field with their harvest',
     image: 'growers-field',
   },
   {
     id: 'continuity',
-    title: 'Continuity',
-    body: 'Our relationships last beyond one season. Suppliers who can count on us year after year can plan ahead and look after their land and waters, and quality stays steady.',
+    title: 'Relationships Built to Last',
+    body: 'We build relationships for the long term. The people we work with grow with us, harvest after harvest and catch after catch.',
     caption: 'a tea picker at work on a hillside',
     image: 'tea-picker',
   },
@@ -68,8 +68,8 @@ export const PEOPLE_PASSAGES: Passage[] = [
     /* Tombol Responsible Sourcing dilepas 7 Des 2026: tujuannya sama dengan
        kartu Explore More di bawahnya. */
     id: 'knowledge',
-    title: 'Knowledge',
-    body: 'When to harvest, how to dry, how to judge quality by touch and smell: this knowledge is learned in the field and at sea, and handed down between generations. We respect it and learn from it.',
+    title: 'Knowledge Handed Down',
+    body: 'The skills behind our products are learned in the field and at sea, and handed down through generations. We honour that knowledge and learn from it every day.',
     caption: 'cloves sorted by hand',
     image: 'cloves-sorting',
   },
@@ -104,27 +104,27 @@ export const SOURCING_CHAIN: Step[] = [
   {
     n: '02',
     title: 'The harvest',
-    body: 'Each material is gathered in its season, by growers who know when a leaf, a bud or a resin is ready. Good timing shows in the finished ingredient.',
+    body: 'Each material is gathered in its season, by growers who know when a leaf, a bud or a resin is ready.',
   },
   {
     n: '03',
     title: 'The selection',
-    body: 'Raw material is sorted by hand and checked by eye and by nose. Only what meets the standard moves on to processing.',
+    body: 'We select each harvest for the character perfumers look for: clean, rich and true to the plant.',
   },
   {
     n: '04',
     title: 'The process',
-    body: 'Distillation or extraction turns the raw material into an ingredient. The method is chosen to keep its natural character.',
+    body: 'Distillation and extraction turn the raw material into essential oils, resinoids and extracts, each true to the plant it came from.',
   },
   {
     n: '05',
     title: 'The evaluation',
-    body: 'Each batch is analysed and smelled against its reference before it is released, so that one delivery matches the next.',
+    body: 'The same character in every delivery. Perfumers can build a formula on our ingredients and return to them with confidence.',
   },
   {
     n: '06',
     title: 'The delivery',
-    body: 'The finished ingredient is packed, documented and shipped, then followed until it arrives with the client.',
+    body: 'Each ingredient reaches the perfumer ready for the formula, wherever the fragrance is made.',
   },
 ];
 
@@ -140,8 +140,8 @@ export const SOURCING_PASSAGES: Passage[] = [
     /* 7 Des 2026: tombol Our Purpose dan foto banner Our Purpose dilepas,
        karena kartu Our Purpose dengan foto yang sama ada tepat di bawahnya. */
     id: 'land',
-    title: 'Land',
-    body: 'Resins are tapped with care for the tree, and leaves and spices are harvested in season. We favour material grown among the forest, so the land stays alive for the next harvest.',
+    title: 'Caring for the Land',
+    body: 'Resins are tapped with care for the tree, and leaves and spices are harvested in their season. The land that gives today is left ready to give again.',
     caption: 'tree canopy seen from below',
     image: 'canopy-from-below',
   },

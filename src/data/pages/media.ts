@@ -75,8 +75,8 @@ export const NEWS: Article[] = [
     standfirst: 'Every Adhiloka ingredient, with its scent and the products we make from it, now in one place.',
     body: [
       'Our ingredient catalog is now online. Each ingredient has its own page, with its scent, its place in perfumery and the products we make from it.',
-      'Perfumers and buyers can search by name, product code or scent, and request a sample from the same page.',
-      'A PDF edition of the catalog can be downloaded to read offline or share with a team.',
+      'Perfumers and buyers can search by name, product code or scent.',
+      'A PDF edition of the catalog is available to download.',
     ],
     shot: 'spoons of seeds and dried spices',
     image: 'seed-spoons',
@@ -106,7 +106,7 @@ export const NEWS: Article[] = [
     body: [
       'Every ingredient we offer starts long before it reaches a laboratory. It begins with a tree, a field or a leaf, and with the people who know how to look after them.',
       "Indonesia's islands are home to some of the most familiar materials in perfumery: resins, woods, roots, leaves and spices. Each comes from its own landscape, with its own season.",
-      'We work close to that source, so that what reaches the perfumer still carries the character of where it grew.',
+      'We work close to that source, and what reaches the perfumer still carries the character of where it grew.',
     ],
     shot: 'terraced fields seen from above',
     image: 'rice-terraces',
@@ -119,9 +119,9 @@ export const NEWS: Article[] = [
     standfirst:
       'Every natural ingredient follows the seasons, and timing matters as much as care.',
     body: [
-      'Natural ingredients do not arrive on a schedule of our choosing. Each one follows its own season, set by rain, sun and the life of the plant.',
+      'Each natural ingredient follows its own season, set by rain, sun and the life of the plant.',
       'Knowing when to gather a leaf, a seed or a resin is knowledge passed between growers, and it shapes the character of what we receive.',
-      'We plan around those seasons, so that the ingredients we supply are gathered at the right moment and handled with care.',
+      'We follow those seasons alongside them, year after year.',
     ],
     shot: 'a grower spreading the harvest to dry',
     image: 'grain-drying',
