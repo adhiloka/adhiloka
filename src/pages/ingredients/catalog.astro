@@ -8,6 +8,7 @@ import { CATALOG_INTRO } from '../../data/pages/ingredients';
 import { CATALOG_DOWNLOAD as cat, formatSize } from '../../data/downloads';
 import ComparePick from '../../components/blocks/ComparePick.astro';
 import CompareBar from '../../components/blocks/CompareBar.astro';
+import { itemListLd } from '../../data/structured';
 import '../../styles/catalog-bar.css';
 
 /* Katalog bahan (dirombak 15 Nov 2026, pemilik). Rujukan: Ingredient Catalog
@@ -70,7 +71,7 @@ const compareItems = MATERIALS.map((m) => ({
 }));
 ---
 
-<PageLayout intro={CATALOG_INTRO}>
+<PageLayout intro={CATALOG_INTRO} jsonLd={itemListLd('Ingredient Catalog', MATERIALS.map((m) => ({ name: m.name, href: materialHref(m.slug) })))}>
   <section class="sec cat" data-catalog data-facets="family scent" data-alias data-compare-root="ingredients">
     <div class="wrap">
       <form class="cat__form" data-cat-form role="search" aria-label="Search the catalog">

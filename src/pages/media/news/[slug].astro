@@ -16,7 +16,7 @@ const { article } = Astro.props as { article: Article };
 const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
 ---
 
-<BaseLayout title={article.title} description={article.standfirst} active="/media/" inner>
+<BaseLayout title={article.title} description={article.standfirst} active="/media/" image={article.image} inner>
   <PageBanner title={article.title} image={article.image} alt={article.shot} half />
 
   <article class="sec art">

@@ -398,6 +398,17 @@ Tanda logonya sama persis dengan versi sebelumnya, jadi favicon tidak berubah.
 3. **Data** untuk halaman yang diparkir dan untuk spesifikasi bahan (lihat di atas).
 4. **JSON-LD.** Telepon, `foundingDate` dan alamat masih dilepas (formulir A2–A5).
 
+## Ditemukan buyer luar negeri (15 Des 2026)
+
+Tahap 1 proyek vault `projects/Website for overseas buyers.md`:
+
+- **Data terstruktur** (`src/data/structured.ts`, dicetak `BaseLayout` lewat prop `jsonLd` dan `crumbs`): `Product` di halaman produk dan item lini, `ProductGroup` di halaman bahan, `ItemList` di tiga katalog, `BreadcrumbList` di halaman katalog. Isinya hanya yang tampil di halaman (nama, kode, jenis, nama botani, INCI, CAS, EC, FEMA); tanpa harga, stok, ulasan, sertifikat.
+- **Judul dan deskripsi**: halaman bahan dan produk berjudul `Nama (latin), Indonesia`; deskripsinya `productDescription` / `materialDescription` (jenis, asal, wangi, CAS, "Bulk supply from Adhiloka.").
+- **Foto bagikan per halaman**: prop `image` di `BaseLayout` (kunci `images.ts`); `PageLayout` mengisi dari foto banner, halaman bahan/produk/item dari foto bahannya, beranda dari slide pertama, berita dari foto artikel.
+- **`/llms.txt`** (`src/pages/llms.txt.ts`): ringkasan situs dan seluruh katalog untuk mesin AI, dibangun dari data yang sama.
+- **Formulir**: kolom Country; Quantity dan Destination hanya tampil untuk Quotation (`data-quote`); pesan terima kasih memuat unduhan katalog. Nama kolom baru di Netlify Forms: `country`, `quantity`, `destination`.
+- Lighthouse mobile (lokal, 15 Des 2026): beranda 100, katalog 99, halaman produk 99; SEO 100 di ketiganya.
+
 ## Yang belum dikerjakan
 
 - **Dwibahasa.** Belum ada rute `/id/`.

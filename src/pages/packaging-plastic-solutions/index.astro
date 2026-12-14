@@ -5,6 +5,9 @@ import Feature from '../../components/blocks/Feature.astro';
 import { PACKAGING_INTRO, PACKAGING_OPENING } from '../../data/pages/packaging-line';
 import { PACKAGING_ITEMS } from '../../data/packaging';
 import { lineItemHref } from '../../data/line-products';
+import { itemListLd } from '../../data/structured';
+
+const list = itemListLd(PACKAGING_INTRO.title, PACKAGING_ITEMS.map((i) => ({ name: i.name, href: lineItemHref(i) })));
 
 /* Halaman lini. 5 Des 2026 (pemilik): katalog berfilter diganti daftar produk
    ala karyagroup.co.id/products: tiap produk umum satu baris berselang kiri dan
@@ -12,7 +15,7 @@ import { lineItemHref } from '../../data/line-products';
    halaman produk (Specification). */
 ---
 
-<PageLayout intro={PACKAGING_INTRO} bannerTitle={PACKAGING_INTRO.title}>
+<PageLayout intro={PACKAGING_INTRO} bannerTitle={PACKAGING_INTRO.title} jsonLd={list}>
   <Intro title={PACKAGING_OPENING.title} paragraphs={PACKAGING_OPENING.paragraphs}>
     <p class="line__btns">
       <a class="btn" href="/contact/?business=packaging&kind=quotation"><span class="btn__label">Request a Quotation</span></a>

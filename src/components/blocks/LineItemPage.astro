@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardSlider from './CardSlider.astro';
 import { images } from '../../data/images';
 import { businessByKey } from '../../data/businesses';
+import { lineItemLd } from '../../data/structured';
 import { LINE_CATALOG, lineItemHref, categoryLabel, lineCategoryHref, localOf, specOf, type LineItem } from '../../data/line-products';
 
 /* Halaman satu item katalog Fine Seafood / Packaging & Plastic Solutions,
@@ -45,7 +46,17 @@ const handling = m.handling.filter(([, v]) => !facts.some((f) => f.value === v))
 const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m, 'Material')})`;
 ---
 
-<BaseLayout title={`${title} | ${biz.name}`} description={`${localOf(m) ? `${m.name} (${m.local})` : m.name} from Adhiloka. ${m.note}`} inner>
+<BaseLayout
+  title={`${title} | ${biz.name}`}
+  description={`${localOf(m) ? `${m.name} (${m.local})` : m.name} from Adhiloka. ${m.note}`}
+  image={m.image}
+  crumbs={[
+    { name: biz.name, href: biz.href },
+    { name: m.name, href: lineItemHref(m) },
+  ]}
+  jsonLd={lineItemLd(m, biz.name)}
+  inner
+>
   <section class="ph" style={`--fam: ${biz.color}`}>
     <div class="wrap">
       <nav class="ph__crumbs" aria-label="Breadcrumb">

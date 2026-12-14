@@ -5,6 +5,7 @@ import { MATERIAL_NAMES } from '../data/material-names';
 import { BUSINESSES } from '../data/businesses';
 import { LINE_CATALOG, type LineItem } from '../data/line-products';
 import SiblingCards from '../components/blocks/SiblingCards.astro';
+import { CATALOG_DOWNLOAD } from '../data/downloads';
 
 /* Contact ala adani.com/contact-us: banner, lalu formulir di kiri dan
  * alamat kantor di kanan.
@@ -34,7 +35,10 @@ const endpoint = accessKey ? (import.meta.env.PUBLIC_FORM_ENDPOINT ?? 'https://a
 
         <div class="sent" data-sent hidden>
           <p class="sent__title">Thank you. We will reply by email.</p>
-          <button type="button" class="btn" data-reset><span class="btn__label">Send another</span></button>
+          <p class="sent__btns">
+            <a class="btn" href={CATALOG_DOWNLOAD.href} download={CATALOG_DOWNLOAD.filename}><span class="btn__label">Download the {CATALOG_DOWNLOAD.kind}</span></a>
+            <button type="button" class="btn" data-reset><span class="btn__label">Send another</span></button>
+          </p>
         </div>
 
         <form
@@ -76,20 +80,38 @@ const endpoint = accessKey ? (import.meta.env.PUBLIC_FORM_ENDPOINT ?? 'https://a
               <span class="field__error" id="err-email" data-error-for="email"></span>
             </label>
             <label class="field">
+              <span class="field__label">Country</span>
+              <input type="text" name="country" autocomplete="country-name" />
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="field">
               <span class="field__label">Enquiry</span>
               <select name="kind" data-kind>
                 {ENQUIRY_KINDS.map((k) => <option value={k}>{k}</option>)}
               </select>
             </label>
+            <label class="field">
+              <span class="field__label">Business</span>
+              <select name="business" data-business>
+                <option value="Adhiloka Group">Adhiloka Group</option>
+                {BUSINESSES.map((b) => <option value={b.name} data-key={b.key}>{b.name}</option>)}
+              </select>
+            </label>
           </div>
 
-          <label class="field">
-            <span class="field__label">Business</span>
-            <select name="business" data-business>
-              <option value="Adhiloka Group">Adhiloka Group</option>
-              {BUSINESSES.map((b) => <option value={b.name} data-key={b.key}>{b.name}</option>)}
-            </select>
-          </label>
+          {/* Hanya untuk Quotation (15 Des 2026): jumlah dan tujuan kirim. */}
+          <div class="form__row" data-quote hidden>
+            <label class="field">
+              <span class="field__label">Quantity</span>
+              <input type="text" name="quantity" />
+            </label>
+            <label class="field">
+              <span class="field__label">Destination</span>
+              <input type="text" name="destination" />
+            </label>
+          </div>
           <label class="field">
             <span class="field__label">Message*</span>
             <textarea rows="5" name="message" placeholder="Product, quantity, specification, timing" required aria-describedby="err-message"></textarea>
@@ -138,6 +160,7 @@ const endpoint = accessKey ? (import.meta.env.PUBLIC_FORM_ENDPOINT ?? 'https://a
   .form { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
   .form[hidden] { display: none; }
   .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .form__row[hidden] { display: none; }
   .field { display: flex; flex-direction: column; gap: 8px; }
   .field__label { font-size: calc(14px * var(--fs)); letter-spacing: 0.03em; color: var(--ink-muted); }
   .field input,
@@ -193,6 +216,7 @@ const endpoint = accessKey ? (import.meta.env.PUBLIC_FORM_ENDPOINT ?? 'https://a
 
   .sent { margin-top: 40px; padding: 32px; background: var(--bg-grey); }
   .sent__title { margin-bottom: 24px; font-size: calc(24px * var(--fs)); font-weight: 530; }
+  .sent__btns { display: flex; flex-wrap: wrap; gap: 14px 16px; }
   .sent__body { margin: 12px 0 24px; font-size: calc(17px * var(--fs)); line-height: 1.6; }
 
   .offices { display: flex; flex-direction: column; }

@@ -14,11 +14,13 @@ interface Props {
   /** Keterangan kecil di kanan bawah banner. Bukan untuk hitungan (jumlah
    *  bahan/produk): dilarang pemilik, 15 Nov 2026. */
   bannerMeta?: string;
+  /** Data terstruktur halaman (mis. ItemList katalog), diteruskan ke BaseLayout. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { intro, bannerTitle, lineInBanner = false, bannerMeta } = Astro.props;
+const { intro, bannerTitle, lineInBanner = false, bannerMeta, jsonLd } = Astro.props;
 ---
 
-<BaseLayout title={intro.metaTitle ?? intro.title} description={intro.description} inner>
+<BaseLayout title={intro.metaTitle ?? intro.title} description={intro.description} image={intro.image} jsonLd={jsonLd} inner>
   <PageBanner
     title={bannerTitle ?? intro.metaTitle ?? intro.title}
     image={intro.image}

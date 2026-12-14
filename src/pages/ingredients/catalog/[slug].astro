@@ -6,6 +6,7 @@ import DocCard from '../../../components/blocks/DocCard.astro';
 import { images } from '../../../data/images';
 import { MATERIALS, FAMILY_COLOR, materialHref, productHref, productsOf, type Material } from '../../../data/materials';
 import { CATALOG_DOWNLOAD } from '../../../data/downloads';
+import { materialDescription, materialLd } from '../../../data/structured';
 
 /* Halaman satu bahan bergaya halaman produk dsm-firmenich (23 Okt 2026):
  * kepala berwarna keluarga dengan foto, nama dan Request sample; strip fakta
@@ -40,7 +41,12 @@ const last = (t: string) => t.split(' ').pop();
 const types = [...new Set(products.map((p) => titleCase(p.type)))]
   .slice(0, 2)
   .filter((t, i, a) => i === 0 || last(t) !== last(a[0]));
-const pageTitle = `${m.name}${types.length ? ` ${types.join(' & ')}` : ''} (${m.latin})`;
+const pageTitle = `${m.name}${types.length ? ` ${types.join(' & ')}` : ''} (${m.latin}), ${m.origin}`;
+const crumbs = [
+  { name: 'Natural Ingredients & Perfumery', href: '/natural-ingredients-perfumery/' },
+  { name: 'Ingredient Catalog', href: '/ingredients/catalog/' },
+  { name: m.name, href: materialHref(m.slug) },
+];
 
 const facts = [
   { label: 'Botanical name', value: m.latin, latin: true },
@@ -50,7 +56,7 @@ const facts = [
 ];
 ---
 
-<BaseLayout title={pageTitle} description={`${m.name} (${m.latin}) from Adhiloka. ${m.note}`} inner>
+<BaseLayout title={pageTitle} description={materialDescription(m)} image={m.image} crumbs={crumbs} jsonLd={materialLd(m)} inner>
   <section class="ph" style={`--fam: ${FAMILY_COLOR[m.family]}`}>
     <div class="wrap">
       <nav class="ph__crumbs" aria-label="Breadcrumb">

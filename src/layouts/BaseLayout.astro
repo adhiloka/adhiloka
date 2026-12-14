@@ -1,7 +1,7 @@
 ---
 import { Font, getImage } from 'astro:assets';
 import { SITE } from '../data/site';
-import { images } from '../data/images';
+import { images, type ImageKey } from '../data/images';
 import SiteHeader from '../components/SiteHeader.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -14,11 +14,17 @@ interface Props {
   /** Jalur aktif untuk penanda menu; default dari URL saat ini. */
   active?: string;
   ogImage?: string;
+  /** Foto kartu bagikan halaman ini (kunci di images.ts); default foto grup. */
+  image?: ImageKey;
+  /** Remah untuk mesin pencari (BreadcrumbList); Home ditambahkan sendiri. */
+  crumbs?: { name: string; href: string }[];
+  /** Data terstruktur halaman ini (Product, ItemList, …). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Halaman dalam: section-nya bertumpuk (pin) di desktop, lihat scroll-fx.ts. */
   inner?: boolean;
 }
 
-const { title, description, active = Astro.url.pathname, ogImage, inner = false } = Astro.props;
+const { title, description, active = Astro.url.pathname, ogImage, image, crumbs, jsonLd, inner = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
 // Pemisah "|" seperti judul tab Givaudan (keputusan pemilik 18 Okt 2026).
@@ -26,7 +32,7 @@ const pageTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${ti
 
 // Kartu bagikan: JPEG 1200×630 dihasilkan saat build.
 const og = await getImage({
-  src: images['material-benzoin'],
+  src: images[image ?? 'material-benzoin'],
   width: 1200,
   height: 630,
   fit: 'cover',
@@ -47,6 +53,27 @@ const organization = {
   // Telepon, foundingDate dan address menunggu data asli (formulir A2–A5);
   // nilai lama karangan dan sudah dicabut 2 Okt 2026.
 };
+
+/* Data terstruktur per halaman (15 Des 2026): remah dan entitas halaman
+   (Product, ItemList) supaya mesin pencari dan mesin AI membaca isi katalog. */
+const abs = (href: string) => new URL(href, Astro.site ?? Astro.url.origin).toString();
+const breadcrumb = crumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: abs(c.href),
+      })),
+    }
+  : null;
+const WITH_IMAGE = new Set(['Product', 'ProductGroup', 'NewsArticle']);
+const entities = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map((e) =>
+  image && !e.image && WITH_IMAGE.has(String(e['@type'])) ? { ...e, image: ogImageUrl } : e,
+);
+const structured = [organization, breadcrumb, ...entities].filter(Boolean);
 ---
 
 <!doctype html>
@@ -82,7 +109,7 @@ const organization = {
 
     <Font cssVariable="--font-sans" preload />
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
+    {structured.map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <!-- Pilihan Accessibility (scripts/a11y.ts) dipasang sebelum halaman
          digambar, supaya mode gelap tidak berkedip putih saat pindah halaman. -->

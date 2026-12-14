@@ -16,7 +16,7 @@ import { NEWS, byDate } from '../data/pages/media';
 const latest = [...NEWS].sort(byDate).slice(0, 3);
 ---
 
-<BaseLayout title={SITE.name} description={SITE.description}>
+<BaseLayout title={SITE.name} description={SITE.description} image={GROUP_HERO_SLIDES[0].image}>
   <HeroSlider slides={GROUP_HERO_SLIDES} />
   <QuoteSplit {...GROUP_QUOTE} />
   <BusinessShowcase panes={GROUP_PANES} title="Our Businesses" />

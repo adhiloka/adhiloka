@@ -59,6 +59,20 @@ export function initContactForm() {
   const messageEl = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
   const kindEl = form.querySelector<HTMLSelectElement>('[data-kind]');
   if (kind && kindEl) kindEl.value = kind;
+
+  /* Quantity dan Destination hanya tampil untuk Quotation (15 Des 2026);
+     saat tersembunyi isinya dikosongkan supaya tidak ikut terkirim. */
+  const quote = form.querySelector<HTMLElement>('[data-quote]');
+  const syncQuote = () => {
+    if (!quote || !kindEl) return;
+    const on = kindEl.value === KINDS.quotation;
+    if (quote.hidden === !on) return;
+    quote.hidden = !on;
+    if (!on) quote.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.value = ''));
+    window.dispatchEvent(new CustomEvent('fx:refresh'));
+  };
+  kindEl?.addEventListener('change', syncQuote);
+  syncQuote();
   if (material && !messageEl.value) {
     let names: Record<string, string> = {};
     try {
@@ -112,6 +126,7 @@ export function initContactForm() {
 
   document.querySelector('[data-reset]')?.addEventListener('click', () => {
     form.reset();
+    syncQuote();
     form.hidden = false;
     if (sent) sent.hidden = true;
     refresh();

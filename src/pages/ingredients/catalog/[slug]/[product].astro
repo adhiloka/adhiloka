@@ -14,6 +14,7 @@ import {
   type Product,
 } from '../../../../data/materials';
 import { CATALOG_DOWNLOAD } from '../../../../data/downloads';
+import { productDescription, productLd } from '../../../../data/structured';
 
 /* Halaman satu kode produk (13 Nov 2026), pola halaman produk dsm-firmenich
  * yang sama dengan halaman bahan: kepala berwarna keluarga dengan kode,
@@ -70,10 +71,17 @@ const handling = rows([
   ['Packaging', p.packaging],
 ]);
 // Tanpa kode produk di judul tab (28 Nov 2026, audit SEO); kode tetap di halaman.
-const title = `${p.name} (${m.latin})`;
+// Asal di judul (15 Des 2026): pembeli mengetik nama bahan + negara asal.
+const title = `${p.name} (${m.latin}), ${p.origin || m.origin}`;
+const crumbs = [
+  { name: 'Natural Ingredients & Perfumery', href: '/natural-ingredients-perfumery/' },
+  { name: 'Ingredient Catalog', href: '/ingredients/catalog/' },
+  { name: m.name, href: materialHref(m.slug) },
+  { name: p.name, href: productHref(p) },
+];
 ---
 
-<BaseLayout title={title} description={`${p.name} (${p.code}), ${p.type.toLowerCase()} of ${m.name}, ${m.latin}. ${p.odour}.`} inner>
+<BaseLayout title={title} description={productDescription(p, m)} image={m.image} crumbs={crumbs} jsonLd={productLd(p, m)} inner>
   <section class="ph" style={`--fam: ${FAMILY_COLOR[m.family]}`}>
     <div class="wrap">
       <nav class="ph__crumbs" aria-label="Breadcrumb">
