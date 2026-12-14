@@ -15,6 +15,7 @@ import {
 } from '../../../../data/materials';
 import { CATALOG_DOWNLOAD } from '../../../../data/downloads';
 import { productDescription, productLd } from '../../../../data/structured';
+import { tdsOf } from '../../../../data/tds';
 
 /* Halaman satu kode produk (13 Nov 2026), pola halaman produk dsm-firmenich
  * yang sama dengan halaman bahan: kepala berwarna keluarga dengan kode,
@@ -30,6 +31,7 @@ const { p } = Astro.props as { p: Product };
 const m = materialOf(p);
 const siblings = productsOf(m.slug).filter((o) => o.slug !== p.slug);
 const contact = (kind: string) => `/contact/?material=${p.slug}&kind=${kind}`;
+const tds = tdsOf(p.code);
 
 const facts = [
   { label: 'Product code', value: p.code },
@@ -97,7 +99,12 @@ const crumbs = [
           <p class="ph__fam">{p.code} · {p.type}</p>
           <h1 class="ph__name">{p.name}</h1>
           <p class="ph__latin">{m.latin}</p>
-          <a class="ph__sample" href={contact('sample')}>Request a Sample</a>
+          <p class="ph__btns">
+            <a class="ph__sample" href={contact('sample')}>Request a Sample</a>
+            <button type="button" class="ph__add" data-enquiry-add data-code={p.code} data-name={p.name} data-href={productHref(p)} aria-pressed="false">
+              <span data-enquiry-label>Add to Enquiry</span>
+            </button>
+          </p>
         </div>
       </div>
     </div>
@@ -175,7 +182,13 @@ const crumbs = [
         <h2 class="h2" data-anim="title">Samples &amp; Documents</h2>
         <p class="mord__cta">
           <a class="btn" href={contact('sample')}><span class="btn__label">Request a Sample</span></a>
-          <a class="btn" href={contact('specification')}><span class="btn__label">Request the Specification</span></a>
+          {
+            tds ? (
+              <a class="btn" href={tds.href} download={tds.filename}><span class="btn__label">Download the TDS</span></a>
+            ) : (
+              <a class="btn" href={contact('specification')}><span class="btn__label">Request the Specification</span></a>
+            )
+          }
           <a class="btn" href={contact('quotation')}><span class="btn__label">Request a Quotation</span></a>
         </p>
       </div>
@@ -245,9 +258,20 @@ const crumbs = [
     font-style: italic;
     color: rgb(255 255 255 / 0.9);
   }
+  .ph__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .ph__add {
+    padding: 11px 22px;
+    border: 1px solid rgb(255 255 255 / 0.75);
+    border-radius: 999px;
+    font-size: calc(15px * var(--fs));
+    font-weight: 530;
+    color: #fff;
+    transition: background var(--t) var(--ease-std);
+  }
+  .ph__add:hover,
+  .ph__add:global(.is-on) { background: rgb(255 255 255 / 0.18); }
   .ph__sample {
     display: inline-block;
-    margin-top: 28px;
     padding: 12px 22px;
     border-radius: 999px;
     background: #fff;

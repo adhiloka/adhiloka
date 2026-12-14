@@ -409,6 +409,12 @@ Tahap 1 proyek vault `projects/Website for overseas buyers.md`:
 - **Formulir**: kolom Country; Quantity dan Destination hanya tampil untuk Quotation (`data-quote`); pesan terima kasih memuat unduhan katalog. Nama kolom baru di Netlify Forms: `country`, `quantity`, `destination`.
 - Lighthouse mobile (lokal, 15 Des 2026): beranda 100, katalog 99, halaman produk 99; SEO 100 di ketiganya.
 
+### Tahap 2: TDS unduhan dan daftar permintaan (15 Des 2026)
+
+- **TDS per kode produk**: `npm run pdf:tds` (`tools/pdf/tds.mjs`, berdiri sendiri, tidak menyentuh `build.mjs`) membangun `public/downloads/tds/<slug>-<kode>-tds.pdf` dan manifes `src/data/tds.json`; `tdsOf(kode)` di `src/data/tds.ts`. Susunan, gaya, dan huruf diambil langsung dari TDS final di vault (`.claude/skills/adhiloka-brand/templates/document.css`, aturan `applications/tds.md`); isinya dari `catalog-data.json`, angka yang sama dengan halaman produk, diformat menurut aturan TDS (SG dan RI 4 desimal, angka lain 2 desimal, tanpa baris GC). 108 produk (yang `apps`-nya memuat Fragrance atau Cosmetic); 17 produk khusus pangan dan rempah atau biji kering belum punya bentuk lembar, halamannya tetap "Request the Specification". Skrip berhenti dengan kode 3 bila ada halaman yang meluap. **Jalankan ulang tiap data produk berubah, lalu commit hasilnya.**
+- **Halaman produk**: tombol "Download the TDS" menggantikan "Request the Specification" bila TDS-nya ada; `/llms.txt` ikut menaut TDS.
+- **Daftar permintaan** (`src/scripts/enquiry.ts`, `components/blocks/EnquiryBar.astro` di `BaseLayout`): tombol "Add to Enquiry" di kepala halaman produk, bilah bawah berupa bilah tabel perbandingan (nama produk, Clear, Send Enquiry) yang tampil di `/ingredients/…`, tersimpan di `localStorage` (`adh-enquiry`). "Send Enquiry" menuju `/contact/?enquiry=1`: jenis Sample request, Business naturals, kolom pesan berisi satu baris per produk dengan kodenya; daftar dikosongkan sesudah terkirim. Tanpa hitungan. Bilah mengalah saat bilah perbandingan tampil (`body.has-compare`).
+
 ## Yang belum dikerjakan
 
 - **Dwibahasa.** Belum ada rute `/id/`.

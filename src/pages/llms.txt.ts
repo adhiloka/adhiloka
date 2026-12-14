@@ -5,6 +5,7 @@ import { MATERIALS, materialHref, productHref, productsOf } from '../data/materi
 import { LINE_CATALOG, lineItemHref, type LineItem } from '../data/line-products';
 import { CATALOG_DOWNLOAD } from '../data/downloads';
 import { absUrl } from '../data/structured';
+import { tdsOf } from '../data/tds';
 
 /* /llms.txt (15 Des 2026): ringkasan situs untuk mesin AI, format llmstxt.org.
  * Dibangun dari data yang sama dengan katalog, jadi ikut berubah saat data
@@ -33,7 +34,8 @@ export const GET: APIRoute = () => {
     lines.push(link(m.name, materialHref(m.slug), m.note));
     for (const p of productsOf(m.slug)) {
       const facts = [lower(p.type), p.inci && `INCI ${p.inci}`, p.cas && `CAS ${p.cas}`, `product code ${p.code}`].filter(Boolean);
-      lines.push(link(p.name, productHref(p), facts.join(', ')));
+      const tds = tdsOf(p.code);
+      lines.push(link(p.name, productHref(p), facts.join(', ')) + (tds ? `. [TDS (PDF)](${absUrl(tds.href)})` : ''));
     }
     lines.push('');
   }

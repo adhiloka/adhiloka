@@ -4,6 +4,8 @@
  *  diisi. Gagal kirim = pesan galat dengan alamat email, bukan sukses palsu.
  */
 
+import { readEnquiry, writeEnquiry } from './enquiry';
+
 const MAIL_TO = 'info@adhiloka.com';
 
 type Rule = { test: (v: string) => boolean; message: string };
@@ -55,7 +57,10 @@ export function initContactForm() {
     partnership: 'Partnership',
     careers: 'Careers',
   };
-  const kind = KINDS[params.get('kind') ?? ''] ?? (material ? KINDS.sample : null);
+  /* ?enquiry=1 dari bilah daftar permintaan (enquiry.ts): beberapa produk
+     sekaligus, satu baris per produk di kolom pesan. */
+  const enquiry = params.has('enquiry') ? readEnquiry() : [];
+  const kind = KINDS[params.get('kind') ?? ''] ?? (material || enquiry.length ? KINDS.sample : null);
   const messageEl = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
   const kindEl = form.querySelector<HTMLSelectElement>('[data-kind]');
   if (kind && kindEl) kindEl.value = kind;
@@ -73,7 +78,12 @@ export function initContactForm() {
   };
   kindEl?.addEventListener('change', syncQuote);
   syncQuote();
-  if (material && !messageEl.value) {
+  if (enquiry.length && !messageEl.value) {
+    const natOpt = businessEl && !bizOpt ? [...businessEl.options].find((o) => o.dataset.key === 'naturals') : undefined;
+    if (businessEl && natOpt) businessEl.value = natOpt.value;
+    messageEl.value = `${kind}:\n${enquiry.map((i) => `- ${i.name} (${i.code})`).join('\n')}\n`;
+    messageEl.rows = Math.min(12, enquiry.length + 4);
+  } else if (material && !messageEl.value) {
     let names: Record<string, string> = {};
     try {
       names = JSON.parse(form.dataset.materials || '{}');
@@ -166,6 +176,7 @@ export function initContactForm() {
         message = `Request failed (${res.status})`;
       }
       if (!ok) throw new Error(message);
+      if (enquiry.length) writeEnquiry([]);
       document.dispatchEvent(
         new CustomEvent('form:sent', { detail: { kind: String(data.get('kind') ?? ''), business: String(data.get('business') || 'Adhiloka Group') } }),
       );

@@ -1,0 +1,545 @@
+{
+  "issued": "December 15, 2026",
+  "sheets": {
+    "912111": {
+      "href": "/downloads/tds/cananga-oil-912111-tds.pdf",
+      "filename": "TDS Cananga Oil 912111 - Adhiloka.pdf",
+      "bytes": 72256
+    },
+    "914711": {
+      "href": "/downloads/tds/jasmine-grandiflorum-absolute-914711-tds.pdf",
+      "filename": "TDS Jasmine Grandiflorum Absolute 914711 - Adhiloka.pdf",
+      "bytes": 76736
+    },
+    "915711": {
+      "href": "/downloads/tds/jasmine-sambac-absolute-915711-tds.pdf",
+      "filename": "TDS Jasmine Sambac Absolute 915711 - Adhiloka.pdf",
+      "bytes": 73876
+    },
+    "916111": {
+      "href": "/downloads/tds/lavender-oil-916111-tds.pdf",
+      "filename": "TDS Lavender Oil 916111 - Adhiloka.pdf",
+      "bytes": 75367
+    },
+    "916711": {
+      "href": "/downloads/tds/lavender-absolute-916711-tds.pdf",
+      "filename": "TDS Lavender Absolute 916711 - Adhiloka.pdf",
+      "bytes": 75430
+    },
+    "917111": {
+      "href": "/downloads/tds/rose-oil-917111-tds.pdf",
+      "filename": "TDS Rose Oil 917111 - Adhiloka.pdf",
+      "bytes": 74282
+    },
+    "917711": {
+      "href": "/downloads/tds/rose-absolute-917711-tds.pdf",
+      "filename": "TDS Rose Absolute 917711 - Adhiloka.pdf",
+      "bytes": 74216
+    },
+    "918111": {
+      "href": "/downloads/tds/ylang-ylang-oil-918111-tds.pdf",
+      "filename": "TDS Ylang Ylang Oil 918111 - Adhiloka.pdf",
+      "bytes": 75311
+    },
+    "921111": {
+      "href": "/downloads/tds/betel-leaf-oil-921111-tds.pdf",
+      "filename": "TDS Betel Leaf Oil 921111 - Adhiloka.pdf",
+      "bytes": 70998
+    },
+    "922111": {
+      "href": "/downloads/tds/cajeput-oil-922111-tds.pdf",
+      "filename": "TDS Cajeput Oil 922111 - Adhiloka.pdf",
+      "bytes": 72975
+    },
+    "924111": {
+      "href": "/downloads/tds/kaffir-lime-leaf-oil-924111-tds.pdf",
+      "filename": "TDS Kaffir Lime Leaf Oil 924111 - Adhiloka.pdf",
+      "bytes": 72189
+    },
+    "926111": {
+      "href": "/downloads/tds/patchouli-oil-926111-tds.pdf",
+      "filename": "TDS Patchouli Oil 926111 - Adhiloka.pdf",
+      "bytes": 76458
+    },
+    "926121": {
+      "href": "/downloads/tds/patchouli-oil-dark-premium-34-926121-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark Premium, PA min 34% 926121 - Adhiloka.pdf",
+      "bytes": 79173
+    },
+    "926122": {
+      "href": "/downloads/tds/patchouli-oil-dark-32-926122-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 32% 926122 - Adhiloka.pdf",
+      "bytes": 78972
+    },
+    "926123": {
+      "href": "/downloads/tds/patchouli-oil-dark-30-926123-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 30% 926123 - Adhiloka.pdf",
+      "bytes": 78918
+    },
+    "926124": {
+      "href": "/downloads/tds/patchouli-oil-dark-30-av5-926124-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 30%, AV max 5 926124 - Adhiloka.pdf",
+      "bytes": 79619
+    },
+    "926125": {
+      "href": "/downloads/tds/patchouli-oil-dark-30-av8-926125-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 30%, AV max 8 926125 - Adhiloka.pdf",
+      "bytes": 79648
+    },
+    "926126": {
+      "href": "/downloads/tds/patchouli-oil-dark-29-av8-926126-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 29%, AV max 8 926126 - Adhiloka.pdf",
+      "bytes": 79651
+    },
+    "926127": {
+      "href": "/downloads/tds/patchouli-oil-dark-29-av15-926127-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 29%, AV max 15 926127 - Adhiloka.pdf",
+      "bytes": 79834
+    },
+    "926128": {
+      "href": "/downloads/tds/patchouli-oil-dark-28-av15-926128-tds.pdf",
+      "filename": "TDS Patchouli Oil Dark, PA min 28%, AV max 15 926128 - Adhiloka.pdf",
+      "bytes": 79872
+    },
+    "926131": {
+      "href": "/downloads/tds/patchouli-oil-batik-926131-tds.pdf",
+      "filename": "TDS Patchouli Oil Batik 926131 - Adhiloka.pdf",
+      "bytes": 77085
+    },
+    "926132": {
+      "href": "/downloads/tds/patchouli-oil-musky-lite-926132-tds.pdf",
+      "filename": "TDS Patchouli Oil Musky Lite 926132 - Adhiloka.pdf",
+      "bytes": 77957
+    },
+    "926211": {
+      "href": "/downloads/tds/patchouli-oil-iron-free-32-926211-tds.pdf",
+      "filename": "TDS Patchouli Oil Iron Free, PA min 32% 926211 - Adhiloka.pdf",
+      "bytes": 79275
+    },
+    "926212": {
+      "href": "/downloads/tds/patchouli-oil-iron-free-30-926212-tds.pdf",
+      "filename": "TDS Patchouli Oil Iron Free, PA min 30% 926212 - Adhiloka.pdf",
+      "bytes": 79228
+    },
+    "926311": {
+      "href": "/downloads/tds/patchouli-oil-md-34-926311-tds.pdf",
+      "filename": "TDS Patchouli Oil M.D., PA min 34% 926311 - Adhiloka.pdf",
+      "bytes": 79036
+    },
+    "926312": {
+      "href": "/downloads/tds/patchouli-oil-md-32-926312-tds.pdf",
+      "filename": "TDS Patchouli Oil M.D., PA min 32% 926312 - Adhiloka.pdf",
+      "bytes": 79052
+    },
+    "926313": {
+      "href": "/downloads/tds/patchouli-oil-md-30-926313-tds.pdf",
+      "filename": "TDS Patchouli Oil M.D., PA min 30% 926313 - Adhiloka.pdf",
+      "bytes": 78990
+    },
+    "926411": {
+      "href": "/downloads/tds/patchouli-heart-65-926411-tds.pdf",
+      "filename": "TDS Patchouli Heart 65% PA 926411 - Adhiloka.pdf",
+      "bytes": 78187
+    },
+    "926412": {
+      "href": "/downloads/tds/patchouli-heart-55-926412-tds.pdf",
+      "filename": "TDS Patchouli Heart 55% PA 926412 - Adhiloka.pdf",
+      "bytes": 78033
+    },
+    "926421": {
+      "href": "/downloads/tds/patchouli-terpenes-926421-tds.pdf",
+      "filename": "TDS Patchouli Terpenes 926421 - Adhiloka.pdf",
+      "bytes": 77099
+    },
+    "926511": {
+      "href": "/downloads/tds/patchouli-heart-co2-926511-tds.pdf",
+      "filename": "TDS Patchouli Heart CO2 926511 - Adhiloka.pdf",
+      "bytes": 77279
+    },
+    "926711": {
+      "href": "/downloads/tds/patchouli-absolute-green-926711-tds.pdf",
+      "filename": "TDS Patchouli Absolute Green 926711 - Adhiloka.pdf",
+      "bytes": 77504
+    },
+    "927111": {
+      "href": "/downloads/tds/sweet-basil-oil-estragole-927111-tds.pdf",
+      "filename": "TDS Sweet Basil Oil, Estragole Type 927111 - Adhiloka.pdf",
+      "bytes": 75499
+    },
+    "928891": {
+      "href": "/downloads/tds/black-tea-extract-928891-tds.pdf",
+      "filename": "TDS Black Tea Extract 928891 - Adhiloka.pdf",
+      "bytes": 71659
+    },
+    "928892": {
+      "href": "/downloads/tds/green-tea-extract-cosmetic-928892-tds.pdf",
+      "filename": "TDS Green Tea Extract, Cosmetic Grade 928892 - Adhiloka.pdf",
+      "bytes": 73530
+    },
+    "932111": {
+      "href": "/downloads/tds/citronella-java-oil-932111-tds.pdf",
+      "filename": "TDS Citronella Java Oil 932111 - Adhiloka.pdf",
+      "bytes": 78237
+    },
+    "935111": {
+      "href": "/downloads/tds/lemongrass-oil-935111-tds.pdf",
+      "filename": "TDS Lemongrass Oil 935111 - Adhiloka.pdf",
+      "bytes": 77954
+    },
+    "937111": {
+      "href": "/downloads/tds/palmarosa-oil-937111-tds.pdf",
+      "filename": "TDS Palmarosa Oil 937111 - Adhiloka.pdf",
+      "bytes": 74999
+    },
+    "941511": {
+      "href": "/downloads/tds/black-pepper-co2-941511-tds.pdf",
+      "filename": "TDS Black Pepper CO2 941511 - Adhiloka.pdf",
+      "bytes": 73125
+    },
+    "942111": {
+      "href": "/downloads/tds/cardamom-oil-942111-tds.pdf",
+      "filename": "TDS Cardamom Oil 942111 - Adhiloka.pdf",
+      "bytes": 75009
+    },
+    "942511": {
+      "href": "/downloads/tds/cardamom-co2-942511-tds.pdf",
+      "filename": "TDS Cardamom CO2 942511 - Adhiloka.pdf",
+      "bytes": 73928
+    },
+    "943111": {
+      "href": "/downloads/tds/clove-bud-oil-943111-tds.pdf",
+      "filename": "TDS Clove Bud Oil 943111 - Adhiloka.pdf",
+      "bytes": 75478
+    },
+    "943121": {
+      "href": "/downloads/tds/clove-leaf-oil-crude-82-943121-tds.pdf",
+      "filename": "TDS Clove Leaf Oil Crude, Eugenol min 82% 943121 - Adhiloka.pdf",
+      "bytes": 77923
+    },
+    "943122": {
+      "href": "/downloads/tds/clove-leaf-oil-crude-78-943122-tds.pdf",
+      "filename": "TDS Clove Leaf Oil Crude, Eugenol min 78% 943122 - Adhiloka.pdf",
+      "bytes": 77905
+    },
+    "943123": {
+      "href": "/downloads/tds/clove-leaf-oil-crude-73-943123-tds.pdf",
+      "filename": "TDS Clove Leaf Oil Crude, Eugenol min 73% 943123 - Adhiloka.pdf",
+      "bytes": 77892
+    },
+    "943131": {
+      "href": "/downloads/tds/clove-stem-oil-dark-85-943131-tds.pdf",
+      "filename": "TDS Clove Stem Oil Dark, Eugenol min 85% 943131 - Adhiloka.pdf",
+      "bytes": 78077
+    },
+    "943221": {
+      "href": "/downloads/tds/clove-leaf-oil-rectified-85-943221-tds.pdf",
+      "filename": "TDS Clove Leaf Oil Rectified, Eugenol min 85% 943221 - Adhiloka.pdf",
+      "bytes": 78702
+    },
+    "943222": {
+      "href": "/downloads/tds/clove-leaf-oil-rectified-80-943222-tds.pdf",
+      "filename": "TDS Clove Leaf Oil Rectified, Eugenol min 80% 943222 - Adhiloka.pdf",
+      "bytes": 78616
+    },
+    "943223": {
+      "href": "/downloads/tds/clove-leaf-oil-rectified-70-943223-tds.pdf",
+      "filename": "TDS Clove Leaf Oil Rectified, Eugenol min 70% 943223 - Adhiloka.pdf",
+      "bytes": 78541
+    },
+    "943331": {
+      "href": "/downloads/tds/clove-stem-oil-md-85-943331-tds.pdf",
+      "filename": "TDS Clove Stem Oil M.D., Eugenol min 85% 943331 - Adhiloka.pdf",
+      "bytes": 77823
+    },
+    "943421": {
+      "href": "/downloads/tds/clove-terpenes-943421-tds.pdf",
+      "filename": "TDS Clove Terpenes 943421 - Adhiloka.pdf",
+      "bytes": 75422
+    },
+    "943511": {
+      "href": "/downloads/tds/clove-bud-co2-943511-tds.pdf",
+      "filename": "TDS Clove Bud CO2 943511 - Adhiloka.pdf",
+      "bytes": 75179
+    },
+    "943811": {
+      "href": "/downloads/tds/clove-bud-extract-943811-tds.pdf",
+      "filename": "TDS Clove Bud Extract 943811 - Adhiloka.pdf",
+      "bytes": 75095
+    },
+    "944111": {
+      "href": "/downloads/tds/cubeb-oil-944111-tds.pdf",
+      "filename": "TDS Cubeb Oil 944111 - Adhiloka.pdf",
+      "bytes": 72514
+    },
+    "944511": {
+      "href": "/downloads/tds/cubeb-co2-944511-tds.pdf",
+      "filename": "TDS Cubeb CO2 944511 - Adhiloka.pdf",
+      "bytes": 72087
+    },
+    "944811": {
+      "href": "/downloads/tds/cubeb-extract-944811-tds.pdf",
+      "filename": "TDS Cubeb Extract 944811 - Adhiloka.pdf",
+      "bytes": 71813
+    },
+    "945711": {
+      "href": "/downloads/tds/fenugreek-absolute-945711-tds.pdf",
+      "filename": "TDS Fenugreek Absolute 945711 - Adhiloka.pdf",
+      "bytes": 75245
+    },
+    "946111": {
+      "href": "/downloads/tds/mace-oil-946111-tds.pdf",
+      "filename": "TDS Mace Oil 946111 - Adhiloka.pdf",
+      "bytes": 73222
+    },
+    "947111": {
+      "href": "/downloads/tds/nutmeg-oil-947111-tds.pdf",
+      "filename": "TDS Nutmeg Oil, Myristicin 9% 947111 - Adhiloka.pdf",
+      "bytes": 75583
+    },
+    "947211": {
+      "href": "/downloads/tds/nutmeg-oil-safrole-free-947211-tds.pdf",
+      "filename": "TDS Nutmeg Oil Safrole Free 947211 - Adhiloka.pdf",
+      "bytes": 75288
+    },
+    "948111": {
+      "href": "/downloads/tds/coriander-seed-oil-948111-tds.pdf",
+      "filename": "TDS Coriander Seed Oil 948111 - Adhiloka.pdf",
+      "bytes": 74612
+    },
+    "949111": {
+      "href": "/downloads/tds/white-pepper-oil-949111-tds.pdf",
+      "filename": "TDS White Pepper Oil 949111 - Adhiloka.pdf",
+      "bytes": 73145
+    },
+    "949511": {
+      "href": "/downloads/tds/white-pepper-co2-949511-tds.pdf",
+      "filename": "TDS White Pepper CO2 949511 - Adhiloka.pdf",
+      "bytes": 73147
+    },
+    "955611": {
+      "href": "/downloads/tds/benzoin-sumatra-crystals-955611-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Crystals 955611 - Adhiloka.pdf",
+      "bytes": 77168
+    },
+    "955621": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-50-bb-955621-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 50% in Benzyl Benzoate 955621 - Adhiloka.pdf",
+      "bytes": 79867
+    },
+    "955622": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-35-bb-955622-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 35% in Benzyl Benzoate 955622 - Adhiloka.pdf",
+      "bytes": 79865
+    },
+    "955631": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-50-dep-955631-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 50% in DEP 955631 - Adhiloka.pdf",
+      "bytes": 80145
+    },
+    "955641": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-60-dpg-955641-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 60% in DPG 955641 - Adhiloka.pdf",
+      "bytes": 79979
+    },
+    "955642": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-50-dpg-955642-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 50% in DPG 955642 - Adhiloka.pdf",
+      "bytes": 80055
+    },
+    "955651": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-50-ethanol-955651-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 50% in Ethanol 955651 - Adhiloka.pdf",
+      "bytes": 80049
+    },
+    "955671": {
+      "href": "/downloads/tds/benzoin-sumatra-resinoid-50-pg-955671-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Resinoid 50% in Propylene Glycol 955671 - Adhiloka.pdf",
+      "bytes": 80589
+    },
+    "955711": {
+      "href": "/downloads/tds/benzoin-sumatra-absolute-955711-tds.pdf",
+      "filename": "TDS Benzoin Sumatra Absolute 955711 - Adhiloka.pdf",
+      "bytes": 77183
+    },
+    "957111": {
+      "href": "/downloads/tds/gurjun-balsam-oil-dark-957111-tds.pdf",
+      "filename": "TDS Gurjun Balsam Oil Dark 957111 - Adhiloka.pdf",
+      "bytes": 76055
+    },
+    "957211": {
+      "href": "/downloads/tds/gurjun-balsam-oil-light-957211-tds.pdf",
+      "filename": "TDS Gurjun Balsam Oil Light 957211 - Adhiloka.pdf",
+      "bytes": 76495
+    },
+    "963511": {
+      "href": "/downloads/tds/cinnamon-kerinci-bark-co2-963511-tds.pdf",
+      "filename": "TDS Cinnamon Kerinci Bark CO2 963511 - Adhiloka.pdf",
+      "bytes": 73360
+    },
+    "963811": {
+      "href": "/downloads/tds/cinnamon-kerinci-oleoresin-963811-tds.pdf",
+      "filename": "TDS Cinnamon Kerinci Oleoresin 963811 - Adhiloka.pdf",
+      "bytes": 71836
+    },
+    "963871": {
+      "href": "/downloads/tds/cinnamon-kerinci-extract-pg-963871-tds.pdf",
+      "filename": "TDS Cinnamon Kerinci Extract in PG 963871 - Adhiloka.pdf",
+      "bytes": 74089
+    },
+    "966111": {
+      "href": "/downloads/tds/massoia-bark-oil-966111-tds.pdf",
+      "filename": "TDS Massoia Bark Oil, C10 Lactone 50 – 60% 966111 - Adhiloka.pdf",
+      "bytes": 76716
+    },
+    "966511": {
+      "href": "/downloads/tds/massoia-bark-co2-966511-tds.pdf",
+      "filename": "TDS Massoia Bark CO2, C10 Lactone 60 – 70% 966511 - Adhiloka.pdf",
+      "bytes": 76676
+    },
+    "968111": {
+      "href": "/downloads/tds/sandalwood-oil-968111-tds.pdf",
+      "filename": "TDS Sandalwood Oil 968111 - Adhiloka.pdf",
+      "bytes": 72288
+    },
+    "975851": {
+      "href": "/downloads/tds/rhubarb-extract-975851-tds.pdf",
+      "filename": "TDS Rhubarb Extract 975851 - Adhiloka.pdf",
+      "bytes": 74284
+    },
+    "978111": {
+      "href": "/downloads/tds/vetiver-oil-java-crude-978111-tds.pdf",
+      "filename": "TDS Vetiver Oil Java Crude 978111 - Adhiloka.pdf",
+      "bytes": 78284
+    },
+    "978211": {
+      "href": "/downloads/tds/vetiver-oil-java-rectified-978211-tds.pdf",
+      "filename": "TDS Vetiver Oil Java Rectified 978211 - Adhiloka.pdf",
+      "bytes": 78443
+    },
+    "978311": {
+      "href": "/downloads/tds/vetiver-oil-java-md-978311-tds.pdf",
+      "filename": "TDS Vetiver Oil Java M.D. 978311 - Adhiloka.pdf",
+      "bytes": 78068
+    },
+    "978511": {
+      "href": "/downloads/tds/vetiver-co2-978511-tds.pdf",
+      "filename": "TDS Vetiver CO2 978511 - Adhiloka.pdf",
+      "bytes": 76219
+    },
+    "982111": {
+      "href": "/downloads/tds/fresh-ginger-oil-982111-tds.pdf",
+      "filename": "TDS Fresh Ginger Oil 982111 - Adhiloka.pdf",
+      "bytes": 75471
+    },
+    "982511": {
+      "href": "/downloads/tds/ginger-co2-982511-tds.pdf",
+      "filename": "TDS Ginger CO2 982511 - Adhiloka.pdf",
+      "bytes": 73996
+    },
+    "982811": {
+      "href": "/downloads/tds/ginger-extract-982811-tds.pdf",
+      "filename": "TDS Ginger Extract 982811 - Adhiloka.pdf",
+      "bytes": 74374
+    },
+    "983111": {
+      "href": "/downloads/tds/homalomena-oil-983111-tds.pdf",
+      "filename": "TDS Homalomena Oil 983111 - Adhiloka.pdf",
+      "bytes": 72382
+    },
+    "984511": {
+      "href": "/downloads/tds/kencur-co2-984511-tds.pdf",
+      "filename": "TDS Kencur CO2 984511 - Adhiloka.pdf",
+      "bytes": 72202
+    },
+    "984811": {
+      "href": "/downloads/tds/kencur-extract-984811-tds.pdf",
+      "filename": "TDS Kencur Extract 984811 - Adhiloka.pdf",
+      "bytes": 72684
+    },
+    "986111": {
+      "href": "/downloads/tds/red-ginger-oil-986111-tds.pdf",
+      "filename": "TDS Red Ginger Oil 986111 - Adhiloka.pdf",
+      "bytes": 77020
+    },
+    "986811": {
+      "href": "/downloads/tds/red-ginger-extract-986811-tds.pdf",
+      "filename": "TDS Red Ginger Extract 986811 - Adhiloka.pdf",
+      "bytes": 76828
+    },
+    "987511": {
+      "href": "/downloads/tds/temulawak-co2-987511-tds.pdf",
+      "filename": "TDS Temulawak CO2 987511 - Adhiloka.pdf",
+      "bytes": 73163
+    },
+    "987811": {
+      "href": "/downloads/tds/temulawak-extract-987811-tds.pdf",
+      "filename": "TDS Temulawak Extract 987811 - Adhiloka.pdf",
+      "bytes": 73579
+    },
+    "988511": {
+      "href": "/downloads/tds/turmeric-co2-988511-tds.pdf",
+      "filename": "TDS Turmeric CO2 988511 - Adhiloka.pdf",
+      "bytes": 73594
+    },
+    "992511": {
+      "href": "/downloads/tds/cocoa-co2-992511-tds.pdf",
+      "filename": "TDS Cocoa CO2 992511 - Adhiloka.pdf",
+      "bytes": 70594
+    },
+    "992851": {
+      "href": "/downloads/tds/cocoa-extract-992851-tds.pdf",
+      "filename": "TDS Cocoa Extract 992851 - Adhiloka.pdf",
+      "bytes": 72396
+    },
+    "993511": {
+      "href": "/downloads/tds/coffee-arabica-co2-993511-tds.pdf",
+      "filename": "TDS Coffee Arabica CO2 993511 - Adhiloka.pdf",
+      "bytes": 71776
+    },
+    "993851": {
+      "href": "/downloads/tds/coffee-arabica-extract-993851-tds.pdf",
+      "filename": "TDS Coffee Arabica Extract 993851 - Adhiloka.pdf",
+      "bytes": 73664
+    },
+    "994511": {
+      "href": "/downloads/tds/coffee-robusta-co2-994511-tds.pdf",
+      "filename": "TDS Coffee Robusta CO2 994511 - Adhiloka.pdf",
+      "bytes": 72448
+    },
+    "994851": {
+      "href": "/downloads/tds/coffee-robusta-extract-994851-tds.pdf",
+      "filename": "TDS Coffee Robusta Extract 994851 - Adhiloka.pdf",
+      "bytes": 74502
+    },
+    "997891": {
+      "href": "/downloads/tds/tamarind-extract-997891-tds.pdf",
+      "filename": "TDS Tamarind Extract 997891 - Adhiloka.pdf",
+      "bytes": 72581
+    },
+    "998511": {
+      "href": "/downloads/tds/vanilla-planifolia-co2-998511-tds.pdf",
+      "filename": "TDS Vanilla Planifolia CO2 Extract 998511 - Adhiloka.pdf",
+      "bytes": 72204
+    },
+    "998711": {
+      "href": "/downloads/tds/vanilla-planifolia-absolute-998711-tds.pdf",
+      "filename": "TDS Vanilla Planifolia Absolute 998711 - Adhiloka.pdf",
+      "bytes": 70696
+    },
+    "998811": {
+      "href": "/downloads/tds/vanilla-planifolia-oleoresin-998811-tds.pdf",
+      "filename": "TDS Vanilla Planifolia Oleoresin 998811 - Adhiloka.pdf",
+      "bytes": 71597
+    },
+    "998851": {
+      "href": "/downloads/tds/vanilla-planifolia-extract-10-fold-998851-tds.pdf",
+      "filename": "TDS Vanilla Planifolia Extract 10-Fold in Ethanol 998851 - Adhiloka.pdf",
+      "bytes": 73461
+    },
+    "999511": {
+      "href": "/downloads/tds/vanilla-tahitensis-co2-999511-tds.pdf",
+      "filename": "TDS Vanilla Tahitensis CO2 Extract 999511 - Adhiloka.pdf",
+      "bytes": 72573
+    }
+  }
+}

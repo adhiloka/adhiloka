@@ -1,0 +1,81 @@
+---
+/* Bilah bawah daftar permintaan (scripts/enquiry.ts), rupa bilah tabel
+ * perbandingan (CompareBar): nama produk terpilih, Clear, Send Enquiry.
+ * Dipasang BaseLayout di luar pembungkus ScrollSmoother (position: fixed).
+ * Tanpa hitungan. Saat bilah perbandingan tampil, bilah ini mengalah. */
+---
+
+<div class="ebar" data-enquiry-bar hidden>
+  <div class="wrap ebar__row">
+    <ul class="ebar__list" data-enquiry-list aria-label="Selected for enquiry"></ul>
+    <div class="ebar__actions">
+      <button type="button" class="ebar__clear" data-enquiry-clear>Clear</button>
+      <a class="ebar__go" href="/contact/?enquiry=1">Send Enquiry</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initEnquiry } from '../../scripts/enquiry';
+  initEnquiry();
+</script>
+
+<style>
+  .ebar {
+    position: fixed;
+    z-index: 60;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-soft);
+    background: rgb(255 255 255 / 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -16px 40px -28px rgb(0 0 0 / 0.4);
+  }
+  .ebar[hidden],
+  :global(body.has-compare) .ebar { display: none; }
+  :global(.dark-mode) .ebar { background: rgb(0 0 0 / 0.92); }
+  .ebar__row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; }
+  .ebar__list { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
+  .ebar__list :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 16px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: calc(14px * var(--fs));
+    font-weight: 440;
+    white-space: nowrap;
+  }
+  .ebar__list :global(a:hover) { color: var(--brand-green); }
+  .ebar__list :global(button) { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--ink-muted); }
+  .ebar__list :global(button:hover) { background: var(--bg-grey); color: var(--ink); }
+  .ebar__actions { display: flex; flex: none; align-items: center; gap: 18px; }
+  .ebar__clear { font-size: calc(15px * var(--fs)); text-decoration: underline; text-underline-offset: 4px; }
+  .ebar__go {
+    display: grid;
+    place-items: center;
+    height: 46px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--ink);
+    font-size: calc(15px * var(--fs));
+    font-weight: 440;
+    color: var(--bg);
+    transition: background var(--t-fast) var(--ease-std);
+  }
+  .ebar__go:hover { background: var(--brand-green); color: #fff; }
+
+  @media (max-width: 767px) {
+    .ebar { padding: 10px 0; }
+    .ebar__row { gap: 12px; }
+    .ebar__list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+    .ebar__list::-webkit-scrollbar { display: none; }
+    .ebar__list :global(li) { flex: none; }
+    .ebar__clear { display: none; }
+    .ebar__go { height: 42px; padding: 0 20px; white-space: nowrap; }
+  }
+</style>
