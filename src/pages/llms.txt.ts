@@ -31,7 +31,7 @@ export const GET: APIRoute = () => {
 
   for (const m of MATERIALS) {
     lines.push(`### ${m.name} (${m.latin})`);
-    lines.push(link(m.name, materialHref(m.slug), m.note));
+    lines.push(link(m.name, materialHref(m.slug), m.note + (m.aka ? ` Also known as: ${m.aka}.` : '')));
     for (const p of productsOf(m.slug)) {
       const facts = [lower(p.type), p.inci && `INCI ${p.inci}`, p.cas && `CAS ${p.cas}`, `product code ${p.code}`].filter(Boolean);
       const tds = tdsOf(p.code);

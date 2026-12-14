@@ -1,6 +1,7 @@
 import { SITE } from './site';
 import { materialHref, productHref, productsOf, type Material, type Product } from './materials';
 import { categoryLabel, lineItemHref, type LineItem } from './line-products';
+import type { Article } from './pages/media';
 
 /* Data terstruktur (schema.org) dan meta halaman katalog (15 Des 2026).
  * Dibaca mesin pencari dan mesin AI, tidak tampil di halaman. Isinya hanya
@@ -67,6 +68,7 @@ export const materialLd = (m: Material): Ld => ({
   '@context': 'https://schema.org',
   '@type': 'ProductGroup',
   name: m.name,
+  ...(m.aka ? { alternateName: m.aka.split(',').map((x) => x.trim()) } : {}),
   url: absUrl(materialHref(m.slug)),
   description: materialDescription(m),
   category: m.family,
@@ -91,6 +93,18 @@ export const lineItemLd = (i: LineItem, lineName: string): Ld => ({
   category: categoryLabel(i.line, i.category) || lineName,
   brand,
   additionalProperty: [...prop('Scientific name', i.latin), ...prop('Local name', i.local)],
+});
+
+export const articleLd = (a: Article): Ld => ({
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: a.title,
+  description: a.standfirst,
+  datePublished: a.date,
+  articleSection: a.category,
+  url: absUrl(`/media/news/${a.slug}/`),
+  author: brand,
+  publisher: brand,
 });
 
 /** Daftar isi katalog: nama dan alamat tiap item, urut seperti di halaman. */

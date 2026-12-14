@@ -17,7 +17,8 @@
    "usage": "A warm floral heart for white florals, orientals and soap fragrances. It is less heady than ylang ylang and more woody, and it blends well with jasmine, rose and sandalwood.",
    "know": "Cananga and ylang ylang are two forms of the same tree; cananga flowers give a woodier oil.",
    "image": "cananga-flowers",
-   "shot": "a cananga flower"
+   "shot": "a cananga flower",
+   "aka": ""
   },
   {
    "code": "14",
@@ -35,7 +36,8 @@
    "usage": "The classic jasmine of fine fragrance, at the heart of white florals, chypres and florientals. A small amount gives volume and a natural glow to rose, orange flower and tuberose accords.",
    "know": "Jasmine flowers are picked by hand at dawn, before the heat of the day softens their scent.",
    "image": "jasmine-grandiflorum-flowers",
-   "shot": "white jasmine flowers on the branch"
+   "shot": "white jasmine flowers on the branch",
+   "aka": ""
   },
   {
    "code": "15",
@@ -53,7 +55,8 @@
    "usage": "A luminous white floral heart for fine fragrance, close to tea, orange flower and tuberose. It lifts a floral accord and adds a sensual, indolic warmth without weighing it down.",
    "know": "Melati, Jasminum sambac, is the national flower of Indonesia and part of almost every traditional wedding.",
    "image": "jasmine-sambac",
-   "shot": "a jasmine sambac flower and bud"
+   "shot": "a jasmine sambac flower and bud",
+   "aka": ""
   },
   {
    "code": "16",
@@ -71,7 +74,8 @@
    "usage": "The backbone of fougère and aromatic fragrances, and a clean, calming note in soap, laundry and body care. It blends with bergamot, rosemary, geranium and soft woods.",
    "know": "The name comes from the Latin lavare, to wash, after the long use of lavender in bathing.",
    "image": "lavender-flowers",
-   "shot": "lavender in bloom, close up"
+   "shot": "lavender in bloom, close up",
+   "aka": ""
   },
   {
    "code": "17",
@@ -89,7 +93,8 @@
    "usage": "The great floral heart of perfumery, from fresh rose accords to rich orientals and chypres. It rounds and warms other florals and sits naturally with patchouli, oud and sandalwood.",
    "know": "Damask roses are picked in the early morning, when the petals hold the most oil.",
    "image": "rose-bush",
-   "shot": "pink damask-type roses in bloom on the bush"
+   "shot": "pink damask-type roses in bloom on the bush",
+   "aka": ""
   },
   {
    "code": "18",
@@ -107,7 +112,8 @@
    "usage": "A classic white floral heart in feminine and solar fragrances. It gives creaminess and radiance to jasmine, tuberose and gardenia accords and a soft floral touch to orientals.",
    "know": "Ylang ylang flowers are picked early in the morning, when their scent is at its strongest.",
    "image": "ylang-flowers",
-   "shot": "ylang ylang flowers on the branch"
+   "shot": "ylang ylang flowers on the branch",
+   "aka": ""
   },
   {
    "code": "21",
@@ -126,7 +132,8 @@
    "usage": "A distinctive spicy-green material for oriental, leather and herbal accords. Used sparingly, it adds a smoky, clove-like character with a fresh leafy side.",
    "know": "Betel leaves, daun sirih, are part of a chewing tradition across Southeast Asia.",
    "image": "betel-leaves",
-   "shot": "fresh betel leaves"
+   "shot": "fresh betel leaves",
+   "aka": ""
   },
   {
    "code": "22",
@@ -144,7 +151,8 @@
    "usage": "Brings a cool, clean freshness to aromatic, herbal and functional fragrances, and to balms and wellness products. It pairs with mint, rosemary and citrus.",
    "know": "Cajeput oil, minyak kayu putih, is a household remedy found in almost every Indonesian home.",
    "image": "cajeput-tree",
-   "shot": "cajeput tree, leaves and trunk"
+   "shot": "cajeput tree, leaves and trunk",
+   "aka": ""
   },
   {
    "code": "24",
@@ -162,7 +170,8 @@
    "usage": "Gives a sparkling, green citrus lift to colognes, fresh florals and functional fragrances. Its citronellal-rich freshness also suits tropical and aromatic accords.",
    "know": "In Indonesia kaffir lime is called jeruk purut, and its double-lobed leaf is a staple of local cooking.",
    "image": "kaffir-lime-leaves",
-   "shot": "fresh kaffir lime leaves"
+   "shot": "fresh kaffir lime leaves",
+   "aka": ""
   },
   {
    "code": "26",
@@ -181,7 +190,8 @@
    "usage": "A cornerstone of chypre, woody and oriental fragrances, valued for its depth and its staying power. It anchors a composition, softens sharp edges and pairs especially well with rose, vetiver and resins.",
    "know": "Patchouli leaves are dried before they are distilled, which helps release their scent.",
    "image": "patchouli-leaves",
-   "shot": "patchouli plant, leaves close"
+   "shot": "patchouli plant, leaves close",
+   "aka": "Patchouly, nilam"
   },
   {
    "code": "27",
@@ -199,7 +209,8 @@
    "usage": "Brings an aromatic, anisic freshness to fougères, herbal colognes and green florals, and to savoury and herbal flavours. It pairs well with citrus, lavender and mint.",
    "know": "This estragole-type basil is the sweet, anise-scented basil of tropical kitchens.",
    "image": "basil-plant",
-   "shot": "basil plant, leaves"
+   "shot": "basil plant, leaves",
+   "aka": ""
   },
   {
    "code": "28",
@@ -217,7 +228,8 @@
    "usage": "Tea extracts give a calm, natural tea character to fragrance, cosmetic and beverage products. Green tea brings freshness and transparency, black tea a deeper woody warmth.",
    "know": "Green and black tea come from the same leaves; black tea is fully oxidised before it is dried.",
    "image": "tea-leaves",
-   "shot": "tea leaves on the bush"
+   "shot": "tea leaves on the bush",
+   "aka": ""
   },
   {
    "code": "32",
@@ -235,7 +247,8 @@
    "usage": "Used for fresh, clean effects in functional and household fragrances, soaps and candles. Its blend of citronellal and geraniol gives both citrus freshness and a rosy heart.",
    "know": "Java-type citronella is valued for its high citronellal and geraniol content.",
    "image": "citronella-grass",
-   "shot": "citronella grass, leaves"
+   "shot": "citronella grass, leaves",
+   "aka": ""
   },
   {
    "code": "35",
@@ -253,7 +266,8 @@
    "usage": "A natural source of citral for fresh citrus, herbal and functional fragrances. It brings vitality to colognes, soaps and home fragrance and pairs well with ginger and green notes.",
    "know": "Lemongrass is called serai in Indonesia and grows in clumps of tall, fragrant blades.",
    "image": "lemongrass-field",
-   "shot": "lemongrass growing in a field"
+   "shot": "lemongrass growing in a field",
+   "aka": ""
   },
   {
    "code": "37",
@@ -271,7 +285,8 @@
    "usage": "A natural rose note rich in geraniol, used to brighten rose and geranium accords, fresh florals and soaps. It brings a clean floral sweetness to colognes and household fragrances.",
    "know": "Palmarosa is a grass, yet its oil smells strongly of rose.",
    "image": "palmarosa-grass",
-   "shot": "palmarosa grass in seed"
+   "shot": "palmarosa grass in seed",
+   "aka": ""
   },
   {
    "code": "41",
@@ -290,7 +305,8 @@
    "usage": "A modern favourite for adding fresh spice to woody, aromatic and citrus fragrances. It gives an energetic, dry lift to the top of a composition and pairs naturally with vetiver, cedar and grapefruit.",
    "know": "Black pepper is the whole dried berry of a climbing vine; picked green, it darkens as it dries in the sun.",
    "image": "black-peppercorns",
-   "shot": "black peppercorns, close"
+   "shot": "black peppercorns, close",
+   "aka": ""
   },
   {
    "code": "42",
@@ -308,7 +324,8 @@
    "usage": "A bright, fresh spice for the top of masculine, oriental and gourmand fragrances, and a clean warmth in coffee and tea accords. It pairs well with citrus, ginger and woods.",
    "know": "Cardamom, kapulaga in Indonesian, is among the most precious spices by weight, after saffron and vanilla.",
    "image": "cardamom-pods",
-   "shot": "green cardamom pods, one split open"
+   "shot": "green cardamom pods, one split open",
+   "aka": ""
   },
   {
    "code": "43",
@@ -328,7 +345,8 @@
    "usage": "Brings a spicy accent to floral, oriental and woody accords, carnation notes above all. In small amounts it warms rose and other florals, and in larger ones it gives a bold, festive spice to ambers and woods.",
    "know": "Cloves are the dried flower buds of a tree native to the Maluku Islands of Indonesia.",
    "image": "cloves-dried",
-   "shot": "dried cloves, close"
+   "shot": "dried cloves, close",
+   "aka": "Cengkih"
   },
   {
    "code": "44",
@@ -346,7 +364,8 @@
    "usage": "Brings a cool, woody pepper to aromatic, woody and oriental fragrances. It adds dryness and texture to the top and heart, and works well with incense, cardamom and woods.",
    "know": "Cubeb is known as tailed pepper: each dried berry keeps a small stalk.",
    "image": "cubeb-dried",
-   "shot": "dried cubeb berries on their stalks"
+   "shot": "dried cubeb berries on their stalks",
+   "aka": ""
   },
   {
    "code": "45",
@@ -362,7 +381,8 @@
    "usage": "Used in tiny amounts for gourmand, tobacco and ambery effects, where it brings a natural maple and caramel warmth. It also deepens immortelle, hay and lovage notes.",
    "know": "Fenugreek seeds owe their maple-like scent to sotolon, which is also found in maple syrup.",
    "image": "fenugreek-jar",
-   "shot": "fenugreek seeds in a glass jar"
+   "shot": "fenugreek seeds in a glass jar",
+   "aka": ""
   },
   {
    "code": "47",
@@ -380,7 +400,8 @@
    "usage": "Lifts the opening of woody, aromatic and spicy fragrances with a lively, natural warmth. It pairs well with citrus, lavender and woods, and mace adds a softer, slightly floral side to the same note.",
    "know": "Nutmeg is the seed and mace the red aril around it: two spices from one fruit, native to the Banda Islands.",
    "image": "nutmeg-mace",
-   "shot": "nutmeg with red mace"
+   "shot": "nutmeg with red mace",
+   "aka": "Pala, fuli"
   },
   {
    "code": "48",
@@ -398,7 +419,8 @@
    "usage": "A soft, floral spice for colognes, fougères and modern florals, where its linalool lifts citrus and lavender. It brings a gentle warmth to woody and amber accords.",
    "know": "Coriander seeds, ketumbar, are the dried fruits of the same plant whose leaves are used fresh as cilantro.",
    "image": "coriander-seeds",
-   "shot": "dried coriander seeds in a white bowl"
+   "shot": "dried coriander seeds in a white bowl",
+   "aka": ""
   },
   {
    "code": "49",
@@ -416,7 +438,8 @@
    "usage": "Gives a warm, softer spice to woody, leathery and oriental fragrances. Its rounded character blends easily into the heart, where it supports florals and woods without the sharpness of black pepper.",
    "know": "White pepper comes from the same vine as black pepper: ripe berries are soaked and their outer skin removed.",
    "image": "white-pepper-bowl",
-   "shot": "white peppercorns in a bowl"
+   "shot": "white peppercorns in a bowl",
+   "aka": ""
   },
   {
    "code": "55",
@@ -434,7 +457,8 @@
    "usage": "Brings warmth and roundness to amber, oriental and floral accords, and helps a fragrance last on the skin. Its soft vanilla facets blend naturally with woods, spices and balsams, and a small touch gives depth to the base of almost any composition.",
    "know": "Benzoin is the resin of the Styrax tree, known in Indonesia as kemenyan.",
    "image": "material-benzoin",
-   "shot": "sorted benzoin tears"
+   "shot": "sorted benzoin tears",
+   "aka": "Gum benzoin, gum benjamin, kemenyan"
   },
   {
    "code": "57",
@@ -453,7 +477,8 @@
    "usage": "Used as a smooth woody fixative in ambers, woods and fougères, where it rounds off sharper materials. Its quiet character lets it carry other notes rather than lead, and it is a practical base for woody accords.",
    "know": "Gurjun balsam is tapped from tall dipterocarp trees, the giants of the Southeast Asian rainforest.",
    "image": "golden-sap",
-   "shot": "golden sap dripping from bark"
+   "shot": "golden sap dripping from bark",
+   "aka": ""
   },
   {
    "code": "63",
@@ -471,7 +496,8 @@
    "usage": "Adds warmth and vibrancy to spicy, oriental and gourmand compositions. Used with restraint, it lifts the heart of a fragrance and gives a comforting sweetness to ambers and woods.",
    "know": "This cinnamon takes its name from Kerinci, a highland region known for its cinnamon trees.",
    "image": "cinnamon-quills",
-   "shot": "stacked cinnamon quills, close"
+   "shot": "stacked cinnamon quills, close",
+   "aka": "Korintje cinnamon, Indonesian cassia, cassia vera"
   },
   {
    "code": "66",
@@ -489,7 +515,8 @@
    "usage": "A natural source of creamy lactonic notes for gourmand, tropical and solar fragrances, and for coconut and dairy flavours. A little adds softness and a skin-like warmth to florals such as tuberose and gardenia.",
    "know": "Massoia bark owes its creamy scent to massoia lactone, a natural lactone also found in coconut.",
    "image": "dried-bark",
-   "shot": "strips of dried bark"
+   "shot": "strips of dried bark",
+   "aka": ""
   },
   {
    "code": "68",
@@ -507,7 +534,8 @@
    "usage": "A smooth, creamy base for woody, oriental and floral fragrances, and a classic fixative. It softens and extends rose, jasmine and spice accords and gives depth to incense blends.",
    "know": "Cendana has been traded from the islands of eastern Indonesia for centuries, and its fragrant heartwood takes decades to form.",
    "image": "sandalwood-chips",
-   "shot": "sandalwood chips"
+   "shot": "sandalwood chips",
+   "aka": ""
   },
   {
    "code": "75",
@@ -523,7 +551,8 @@
    "usage": "Used in cosmetic and botanical preparations for its rooty, earthy character. In fragrance it suggests a green, tart and earthy note alongside fruity accords.",
    "know": "Medicinal rhubarb is grown for its thick root rather than for its stalks.",
    "image": "rhubarb-plant",
-   "shot": "medicinal rhubarb plant"
+   "shot": "medicinal rhubarb plant",
+   "aka": ""
   },
   {
    "code": "78",
@@ -541,7 +570,8 @@
    "usage": "Gives structure and elegance to woody, aromatic and chypre fragrances. Its dry, rooty depth works as a backbone in masculine compositions and brings a cool, earthy freshness to modern florals and citrus.",
    "know": "Vetiver is a grass, but its scent lies in its roots.",
    "image": "vetiver-clump",
-   "shot": "a clump of vetiver grass"
+   "shot": "a clump of vetiver grass",
+   "aka": "Vetivert, khus, akar wangi"
   },
   {
    "code": "82",
@@ -560,7 +590,8 @@
    "usage": "Adds a lively spice to citrus, woody and oriental fragrances and is essential in ginger flavours. Fresh ginger oil keeps the zesty top of the root, while extracts carry its pungent warmth.",
    "know": "Ginger is a rhizome, an underground stem, not a root.",
    "image": "ginger-fresh",
-   "shot": "fresh ginger rhizomes"
+   "shot": "fresh ginger rhizomes",
+   "aka": ""
   },
   {
    "code": "83",
@@ -578,7 +609,8 @@
    "usage": "Brings a fresh, linalool-rich floral note to herbal, citrus and lavender accords. It works well as a natural lift in colognes and in fresh florals that need a green, spicy edge.",
    "know": "Homalomena is a forest aroid whose aromatic rhizome has long been used in traditional remedies.",
    "image": "homalomena-leaves",
-   "shot": "homalomena leaves"
+   "shot": "homalomena leaves",
+   "aka": ""
   },
   {
    "code": "84",
@@ -596,7 +628,8 @@
    "usage": "An unusual spicy note for oriental, woody and herbal accords, and a key ingredient in traditional Indonesian wellness drinks. Its extracts are also used in cosmetics.",
    "know": "Kencur is the aromatic ginger behind beras kencur, a traditional Javanese rice drink.",
    "image": "kencur-dried",
-   "shot": "slices of dried kencur"
+   "shot": "slices of dried kencur",
+   "aka": ""
   },
   {
    "code": "86",
@@ -614,7 +647,8 @@
    "usage": "Brings a deeper, warmer ginger to spicy and oriental fragrances, and to wellness and herbal products. It is a natural choice where a bold, warming ginger character is needed.",
    "know": "Red ginger, jahe merah, is smaller than common ginger and has a reddish skin.",
    "image": "ginger-roots",
-   "shot": "ginger rhizomes"
+   "shot": "ginger rhizomes",
+   "aka": ""
   },
   {
    "code": "87",
@@ -632,7 +666,8 @@
    "usage": "Known as Java turmeric, it is valued in cosmetic and wellness products and brings a warm herbal spice to fragrance. Its key component is xanthorrhizol.",
    "know": "Temulawak is native to Java and is a core ingredient of jamu, traditional Indonesian herbal medicine.",
    "image": "temulawak-rhizomes",
-   "shot": "temulawak rhizomes"
+   "shot": "temulawak rhizomes",
+   "aka": ""
   },
   {
    "code": "88",
@@ -650,7 +685,8 @@
    "usage": "Brings a warm, earthy spice to woody and oriental fragrances and is widely used in cosmetic and wellness products. Its CO2 extract keeps the aromatic turmerones of the fresh root.",
    "know": "Turmeric root is bright orange inside, the source of its golden colour.",
    "image": "turmeric-roots",
-   "shot": "fresh turmeric roots"
+   "shot": "fresh turmeric roots",
+   "aka": ""
   },
   {
    "code": "92",
@@ -668,7 +704,8 @@
    "usage": "A natural chocolate note for gourmand fragrances and for flavours. It deepens ambers, tobacco and vanilla accords with a dry, roasted sweetness.",
    "know": "Cocoa beans develop their chocolate aroma only after fermentation and roasting.",
    "image": "cocoa-beans",
-   "shot": "dried cocoa beans"
+   "shot": "dried cocoa beans",
+   "aka": ""
   },
   {
    "code": "93",
@@ -688,7 +725,8 @@
    "usage": "A natural coffee note for gourmand and woody fragrances and for flavours. Arabica gives a smoother, more aromatic coffee than robusta.",
    "know": "Arabica grows at higher altitude than robusta and ripens more slowly.",
    "image": "coffee-cherries",
-   "shot": "ripe coffee cherries on the branch"
+   "shot": "ripe coffee cherries on the branch",
+   "aka": ""
   },
   {
    "code": "94",
@@ -707,7 +745,8 @@
    "usage": "A strong natural coffee note for gourmand, tobacco and woody fragrances and for flavours. Robusta brings more body and bitterness than arabica.",
    "know": "Indonesia is one of the largest robusta producers in the world.",
    "image": "coffee-roasted",
-   "shot": "roasted coffee beans"
+   "shot": "roasted coffee beans",
+   "aka": ""
   },
   {
    "code": "97",
@@ -725,7 +764,8 @@
    "usage": "Used in flavours, beverages and cosmetic preparations for its tangy fruit character. In fragrance it suggests a dark, sweet-sour fruit note.",
    "know": "Tamarind, asam jawa, is a pod fruit whose sticky pulp is both sweet and sour.",
    "image": "tamarind-pods",
-   "shot": "tamarind pods in a basket"
+   "shot": "tamarind pods in a basket",
+   "aka": ""
   },
   {
    "code": "98",
@@ -745,7 +785,8 @@
    "usage": "The heart of gourmand and oriental fragrances, bringing softness, warmth and a sweetness that lasts. It rounds ambers, woods and white florals, and sits naturally beside benzoin, tonka and tobacco.",
    "know": "Vanilla is the fruit of an orchid. Its scent develops only after months of curing.",
    "image": "vanilla-beans",
-   "shot": "a bundle of cured vanilla beans"
+   "shot": "a bundle of cured vanilla beans",
+   "aka": ""
   },
   {
    "code": "99",
@@ -761,7 +802,8 @@
    "usage": "A floral, fruity vanilla for fine fragrance, lifting white florals, fruity notes and gourmand accords. In flavours it suits chilled desserts and fruit, which keep its delicate profile intact.",
    "know": "Tahitian vanilla is a species of its own, rich in anisic compounds that give it a floral, cherry-like scent.",
    "image": "vanilla-beans-white",
-   "shot": "two cured vanilla beans"
+   "shot": "two cured vanilla beans",
+   "aka": ""
   }
  ],
  "products": [

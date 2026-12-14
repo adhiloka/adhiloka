@@ -59,6 +59,8 @@ export type Article = {
   body: string[];
   shot: string;
   image: ImageKey;
+  /** Tulisan bahan: satu tautan ke halaman bahannya di katalog. */
+  link?: { label: string; href: string };
 };
 
 /* Enam cerita umum bergaya "stories" situs fragrance (Symrise, Givaudan).
@@ -67,6 +69,28 @@ export type Article = {
    Nov 2026). Sengaja tanpa kejadian, angka, atau detail teknis yang belum
    terbukti; kabar perusahaan sungguhan ditambahkan di sini saat ada. */
 export const NEWS: Article[] = [
+  /* Tulisan bahan (15 Des 2026, proyek Website for overseas buyers): satu
+     bahan per tulisan, isinya pengetahuan umum bahan itu dan bentuk yang ada
+     di katalog. Sumber benzoin: FAO 2001 (Kashio & Johnson), catatan vault
+     learning/benzoin/. Tanpa angka, tanpa cara kerja kami, asal "Indonesia". */
+  {
+    slug: 'benzoin-sumatra-from-tears-to-resinoid',
+    date: '2026-12-15',
+    category: 'Perfumery',
+    title: 'Benzoin Sumatra, From Tears to Resinoid',
+    standfirst: 'The character of Benzoin Sumatra, the forms it takes and where perfumers use it.',
+    body: [
+      'Two benzoins reach perfumery. Benzoin Sumatra comes from Styrax benzoin and Styrax paralleloneurum, grown in Indonesia. Benzoin Siam comes from Styrax tonkinensis, grown in Laos and Vietnam.',
+      'They do not smell the same. Sumatra is rich in cinnamic acid and its esters, warm, spicy and balsamic with a powdery side. Siam is richer in benzoic acid, softer and closer to vanilla.',
+      'The resin leaves the tree as pale tears, graded in the trade by size and colour.',
+      'Perfumery takes it as a resinoid. Our range covers solvent-free crystals, resinoids in benzyl benzoate, dipropylene glycol, diethyl phthalate, propylene glycol and ethanol, and an absolute.',
+      'Benzoin Sumatra is a base note and a fixative. It holds the lighter notes of a formula in place and brings warmth to amber, oriental, spicy and floral-balsamic accords.',
+      'Beyond fine fragrance it scents soaps, shampoos, lotions and home fragrance, and it remains one of the classic materials of incense.',
+    ],
+    shot: 'amber resin on tree bark, close',
+    image: 'resin-on-bark',
+    link: { label: 'Benzoin Sumatra', href: '/ingredients/catalog/benzoin-sumatra/' },
+  },
   {
     slug: 'our-ingredient-catalog-now-online',
     date: '2026-11-10',

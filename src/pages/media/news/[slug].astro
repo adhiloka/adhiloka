@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageBanner from '../../../components/blocks/PageBanner.astro';
 import CardSlider from '../../../components/blocks/CardSlider.astro';
 import { NEWS, byDate, formatDate, type Article } from '../../../data/pages/media';
+import { articleLd } from '../../../data/structured';
 
 /* Halaman rilis ala adani.com/newsroom/media-releases/…: banner setengah
  * layar berisi remah roti saja (`halfbanner press-release-banner`), lalu
@@ -16,7 +17,19 @@ const { article } = Astro.props as { article: Article };
 const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
 ---
 
-<BaseLayout title={article.title} description={article.standfirst} active="/media/" image={article.image} inner>
+<BaseLayout
+  title={article.title}
+  description={article.standfirst}
+  active="/media/"
+  image={article.image}
+  crumbs={[
+    { name: 'Media', href: '/media/' },
+    { name: 'News', href: '/media/news/' },
+    { name: article.title, href: `/media/news/${article.slug}/` },
+  ]}
+  jsonLd={articleLd(article)}
+  inner
+>
   <PageBanner title={article.title} image={article.image} alt={article.shot} half />
 
   <article class="sec art">
@@ -31,7 +44,10 @@ const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
       </div>
       <div class="art__body prose">
         {article.body.map((p) => <p>{p}</p>)}
-        <p class="art__back"><a class="btn" href="/media/news/"><span class="btn__label">All News</span></a></p>
+        <p class="art__back">
+          {article.link && <a class="btn" href={article.link.href}><span class="btn__label">{article.link.label}</span></a>}
+          <a class="btn" href="/media/news/"><span class="btn__label">All News</span></a>
+        </p>
       </div>
     </div>
   </article>
@@ -80,5 +96,5 @@ const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
     color: var(--ink);
   }
   .art__body { max-width: 860px; margin-top: 56px; }
-  .art__back { margin-top: 40px !important; }
+  .art__back { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 40px !important; }
 </style>

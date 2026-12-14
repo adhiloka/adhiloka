@@ -415,6 +415,11 @@ Tahap 1 proyek vault `projects/Website for overseas buyers.md`:
 - **Halaman produk**: tombol "Download the TDS" menggantikan "Request the Specification" bila TDS-nya ada; `/llms.txt` ikut menaut TDS.
 - **Daftar permintaan** (`src/scripts/enquiry.ts`, `components/blocks/EnquiryBar.astro` di `BaseLayout`): tombol "Add to Enquiry" di kepala halaman produk, bilah bawah berupa bilah tabel perbandingan (nama produk, Clear, Send Enquiry) yang tampil di `/ingredients/…`, tersimpan di `localStorage` (`adh-enquiry`). "Send Enquiry" menuju `/contact/?enquiry=1`: jenis Sample request, Business naturals, kolom pesan berisi satu baris per produk dengan kodenya; daftar dikosongkan sesudah terkirim. Tanpa hitungan. Bilah mengalah saat bilah perbandingan tampil (`body.has-compare`).
 
+### Tahap 3: tulisan bahan dan nama lain (15 Des 2026)
+
+- **Tulisan bahan di News**: satu bahan per tulisan, pengetahuan umum bahan itu dan bentuk yang ada di katalog, tanpa angka dan tanpa cara kerja kami. Pertama: `benzoin-sumatra-from-tears-to-resinoid` (sumber FAO 2001 lewat catatan vault `learning/benzoin/`). `Article.link` (opsional) memasang satu tombol ke halaman bahannya di samping All News. Halaman berita kini punya `NewsArticle` dan `BreadcrumbList`.
+- **Also known as**: kolom baru di sheet Ingredients master Excel (`aka` di `catalog-data.json` dan `Material`), terisi untuk enam bahan inti. Tampil di strip fakta halaman bahan (dua kolom), ikut `alternateName` JSON-LD, `/llms.txt`, dan pencarian katalog ("korintje", "gum benjamin"). Bahan lain diisi di Excel lalu diekspor.
+
 ## Yang belum dikerjakan
 
 - **Dwibahasa.** Belum ada rute `/id/`.

@@ -36,9 +36,9 @@ const norm = (s: string) =>
   s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.]/g, '').replace(/[^a-z0-9%]+/g, ' ').trim();
 /** Urut kode skema v2: kepala (D1) dari 9 turun ke 1, lalu kode menaik. */
 const byCode = (a: Product, b: Product) => Number(b.code[0]) - Number(a.code[0]) || a.code.localeCompare(b.code);
-const ingText = (m: Material) => norm([m.name, m.latin, m.slug.replace(/-/g, ' ')].join(' '));
+const ingText = (m: Material) => norm([m.name, m.latin, m.slug.replace(/-/g, ' '), m.aka ?? ''].join(' '));
 const prodText = (p: Product, m: Material) =>
-  norm([p.code, p.name, p.slug.replace(/-/g, ' '), m.name, m.latin, m.family, m.part, m.notes, scentsOf(m).join(' '), p.type, p.grade, p.process, p.solvent, p.inci, p.cas, p.odour].join(' '));
+  norm([p.code, p.name, p.slug.replace(/-/g, ' '), m.name, m.latin, m.family, m.part, m.notes, scentsOf(m).join(' '), p.type, p.grade, p.process, p.solvent, p.inci, p.cas, p.odour, m.aka ?? ''].join(' '));
 
 const facets = [
   { name: 'type', label: 'Product type', options: PRODUCT_TYPES.filter((t) => PRODUCTS.some((p) => p.type === t)).map((t) => ({ value: t, label: t })) },

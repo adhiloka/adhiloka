@@ -28,6 +28,9 @@ export type Material = {
   /** Keterangan isi foto yang sebenarnya, untuk alt. */
   shot: string;
   image?: ImageKey;
+  /** Nama lain yang dipakai pembeli saat mencari (kolom "Also known as" di
+   *  master Excel, 15 Des 2026). Kosong = tidak dicetak. */
+  aka?: string;
 };
 
 /* Sejak 13 Nov 2026 isi katalog datang dari master database produk
@@ -54,6 +57,7 @@ export const MATERIALS: Material[] = data.ingredients.map((i) => ({
   know: i.know,
   shot: i.shot,
   image: i.image as ImageKey,
+  aka: i.aka || undefined,
 }));
 
 /** Satu kode produk (6 digit, aturan Product code register). */
