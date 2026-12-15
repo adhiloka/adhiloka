@@ -101,7 +101,7 @@ const structured = [organization, breadcrumb, ...entities].filter(Boolean);
     <meta name="twitter:image" content={ogImageUrl} />
 
     <meta name="theme-color" content="#ffffff" />
-    <!-- ?v= memaksa browser membuang favicon lama dari cache; naikkan angkanya tiap logo berganti -->
+    {/* ?v= memaksa browser membuang favicon lama dari cache; naikkan angkanya tiap logo berganti */}
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
@@ -112,8 +112,8 @@ const structured = [organization, breadcrumb, ...entities].filter(Boolean);
 
     {structured.map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <!-- Pilihan Accessibility (scripts/a11y.ts) dipasang sebelum halaman
-         digambar, supaya mode gelap tidak berkedip putih saat pindah halaman. -->
+    {/* Pilihan Accessibility (scripts/a11y.ts) dipasang sebelum halaman
+        digambar, supaya mode gelap tidak berkedip putih saat pindah halaman. */}
     <script is:inline>
       try {
         var d = document.documentElement;
@@ -133,8 +133,8 @@ const structured = [organization, breadcrumb, ...entities].filter(Boolean);
     <SiteHeader active={active} />
     <SearchOverlay />
 
-    <!-- Pembungkus ScrollSmoother (scripts/scroll-fx.ts). Elemen fixed (header,
-         panel pencarian, tombol ke atas) harus tetap di luarnya. -->
+    {/* Pembungkus ScrollSmoother (scripts/scroll-fx.ts). Elemen fixed (header,
+        panel pencarian, tombol ke atas) harus tetap di luarnya. */}
     <div id="smooth-wrapper">
       <div id="smooth-content">
         <main id="main" tabindex="-1" data-inner={inner || undefined}>

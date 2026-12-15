@@ -5,6 +5,7 @@ header, mega-menu, urutan section beranda, template halaman dalam dan footer. Ve
 (meniru valeindonesia.com) ada di riwayat git branch `redesign-logo-hijau`.
 
 ```bash
+# Node 24 (.nvmrc; Netlify mengikuti berkas itu)
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # keluaran statis di dist/
@@ -43,7 +44,7 @@ Kunci internal di kode tetap `naturals`, `seafood`, `packaging`.
 
 - Data katalog: `src/data/seafood.ts` (satu item per spesies), `src/data/packaging.ts` (tujuh produk umum sejak 5 Des 2026: Garbage Bags, T-Shirt Bags, Kitchen Bags, Food Bags & Pouches, Food Containers, Cups & Lids, Wraps & Films; alamat 14 item lama dialihkan di `public/_redirects`), tipe dan helper di `line-products.ts`. Tanpa kode produk di situs (28 Nov 2026).
 - Tabel perbandingan Ingredient Catalog dan plastik: `ComparePick`, `CompareBar`, `scripts/compare.ts`.
-- Formulir kontak: Netlify Forms (`enquiry`, notifikasi ke info@adhiloka.com), tanpa analytics (Plausible dibatalkan pemilik 28 Nov 2026; Google Search Console untuk data pencarian), header cache `public/_headers`, alt gambar `data/alt.ts`.
+- Formulir kontak: Netlify Forms (`enquiry`, notifikasi ke info@adhiloka.com), tanpa analytics (Plausible dibatalkan pemilik 28 Nov 2026; Google Search Console untuk data pencarian), header cache dan keamanan `public/_headers` (CSP: skrip, gambar, peta, atau video dari situs lain diblokir; alamatnya didaftarkan di situ dulu sebelum dipasang; uji dengan server yang menerapkan `_headers`, karena `npm run dev` dan `npm run preview` tidak), alt gambar `data/alt.ts`.
 - Menu atas: About Us · Our Businesses · Sustainability · Media · Connect. Perfumery dan Ingredients tidak di header; dicapai dari kartu halaman Fragrance dan remah banner (bilah sub-menu lini dilepas 27 Nov 2026).
 - Remah halaman lini: Home › lini › bagian › halaman (`PageBanner` + `businessOf`).
 - Kontak: kolom **Business** dan `?business=naturals|seafood|packaging`, `?product=<slug>` mengisi pesan.

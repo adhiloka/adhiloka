@@ -28,7 +28,14 @@
 /downloads/*
   Cache-Control: public, max-age=86400, must-revalidate
 
+# Keamanan (audit 15 Des 2026). Content-Security-Policy: browser hanya boleh
+# memuat berkas dari adhiloka.com sendiri, dan formulir hanya boleh terkirim ke
+# sini. Skrip, gambar, peta, atau video dari situs lain otomatis DIBLOKIR; bila
+# suatu saat dipasang (YouTube, Google Maps, Web3Forms), alamatnya ditambahkan
+# dulu di baris ini. HSTS dikirim Netlify sendiri.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'

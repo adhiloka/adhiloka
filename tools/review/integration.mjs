@@ -45,6 +45,12 @@ function pick(src) {
 function middleware() {
   return async (req, res, next) => {
     if (!req.url || !req.url.startsWith(BASE)) return next();
+    // Hanya halaman dev ini sendiri yang boleh membaca dan menulis komentar.
+    // Formulir yang dikirim situs lain ke localhost terhitung navigasi, jadi lolos
+    // dari penjaga bawaan Astro; tanpa baris ini situs lain bisa menitipkan
+    // "komentar pemilik" selama server dev menyala (audit 15 Des 2026).
+    const from = req.headers['sec-fetch-site'];
+    if (from && from !== 'same-origin' && from !== 'none') return send(res, 403, { error: 'asal lain' });
     const id = decodeURIComponent(req.url.slice(BASE.length).split('?')[0].replace(/^\//, ''));
     try {
       const list = readAll();
