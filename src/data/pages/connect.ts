@@ -11,10 +11,15 @@ import type { LinkCard, PageIntro, Passage } from './types';
  * Us (/contact/suppliers/ dialihkan ke /contact/partners/), dan kedua halaman
  * dipersingkat jadi satu blok saja: formalitas, tidak menjelaskan berlebihan. */
 
+/* 22 Des 2026 (pemilik: foto Careers dan Partner with Us "nggak nyambung"):
+   ketiganya satu set senada, hangat dan terang, berisi orang; dipakai banner
+   halamannya, panel menu Connect, kartu Explore More dan kartu Connect With Us
+   di beranda. Foto lab dan tangan memegang buah kopi dilepas (konteks lini
+   bahan alami saja, nada dingin dan gelap). */
 export const CONNECT_CARDS: LinkCard[] = [
-  { title: 'Careers', href: '/contact/careers/', image: 'lab-technician', caption: 'technician at work in a laboratory' },
-  { title: 'Partner with Us', href: '/contact/partners/', image: 'partner-hands-coffee', caption: 'four pairs of hands holding red coffee cherries' },
-  { title: 'Contact Us', href: '/contact/', image: 'contact-phone-call', caption: 'smiling woman taking notes during a phone call' },
+  { title: 'Careers', href: '/contact/careers/', image: 'careers-colleagues', caption: 'colleagues laughing together in the sun' },
+  { title: 'Partner with Us', href: '/contact/partners/', image: 'partner-handshake', caption: 'two people shaking hands across a table' },
+  { title: 'Contact Us', href: '/contact/', image: 'contact-phone-smile', caption: 'smiling woman on a phone call at her laptop' },
 ];
 
 /* ── Careers ─────────────────────────────────────────────────────────── */
@@ -24,8 +29,9 @@ export const CAREERS_INTRO: PageIntro = {
   title: 'Careers',
   lede: '',
   description: 'Careers at Adhiloka Group, in natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
-  caption: 'technician at work in a laboratory',
-  image: 'lab-technician',
+  caption: 'colleagues laughing together in the sun',
+  image: 'careers-colleagues',
+  focus: '50% 30%',
 };
 
 export const CAREERS_PASSAGES: Passage[] = [
@@ -47,8 +53,9 @@ export const PARTNERS_INTRO: PageIntro = {
   title: 'Partner with Us',
   lede: '',
   description: 'Partner with Adhiloka Group as a supplier or business partner.',
-  caption: 'four pairs of hands holding red coffee cherries',
-  image: 'partner-hands-coffee',
+  caption: 'two people shaking hands across a table',
+  image: 'partner-handshake',
+  focus: '50% 44%',
 };
 
 export const PARTNERS_PASSAGES: Passage[] = [

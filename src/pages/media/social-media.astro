@@ -1,0 +1,17 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import InstagramGrid from '../../components/blocks/InstagramGrid.astro';
+import SiblingCards from '../../components/blocks/SiblingCards.astro';
+import { SOCIAL_INTRO } from '../../data/pages/media';
+
+/* Social Media (terbit 22 Des 2026; diparkir sejak 10 Nov 2026 karena akun
+ * resmi belum ada). Susunan robertet.com/en/social-media/: banner, lalu
+ * "Follow us on Instagram" dengan nama akun dan grid posting. Robertet juga
+ * memuat LinkedIn; akun kita baru Instagram (SOCIAL di site.ts). Posting dari
+ * data/instagram.ts, diperbarui `npm run instagram`. */
+---
+
+<PageLayout intro={SOCIAL_INTRO}>
+  <InstagramGrid />
+  <SiblingCards />
+</PageLayout>

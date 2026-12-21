@@ -224,12 +224,17 @@ export const GROUP_HERO_SLIDES: HeroSlide[] = [
    menggemakan baris slide hero ketiga lini, kalimat kedua satu ukuran mutu
    untuk ketiganya. Foto = tangan chef menata hidangan (meja yang dilayani
    ketiga lini), tanpa menyebut hotel atau restoran. */
+/* 22 Des 2026 (pemilik: "yang quotes pun gambarnya masih kurang cocok"): foto
+   chef menata piring terbaca usaha restoran. Kini tangan memegang stoples kaca
+   kecil di depan ladang bercahaya lembut: hasil alam, dalam wadah, dipegang
+   dengan hati-hati (alam, kemasan, satu ukuran mutu); senada dengan foto hero. */
 export const GROUP_QUOTE = {
   text: 'The essence of nature, the treasures of the ocean and packaging made to perform. *Three businesses*, held to *one standard*.',
   cta: 'Discover More',
   href: '/about/',
-  image: 'group-quote' as ImageKey,
-  alt: 'Chef’s hands plating a dish in warm light',
+  image: 'quote-jar-field' as ImageKey,
+  alt: 'Hand holding a small glass jar in front of a sunlit field',
+  focus: '72% 60%',
 };
 
 /* Our Businesses beranda grup. 28 Nov 2026 malam (pemilik: "yang tab
@@ -274,13 +279,19 @@ export const GROUP_PANES: BusinessPane[] = [
 /* Naskah disetujui pemilik 18 Okt 2026 (gaya Symrise/Ventós). Sejak 13 Nov
  * 2026 kartu menuju halamannya sendiri di menu Connect; "Life at Adhiloka"
  * dilepas. Become a Supplier dan Partner with Us digabung jadi Partner with Us
- * (pemilik, 22 Nov 2026), jadi tinggal dua kartu. */
+ * (pemilik, 22 Nov 2026), jadi tinggal dua kartu.
+ * 22 Des 2026 (pemilik: Careers dan Partner with Us "nggak nyambung",
+ * "bagusnya ada 3 kartu"): tiga kartu = tiga halaman menu Connect, judul
+ * ikut menunya, fotonya satu set senada (foto banner tiap halaman). Contact
+ * Us di depan dan lebar sejak awal: itu yang dicari pembeli. `focus` =
+ * object-position, supaya wajah dan tangan tetap masuk saat kartu sempit. */
 
 export const JOIN_US = {
-  title: 'Join Us',
+  title: 'Connect With Us',
   cards: [
-    { label: 'Careers', href: '/contact/careers/', image: 'lab-technician' as ImageKey, alt: 'Technician at work in a laboratory' },
-    { label: 'Partner with Us', href: '/contact/partners/', image: 'partner-hands-coffee' as ImageKey, alt: 'Four pairs of hands holding red coffee cherries' },
+    { label: 'Contact Us', href: '/contact/', image: 'contact-phone-smile' as ImageKey, alt: 'Smiling woman on a phone call at her laptop', focus: '66% 40%' },
+    { label: 'Partner with Us', href: '/contact/partners/', image: 'partner-handshake' as ImageKey, alt: 'Two people shaking hands across a table', focus: '58% 50%' },
+    { label: 'Careers', href: '/contact/careers/', image: 'careers-colleagues' as ImageKey, alt: 'Colleagues laughing together in the sun', focus: '52% 40%' },
   ],
 };
 

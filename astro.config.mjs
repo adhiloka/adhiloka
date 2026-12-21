@@ -24,7 +24,6 @@ export default defineConfig({
     '/about/our-leadership/': '/about/',
     '/about/our-history/': '/about/',
     '/about/our-locations/': '/about/',
-    '/media/social-media/': '/media/',
     '/fragrances/': '/perfumery/',
     // Perfumery jadi satu halaman 12 Nov 2026; subhalaman lama dialihkan.
     '/perfumery/fine-fragrance/': '/perfumery/',

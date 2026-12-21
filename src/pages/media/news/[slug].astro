@@ -24,7 +24,7 @@ const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
   image={article.image}
   crumbs={[
     { name: 'Media', href: '/media/' },
-    { name: 'News', href: '/media/news/' },
+    { name: 'News & Stories', href: '/media/news/' },
     { name: article.title, href: `/media/news/${article.slug}/` },
   ]}
   jsonLd={articleLd(article)}
@@ -46,14 +46,14 @@ const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
         {article.body.map((p) => <p>{p}</p>)}
         <p class="art__back">
           {article.link && <a class="btn" href={article.link.href}><span class="btn__label">{article.link.label}</span></a>}
-          <a class="btn" href="/media/news/"><span class="btn__label">All News</span></a>
+          <a class="btn" href="/media/news/"><span class="btn__label">All Stories</span></a>
         </p>
       </div>
     </div>
   </article>
 
   <CardSlider
-    title="More News"
+    title="More Stories"
     perView={2}
     viewAll="/media/news/"
     items={others.map((a) => ({

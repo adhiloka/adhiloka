@@ -16,7 +16,12 @@ import { getImageFor } from '../data/images';
  *
  * Kolom kanan diawali baris judul panel (ABOUT US ───), lalu tautan datar
  * tanpa sub-menu atau label grup (pemilik, 13 Nov 2026): paling banyak 3 ke
- * bawah, sisanya pindah ke kolom kanan. */
+ * bawah, sisanya pindah ke kolom kanan.
+ *
+ * 22 Des 2026: foto panel mengikuti tautan. Foto banner tiap halaman anak
+ * ditumpuk di atas foto induk (opacity 0) dan muncul saat tautannya di-hover
+ * atau difokus; judul dan tujuan pelat foto ikut berganti (scripts/nav.ts).
+ * Foto anak dimuat malas: baru diunduh saat panelnya dibuka. */
 
 interface Props {
   active: string;
@@ -55,7 +60,7 @@ const path = Astro.url.pathname;
                 <div class="mega" data-mega>
                   <div class="mega__wrap">
                     {item.panel && (
-                      <a class="mega__feature" href={item.href} tabindex="-1">
+                      <a class="mega__feature" href={item.href} tabindex="-1" data-mega-feature>
                         {getImageFor(item.panel.image) && (
                           <Image
                             class="mega__img"
@@ -69,8 +74,24 @@ const path = Astro.url.pathname;
                             decoding="async"
                           />
                         )}
+                        {item.mega.links.map(
+                          (l, i) =>
+                            l.photo && (
+                              <Image
+                                class="mega__img mega__img--alt"
+                                data-mega-photo={i}
+                                src={getImageFor(l.photo.image)!}
+                                alt=""
+                                widths={[480, 800]}
+                                sizes="(max-width: 1399px) 380px, 34vw"
+                                quality={66}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            ),
+                        )}
                         <span class="mega__label">
-                          <span>{item.panel.title}</span>
+                          <span data-mega-title>{item.panel.title}</span>
                           <svg class="mega__arrow" viewBox="0 0 46 12" width="46" height="12" aria-hidden="true"><path d="M0 6h44M39 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
                         </span>
                       </a>
@@ -80,9 +101,9 @@ const path = Astro.url.pathname;
                         <span>{item.mega.heading.label}</span>
                       </a>
                       <ul class="mega__links">
-                        {item.mega.links.map((l) => (
+                        {item.mega.links.map((l, i) => (
                           <li>
-                            <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>
+                            <a href={l.href} aria-current={l.href === path ? 'page' : undefined} data-mega-link={l.photo ? i : undefined}>
                               <span>{l.label}</span>
                               <svg class="mega__chev" viewBox="0 0 16 12" width="14" height="10" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
                             </a>
@@ -484,6 +505,12 @@ const path = Astro.url.pathname;
       object-fit: cover;
       transition: transform var(--t-img) var(--ease-out);
     }
+    /* Foto halaman anak: di atas foto induk, muncul saat tautannya di-hover. */
+    .mega__img--alt {
+      opacity: 0;
+      transition: opacity var(--t-slow) var(--ease-std), transform var(--t-img) var(--ease-out);
+    }
+    .mega__img--alt.is-on { opacity: 1; }
     .mega__feature::after {
       content: '';
       position: absolute;
@@ -491,6 +518,12 @@ const path = Astro.url.pathname;
       height: 65%;
       background: var(--scrim);
       opacity: 0.75;
+    }
+    /* Judul pelat berganti bersama fotonya: muncul sambil naik sedikit. */
+    .mega__label > span.is-swap { animation: mega-swap var(--t-slow) var(--ease-out); }
+    @keyframes mega-swap {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
     }
     .mega__label {
       position: absolute;
@@ -624,6 +657,7 @@ const path = Astro.url.pathname;
     .mega__arrow,
     .mega__chev,
     .mega__wrap > * { transition: none; }
+    .mega__label > span.is-swap { animation: none; }
     .mega__wrap > * { transform: none; }
     .mega__feature:hover .mega__img { transform: none; }
   }

@@ -31,7 +31,7 @@ const index = [
     kind: businessByKey(i.line).name,
     extra: `${i.local ?? ''} ${i.latin ?? ''} ${categoryLabel(i.line, i.category)} ${i.spec.map(([, v]) => v).join(' ')}`,
   })),
-  ...NEWS.map((n) => ({ label: n.title, href: `/media/news/${n.slug}/`, kind: 'News' })),
+  ...NEWS.map((n) => ({ label: n.title, href: `/media/news/${n.slug}/`, kind: 'Story' })),
   { label: 'Contact', href: '/contact/', kind: 'Page' },
 ];
 ---

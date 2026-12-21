@@ -14,15 +14,15 @@ export const MEDIA_INTRO: PageIntro = {
   lede: 'News, stories and resources from the world of Adhiloka.',
   description:
     'News, stories and media resources from Adhiloka Group: natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
-  image: 'smelling-flowers',
-  focus: '50% 15%',
-  caption: 'smelling a handful of dried flowers',
+  image: 'media-camera-golden',
+  focus: '50% 40%',
+  caption: 'hands holding a camera in front of golden foliage',
 };
 
 /* Foto kartu = foto banner halaman yang dituju (pemilik, 15 Nov 2026). */
 export const MEDIA_CARDS: LinkCard[] = [
   {
-    title: 'News',
+    title: 'News & Stories',
     href: '/media/news/',
     image: 'hero-still-hall',
   },
@@ -30,6 +30,12 @@ export const MEDIA_CARDS: LinkCard[] = [
     title: 'Media Resources',
     href: '/media/media-resources/',
     image: 'stationery-flatlay',
+  },
+  {
+    title: 'Social Media',
+    href: '/media/social-media/',
+    image: 'social-phone-flowers',
+    caption: 'hand photographing pink lilies with a phone',
   },
 ];
 
@@ -40,9 +46,13 @@ export const MEDIA_CONTACT = {
 
 /* ── News ────────────────────────────────────────────────────────────── */
 
+/* 22 Des 2026 (pemilik: "apa medianya itu bagus, blog atau news"): isinya
+   memang cerita bahan dan kabar perusahaan, jadi labelnya News & Stories
+   (Robertet menyebutnya News, alamatnya /blog/; Givaudan memisah Media
+   releases dan Our stories). Alamat /media/news/ tidak diubah. */
 export const NEWS_INTRO: PageIntro = {
   eyebrow: 'Media',
-  title: 'News',
+  title: 'News & Stories',
   lede: 'News and stories from Adhiloka.',
   description:
     'News and stories from Adhiloka Group and its businesses.',
@@ -217,22 +227,22 @@ export const BOILERPLATE = {
   body: 'Adhiloka Group is a family of businesses in Indonesia. It supplies natural aromatic ingredients and creates fragrances, offers live lobster and dried delicacies of the sea, and provides plastic packaging for food service and retail.',
 };
 
-/* ── Social Media (diparkir) ─────────────────────────────────────────── */
+/* ── Social Media ────────────────────────────────────────────────────── */
 
+/* Terbit 22 Des 2026 (pemilik: tiru Robertet, yang menyambungkan Instagram
+   dengan situsnya). Rujukan: robertet.com/en/social-media/ (vault
+   market-research/references/Web social-media - Robertet - 2026): judul
+   "Follow us on Instagram", nama akun di kanan, lalu grid posting tiga kolom.
+   Robertet memuat feed lewat Juicer (skrip pihak ketiga, bercookie); di sini
+   posting diambil saat build dari vault (tools/instagram/sync.mjs →
+   data/instagram.json), tanpa skrip luar dan tanpa cookie. Akun: SOCIAL di
+   site.ts. */
 export const SOCIAL_INTRO: PageIntro = {
   eyebrow: 'Media',
   title: 'Social Media',
   lede: '',
-  description: '',
-  caption: 'tree canopy seen from below',
-  image: 'agroforest-canopy',
+  description: 'Follow Adhiloka Group on Instagram: natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
+  caption: 'hand photographing pink lilies with a phone',
+  image: 'social-phone-flowers',
+  focus: '50% 45%',
 };
-
-export type Channel = { name: string; handle: string; body: string; href: string };
-
-/* Isi dengan akun resmi (formulir data I1), lalu terbitkan lagi halamannya:
-   hapus garis bawah di pages/media/_social-media.astro dan kembalikan
-   tautannya di site.ts, menu.ts dan MEDIA_CARDS. */
-export const CHANNELS: Channel[] = [];
-
-export const SOCIAL_NOTE = '';

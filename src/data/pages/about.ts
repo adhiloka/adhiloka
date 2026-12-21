@@ -33,7 +33,7 @@ export const ABOUT_WHO = [
 /* Kartu halaman anak, dipakai grid penutup hub About dan bilah "Explore
    More" di halaman anaknya. */
 export const ABOUT_CARDS: LinkCard[] = [
-  { title: 'Our Businesses', href: '/our-businesses/', image: 'biz-overview' },
+  { title: 'Our Businesses', href: '/our-businesses/', image: 'biz-triptych', caption: 'amber sample bottles, a live pearl lobster and clear plastic cups, side by side' },
   { title: 'Our Purpose', href: '/about/our-purpose/', image: 'hero-misty-terraces' },
 ];
 

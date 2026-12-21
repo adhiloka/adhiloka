@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import { INSTAGRAM, INSTAGRAM_POSTS } from '../../data/instagram';
+
+/* Grid Instagram ala robertet.com/en/social-media/ ("Follow us on Instagram",
+ * nama akun di kanan, lalu grid tiga kolom; di Robertet 3 × 2 kotak tanpa
+ * celah dari Juicer). Di sini tiap kotak = slide pertama satu posting,
+ * rasio 4:5 seperti di Instagram (judul posting ada di dalam fotonya, jadi
+ * tidak dipotong persegi), menaut ke postingnya. Saat hover: foto membesar
+ * pelan, bayangan naik, caption muncul. Posting berslide banyak diberi tanda
+ * tumpukan di kanan atas, seperti di aplikasinya. Tanpa skrip pihak ketiga. */
+
+interface Props {
+  title?: string;
+  /** Jumlah posting yang ditampilkan (kelipatan tiga). */
+  limit?: number;
+  grey?: boolean;
+}
+const { title = 'Follow Us on Instagram', limit = 9, grey = false } = Astro.props;
+const posts = INSTAGRAM_POSTS.slice(0, limit);
+---
+
+<section class:list={['sec', { 'sec--grey': grey }]}>
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2" data-anim="title">{title}</h2>
+      <a class="btn" href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer" data-anim="title">
+        <span class="btn__label">{INSTAGRAM.handle}</span>
+      </a>
+    </div>
+
+    <ul class="ig" data-anim="columns">
+      {
+        posts.map((p) => (
+          <li data-anim-item>
+            <a class="ig__post cover" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}, on Instagram`}>
+              <Image src={p.image} alt={`Instagram post: ${p.title}`} widths={[360, 540, 800]} sizes="(max-width: 767px) 46vw, 29vw" quality={72} loading="lazy" />
+              {p.slides > 1 && (
+                <svg class="ig__stack" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <rect x="2" y="6" width="12" height="12" rx="2.5" fill="currentColor" />
+                  <path d="M6.5 3h8A3.5 3.5 0 0 1 18 6.5v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              )}
+              <span class="ig__caption">{p.caption}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ig {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 48px;
+  }
+  .ig__post {
+    display: block;
+    aspect-ratio: 4 / 5;
+    color: #fff;
+  }
+  .ig__post :global(img) { transition: transform var(--t-img) var(--ease-out); }
+  .ig__post::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+    opacity: 0;
+    transition: opacity var(--t) var(--ease-std);
+  }
+  .ig__stack {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    right: 14px;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+  }
+  .ig__caption {
+    position: absolute;
+    z-index: 1;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    font-size: calc(16px * var(--fs));
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity var(--t) var(--ease-std), transform var(--t-slow) var(--ease-out);
+  }
+  .ig__post:hover :global(img),
+  .ig__post:focus-visible :global(img) { transform: scale(1.05); }
+  .ig__post:hover::after,
+  .ig__post:focus-visible::after { opacity: 1; }
+  .ig__post:hover .ig__caption,
+  .ig__post:focus-visible .ig__caption { opacity: 1; transform: none; }
+
+  @media (max-width: 1026px) {
+    .ig { gap: 10px; margin-top: 36px; }
+    .ig__caption { left: 14px; right: 14px; bottom: 14px; font-size: calc(14px * var(--fs)); }
+  }
+  @media (max-width: 767px) {
+    .ig { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    /* Dua kolom: posting ganjil terakhir disembunyikan supaya barisnya penuh. */
+    .ig li:last-child:nth-child(odd) { display: none; }
+    /* Di layar sentuh tidak ada hover: caption disembunyikan, foto sudah berjudul. */
+    .ig__caption { display: none; }
+    .ig__stack { top: 10px; right: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ig__post :global(img),
+    .ig__caption { transition: none; }
+    .ig__post:hover :global(img) { transform: none; }
+  }
+</style>

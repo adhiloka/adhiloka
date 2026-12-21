@@ -7,9 +7,9 @@ export const CONTACT_INTRO: PageIntro = {
   lede: '',
   description:
     'Contact Adhiloka Group for natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
-  caption: 'smiling woman taking notes during a phone call',
-  image: 'contact-phone-call',
-  focus: '50% 18%',
+  caption: 'smiling woman on a phone call at her laptop',
+  image: 'contact-phone-smile',
+  focus: '50% 28%',
 };
 
 /* Satu-satunya kontak yang sudah pasti (2 Okt 2026). Alamat, nomor dan kantor

@@ -10,6 +10,8 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # keluaran statis di dist/
 npm run preview  # menyajikan dist/
+npm run instagram  # posting Instagram yang tayang (vault) -> halaman Social Media
+npm run triptych   # foto Our Businesses dari foto ketiga lini
 ```
 
 ### Komentar review (lokal saja)
@@ -27,7 +29,7 @@ bilah sub-menu tiap lini: `src/data/businesses.ts`.
 
 | Jalur | Susunan |
 | --- | --- |
-| `/` | **Beranda grup**: hero empat slide (We Are Adhiloka, tiga lini; `GROUP_HERO_SLIDES`) · kutipan grup (`GROUP_QUOTE`) · Our Businesses **tanpa tab** (`GROUP_PANES`: empat tile 2 x 2 + foto besar berchip, 28 Nov 2026) · keberlanjutan · berita · Join Us |
+| `/` | **Beranda grup**: hero empat slide (We Are Adhiloka, tiga lini; `GROUP_HERO_SLIDES`) · kutipan grup (`GROUP_QUOTE`) · Our Businesses **tanpa tab** (`GROUP_PANES`: empat tile 2 x 2 + foto besar berchip, 28 Nov 2026) · keberlanjutan · News & Stories · **Connect With Us** (tiga kartu, 22 Des 2026) |
 | `/our-businesses/` | Banner · pembuka · satu blok Feature per lini (pola adani.com/businesses). `/about/our-business/` dialihkan ke sini (halamannya diparkir jadi `_our-business.astro`) |
 | `/natural-ingredients-perfumery/` | Sub-halaman lini ringkas: banner · pembuka + satu tombol · dua kartu (Ingredients, Perfumery). Tanpa bilah sub-menu lini (`BusinessSubnav` tidak dipakai): remah banner + kartu, pola adani.com/businesses/materials |
 | `/fine-seafood/` | Banner · pembuka + Request a Quotation · **katalog** (`LineCatalog`, `#catalog`) berbentuk Ingredient Catalog, **tanpa kode produk** (28 Nov 2026): cari, tab kategori (`?cat=` = kelompok spesies), kartu berfoto 3 kolom |
@@ -45,9 +47,51 @@ Kunci internal di kode tetap `naturals`, `seafood`, `packaging`.
 - Data katalog: `src/data/seafood.ts` (satu item per spesies), `src/data/packaging.ts` (tujuh produk umum sejak 5 Des 2026: Garbage Bags, T-Shirt Bags, Kitchen Bags, Food Bags & Pouches, Food Containers, Cups & Lids, Wraps & Films; alamat 14 item lama dialihkan di `public/_redirects`), tipe dan helper di `line-products.ts`. Tanpa kode produk di situs (28 Nov 2026).
 - Tabel perbandingan Ingredient Catalog dan plastik: `ComparePick`, `CompareBar`, `scripts/compare.ts`.
 - Formulir kontak: Netlify Forms (`enquiry`, notifikasi ke info@adhiloka.com), tanpa analytics (Plausible dibatalkan pemilik 28 Nov 2026; Google Search Console untuk data pencarian), header cache dan keamanan `public/_headers` (CSP: skrip, gambar, peta, atau video dari situs lain diblokir; alamatnya didaftarkan di situ dulu sebelum dipasang; uji dengan server yang menerapkan `_headers`, karena `npm run dev` dan `npm run preview` tidak), alt gambar `data/alt.ts`.
-- Menu atas: About Us · Our Businesses · Sustainability · Media · Connect. Perfumery dan Ingredients tidak di header; dicapai dari kartu halaman Fragrance dan remah banner (bilah sub-menu lini dilepas 27 Nov 2026).
+- Menu atas: About Us · Our Businesses · Sustainability · Media · Connect. Perfumery dan Ingredients tidak di header; dicapai dari kartu halaman Fragrance dan remah banner (bilah sub-menu lini dilepas 27 Nov 2026). Isi panel sejak 22 Des 2026: About Us (Our Purpose, Our Values) · Our Businesses (tiga lini) · Sustainability (Driving Progress for People, Responsible Sourcing) · Media (News & Stories, Media Resources, Social Media) · Connect (Careers, Partner with Us, Contact Us). Lihat "Menu berfoto, Connect With Us dan Social Media".
 - Remah halaman lini: Home › lini › bagian › halaman (`PageBanner` + `businessOf`).
 - Kontak: kolom **Business** dan `?business=naturals|seafood|packaging`, `?product=<slug>` mengisi pesan.
+
+## Menu berfoto, Connect With Us dan Social Media (22 Des 2026)
+
+Permintaan pemilik: menu bar masih banyak yang bisa diperbaiki (fotonya kurang cocok dan kurang
+konsisten), foto kutipan kurang cocok, Careers dan Partner with Us di bawah beranda "nggak
+nyambung" (bagusnya tiga kartu), News atau blog, dan tiru Robertet yang menyambungkan Instagram
+dengan situsnya. Rujukan disimpan di `../../../market-research/references/` (`Web social-media`,
+`Web media`, `Web news`, `Web home - Robertet - 2026`).
+
+- **Foto panel mengikuti tautan.** Tiap tautan panel membawa foto banner halamannya (`image`, `shot`
+  di `NavLink`, `site.ts`). Foto anak ditumpuk di atas foto induk dan muncul saat tautannya di-hover
+  atau difokus; judul dan tujuan pelat foto ikut berganti (`megaPhotos` di `scripts/nav.ts`). Foto
+  anak dimuat malas (baru diunduh saat panel dibuka). Tautan ke jangkar (Our Values) tidak punya
+  `image`: `menu.ts` mengambil foto tautan ke halaman yang sama. Aturan "foto menu = foto halaman"
+  tetap; `photo-usage.mjs` memeriksanya lewat `href` tiap tautan.
+- **Satu set foto senada** (hangat, terang, berisi orang atau tangan, setara empat foto hero):
+  Our Businesses `biz-triptych` (tiga irisan foto ketiga lini, dibuat `npm run triptych`; jalankan
+  lagi bila foto lini diganti), Media `media-camera-golden`, Contact `contact-phone-smile`, Careers
+  `careers-colleagues`, Partner with Us `partner-handshake`, Social Media `social-phone-flowers`,
+  kutipan beranda `quote-jar-field`. Dilepas: `biz-overview` (siluet kapal gelap),
+  `smelling-flowers`, `contact-phone-call`, `lab-technician`, `partner-hands-coffee`, `group-quote`.
+- **Connect With Us** (dulu Join Us, `JOIN_US` di `home.ts`): tiga kartu = tiga halaman menu Connect,
+  Contact Us di depan dan lebar sejak awal; `focus` tiap kartu menjaga wajah dan tangan saat kartu
+  sempit. Di HP dua kartu berdampingan, kartu ketiga selebar baris.
+- **News & Stories.** Label News diganti (menu, banner, beranda, hub Media, footer, remah, tombol
+  All Stories / More Stories). Alamat `/media/news/` tetap. Isinya memang cerita bahan dan kabar
+  perusahaan; Robertet melabelinya News dengan alamat `/blog/`, Givaudan memisah Media releases dan
+  Our stories.
+- **Social Media** (`/media/social-media/`, terbit lagi; pengalihannya dicabut): "Follow Us on
+  Instagram", tombol `@adhiloka.group`, lalu grid posting tiga kolom (`InstagramGrid`), tiap kotak
+  menaut ke postingnya, caption muncul saat hover, tanda tumpukan untuk posting berslide banyak.
+  Robertet memuat feed lewat Juicer (skrip pihak ketiga, bercookie); di sini **tanpa skrip luar**:
+  `npm run instagram` (`tools/instagram/sync.mjs`) membaca posting berstatus `posted` di vault
+  `brand/instagram/posts/` dan menulis `src/data/instagram.json` serta `src/assets/instagram/`.
+  Jalankan tiap ada posting baru yang tayang, lalu commit hasilnya (Netlify tidak punya vault).
+  `--check` keluar 3 bila vault dan situs berbeda. Akun di `SOCIAL` (`site.ts`): ikon footer dan
+  `sameAs` JSON-LD ikut sendiri.
+- **Data.** Teripang duri kini *Stichopus horrens* (dulu "Stichopus spp."), lobster pasir ditulis
+  hijau zaitun sampai cokelat berbintik putih (vault `catalog/Item names.xlsx`, `Product gallery`).
+  125 kode produk situs dicocokkan dengan master database, register dan katalog PDF: sama.
+- **`npm run pdf`** memakai rolldown (bundler Vite 8, kini `devDependencies`). Sejak pembaruan paket
+  15 Des 2026 `esbuild` tidak lagi terpasang dan skripnya gagal.
 
 ## Halaman
 
@@ -86,7 +130,8 @@ ikut sendiri. "Life at Adhiloka" dilepas.
 | `/ingredients/natural-ingredients/` | Pola *Natural ingredients* Givaudan: banner · Collections per keluarga (ke katalog `?family=`) · pita menuju katalog · Explore More |
 | `/ingredients/map/` | Meniru Raw Materials Map Robertet: tab wilayah · peta Indonesia (build-time, `data/map.ts`) dengan penanda per pulau · daftar wilayah berfoto kecil (tanpa angka ringkas dan hitungan, 15 Nov 2026) · kartu wilayah berisi bahannya. Wilayah di `data/regions.ts`, bahan per wilayah di `materials.ts` (`regions`). Satu-satunya tempat asal ditulis lebih rinci dari "Indonesia" |
 | `/sustainability/` | Banner · pembuka · kartu anak (Our Approach) · penutup berfoto dengan tombol Partner with Us. Akordeon Land/Sea/Materials hanya di beranda (dilepas dari sini 7 Des 2026 karena kembar) |
-| `/media/` | Banner "Media" (sama dengan menunya) · slider News · Media Centre · kontak pers. Promosi Media Kit dilepas 15 Nov 2026 |
+| `/media/` | Banner "Media" (sama dengan menunya) · slider News & Stories · Media Centre (tiga kartu: News & Stories, Media Resources, Social Media) · kontak pers. Promosi Media Kit dilepas 15 Nov 2026 |
+| `/media/social-media/` | Banner · Follow Us on Instagram (grid posting dari `data/instagram.ts`) · Explore More. Terbit 22 Des 2026 |
 | `/media/media-resources/` | About Adhiloka (paragraf siap kutip) · Downloads (katalog PDF) · kontak pers · Explore More. Logo dan simbol dilepas (pemilik, 15 Nov 2026); rujukan Robertet, Symrise, dsm-firmenich |
 | `/ingredients/catalog/` | Dirombak 15 Nov 2026 (pemilik; rujukan Ingredient Catalog dsm-firmenich Studio). Kartu berfoto 3 kolom, satu per bahan; **seluruh kartu satu tautan** (tanpa penanda "Discover →" sejak 22 Nov 2026); wangi di kartu = kelompok wangi (`SCENTS`/`scentsOf` di `materials.ts`, dipetakan dari nota; nota baru yang belum terpetakan menggagalkan build), teks biasa bukan chip. Bilah: kotak cari dengan **saran langsung** (bahan + kode produk, tiap baris menuju halamannya), Filters (laci: jenis produk, keluarga), urutan; di bawahnya **tab wangi pilihan tunggal** (All, Citrus, Floral…; dulu chip centang ganda yang membingungkan, 15 Nov 2026). Pencarian per kata dari awal kata membaca semua kode di bawah bahan ("terpene", "co2 extract", "955671", "floral"); kalau yang cocok hanya sebagian, kodenya muncul di kartu (maks 3 + More products). Istilah Indonesia lewat `ALIAS` (`catalog-filter.ts`). **Tanpa hitungan, tanpa sakelar Product codes, tanpa grid/list, tanpa fade** (berkedip). Pita unduhan katalog PDF |
 | `/ingredients/catalog/<slug>/` | Halaman bahan: kepala berwarna keluarga · strip fakta (nama botani, keluarga, bagian tanaman, asal) · nota aroma, deskripsi dan pemakaian · Did you know? · **Products** (semua kode bahan itu) · Samples & Documents · slider Other Ingredients (keluarga sama dulu, maks 9) |
@@ -292,7 +337,7 @@ memang dijalankan.
 
 ## Halaman yang diparkir
 
-Empat halaman tidak terbit karena isinya butuh fakta yang belum ada. Berkasnya masih di repo dengan
+Tiga halaman tidak terbit karena isinya butuh fakta yang belum ada (Social Media terbit lagi 22 Des 2026). Berkasnya masih di repo dengan
 awalan garis bawah (Astro melewati berkas/folder `_…` di `src/pages/`), rute lamanya dialihkan di
 `astro.config.mjs`:
 
@@ -301,14 +346,13 @@ awalan garis bawah (Astro melewati berkas/folder `_…` di `src/pages/`), rute l
 | Our Leadership + profil | `pages/about/_our-leadership/` | nama, jabatan, bio, potret (formulir G) |
 | Our History | `pages/about/_our-history.astro` | tahun dan peristiwa (formulir H) |
 | Our Locations | `pages/about/_our-locations.astro` | alamat/lokasi yang boleh tampil (formulir A3–A4) |
-| Social Media | `pages/media/_social-media.astro` | akun resmi (formulir I1) |
 
 Menerbitkan lagi: isi lariknya di `data/pages/about.ts` / `media.ts`, hapus garis bawah di nama
 berkas, cabut baris pengalihannya, lalu kembalikan tautannya di `site.ts` (`NAV`), `menu.ts`,
-`SiteFooter.astro` dan (untuk Social Media) `MEDIA_CARDS`.
+`SiteFooter.astro`.
 
 Yang juga dilepas sampai datanya ada: angka sekilas (CounterGrid) di About dan Sustainability,
-teaser Our Journey, ikon sosial footer (`SOCIAL` di `site.ts` kosong), pemilih bahasa ENG/IND,
+teaser Our Journey, pemilih bahasa ENG/IND,
 kalender panen di halaman bahan, facet "Origin" di katalog.
 
 ## Data produk (13 Nov 2026)

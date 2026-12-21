@@ -5,9 +5,9 @@ import { JOIN_US } from '../../data/pages/home';
 
 /* "JOIN US" adani.com: judul lalu kartu foto (tombol Discover More di samping
  * judul dilepas 22 Nov 2026: sama dengan kartu Careers, berlebihan). Kartu foto
- * setinggi ±600 px (Adhiloka: dua kartu sejak 22 Nov 2026, Careers dan Partner with Us). Kartu aktif lebar (490 px pada 1440), tiga lainnya sempit;
- * hover atau fokus memindahkan lebarnya. Tautan tombol dan tiap kartu dari
- * JOIN_US (home.ts). */
+ * setinggi ±600 px. Sejak 22 Des 2026 tiga kartu (Contact Us, Partner with Us,
+ * Careers) dengan judul "Connect With Us": kartu aktif lebar, dua lainnya
+ * sempit; hover atau fokus memindahkan lebarnya. Isi dari JOIN_US (home.ts). */
 ---
 
 <section class="sec sec--grey join">
@@ -23,7 +23,7 @@ import { JOIN_US } from '../../data/pages/home';
         JOIN_US.cards.map((c, i) => (
           <li class:list={['join__card', { 'is-active': i === 0 }]} data-anim-item>
             <a class="join__link cover shade" href={c.href}>
-              <Image quality={70} src={images[c.image]} alt={c.alt} widths={[480, 800, 1000]} sizes="(max-width: 1026px) 90vw, 36vw" loading="lazy" />
+              <Image quality={70} src={images[c.image]} alt={c.alt} widths={[480, 800, 1000]} sizes="(max-width: 1026px) 90vw, 46vw" loading="lazy" style={c.focus ? `object-position: ${c.focus}` : undefined} />
               <span class="join__label">
                 {c.label}
                 <svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>

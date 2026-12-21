@@ -12,7 +12,7 @@ import { NEWS, byDate } from '../data/pages/media';
 
 /* Beranda grup (pemilik, 26 Nov 2026), urutan section beranda adani.com:
    hero tiga lini · kutipan grup · Our Businesses · keberlanjutan · berita ·
-   Join Us. Our Businesses tanpa tab sejak 28 Nov 2026 malam (pemilik). */
+   Connect With Us (dulu Join Us; tiga kartu sejak 22 Des 2026). Our Businesses tanpa tab sejak 28 Nov 2026 malam (pemilik). */
 const latest = [...NEWS].sort(byDate).slice(0, 3);
 ---
 
@@ -21,6 +21,6 @@ const latest = [...NEWS].sort(byDate).slice(0, 3);
   <QuoteSplit {...GROUP_QUOTE} />
   <BusinessShowcase panes={GROUP_PANES} title="Our Businesses" />
   <SustainAccordion />
-  <NewsCards title="Latest News" viewAll="/media/news/" articles={latest} />
+  <NewsCards title="News & Stories" viewAll="/media/news/" articles={latest} />
   <JoinUs />
 </BaseLayout>

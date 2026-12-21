@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { build } from 'esbuild';
+import { rolldown } from 'rolldown';
 import sharp from 'sharp';
 import { catalogHtml, EDITION, ISSUED, REVISION } from './templates.mjs';
 
@@ -32,21 +32,22 @@ const CHROME = [
 ].find((p) => p && existsSync(p));
 if (!CHROME) throw new Error('Chrome tidak ditemukan; set CHROME_PATH.');
 
-// Data situs dibundel esbuild karena impor TS di src/ tanpa ekstensi berkas.
-const bundle = await build({
-  stdin: {
-    contents: `export { MATERIALS, PRODUCTS } from './src/data/materials.ts';
-               export { ORDERING_STEPS, ORDERING_DOCUMENTS, ORDERING_DOCUMENTS_LEAD, INGREDIENTS_OPENING } from './src/data/pages/ingredients.ts';`,
-    resolveDir: ROOT,
-    loader: 'ts',
-  },
-  bundle: true,
-  format: 'esm',
-  platform: 'node',
-  write: false,
-});
+// Data situs dibundel dulu karena impor TS di src/ tanpa ekstensi berkas.
+// Sejak 22 Des 2026 memakai rolldown (bundler Vite 8): esbuild tidak lagi ikut
+// terpasang sesudah pembaruan paket 15 Des 2026, jadi `npm run pdf` gagal.
+mkdirSync(OUT, { recursive: true });
+const dataEntry = join(OUT, 'data-entry.ts');
+writeFileSync(
+  dataEntry,
+  `export { MATERIALS, PRODUCTS } from '../../../src/data/materials.ts';
+export { ORDERING_STEPS, ORDERING_DOCUMENTS, ORDERING_DOCUMENTS_LEAD, INGREDIENTS_OPENING } from '../../../src/data/pages/ingredients.ts';
+`,
+);
+const bundler = await rolldown({ input: dataEntry, platform: 'node', logLevel: 'warn' });
+const { output } = await bundler.generate({ format: 'esm' });
+await bundler.close();
 const { MATERIALS, PRODUCTS, ORDERING_STEPS, ORDERING_DOCUMENTS, ORDERING_DOCUMENTS_LEAD, INGREDIENTS_OPENING } = await import(
-  'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64')
+  'data:text/javascript;base64,' + Buffer.from(output[0].code).toString('base64')
 );
 
 rmSync(OUT, { recursive: true, force: true });

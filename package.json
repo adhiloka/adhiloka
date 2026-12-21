@@ -11,7 +11,9 @@
     "check": "astro check",
     "pdf": "node tools/pdf/build.mjs",
     "photos": "node tools/photo-usage.mjs --report",
-    "pdf:tds": "node tools/pdf/tds.mjs"
+    "pdf:tds": "node tools/pdf/tds.mjs",
+    "instagram": "node tools/instagram/sync.mjs",
+    "triptych": "node tools/triptych.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -24,6 +26,7 @@
     "@types/d3-geo": "^3.1.1",
     "@types/topojson-client": "^3.1.5",
     "d3-geo": "^3.1.1",
+    "rolldown": "~1.3.4",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

@@ -11,7 +11,12 @@ import type { LineCategory, LineItem } from './line-products';
  *
  * Teripang susu (CITES Appendix II) dimuat seperti di katalog PDF: penjualan
  * dalam negeri. Sirip hiu tanpa nama spesies. Tanpa sertifikat, MOQ, atau
- * lama kirim. */
+ * lama kirim.
+ *
+ * 22 Des 2026 (cek data atas permintaan pemilik, dicocokkan dengan vault
+ * catalog/Item names.xlsx dan catalog/Product gallery.md): teripang duri =
+ * Stichopus horrens (dulu "Stichopus spp."); lobster pasir hijau zaitun
+ * sampai cokelat berbintik putih halus (dulu ditulis "pale, sandy shell"). */
 
 export const SEAFOOD_CATEGORIES: LineCategory[] = [
   { key: 'lobster', label: 'Lobster', body: 'Tropical spiny lobster, delivered live, prized for its colour and sweet, firm meat.' },
@@ -69,7 +74,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     category: 'lobster',
     image: 'fs-sand-lobster' as ImageKey,
     alt: 'Sand lobster resting on rocks in a seawater tank',
-    note: 'A smaller spiny lobster with a pale, sandy shell. Tender meat and an easy portion size for set menus.',
+    note: 'A smaller spiny lobster, olive-green to brown with fine white spots. Tender meat and an easy portion size for set menus.',
     usage: LOBSTER_USE,
     spec: live('Panulirus homarus', 'Lobster Pasir', '200–300 g · 300–500 g'),
     handling: LIVE,
@@ -183,13 +188,13 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'spiky-sea-cucumber',
     name: 'Spiky Sea Cucumber',
     local: 'Teripang Duri',
-    latin: 'Stichopus spp.',
+    latin: 'Stichopus horrens',
     category: 'sea-cucumber',
     image: 'fs-sea-cucumber' as ImageKey,
     alt: 'Dried spiky sea cucumbers, close',
     note: 'Dried sea cucumber with its natural spikes intact. A classic for braised dishes and soups.',
     usage: SC_USE,
-    spec: dried('Stichopus spp.', 'Teripang Duri', 'Dried, gutted', '20–40 · 40–80 pcs/kg'),
+    spec: dried('Stichopus horrens', 'Teripang Duri', 'Dried, gutted', '20–40 · 40–80 pcs/kg'),
     handling: DRY,
   }),
   /* ── Fish maw ── */

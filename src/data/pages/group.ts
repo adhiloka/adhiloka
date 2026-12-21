@@ -10,8 +10,8 @@ export const OUR_BUSINESSES_INTRO: PageIntro = {
   lede: '',
   description:
     'Adhiloka Group: natural ingredients and perfumery, fine seafood, and packaging and plastic solutions, supplied from Indonesia.',
-  image: 'biz-overview',
-  caption: 'container ship at sea in warm evening light',
+  image: 'biz-triptych',
+  caption: 'amber sample bottles, a live pearl lobster and clear plastic cups, side by side',
 };
 
 export const OUR_BUSINESSES_OPENING = {

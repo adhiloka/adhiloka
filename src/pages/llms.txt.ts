@@ -51,7 +51,7 @@ export const GET: APIRoute = () => {
     '## Company',
     link('About Us', '/about/'),
     link('Sustainability', '/sustainability/'),
-    link('News', '/media/news/'),
+    link('News & Stories', '/media/news/'),
     link('Contact Us', '/contact/'),
     link(`${CATALOG_DOWNLOAD.kind} (PDF)`, CATALOG_DOWNLOAD.href),
     '',

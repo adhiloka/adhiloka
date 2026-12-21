@@ -231,6 +231,15 @@ import pmTshirtBags from '../assets/images/pm-tshirt-bags.jpg';
 import pmFoodBags from '../assets/images/pm-food-bags.jpg';
 import pmFoodContainers from '../assets/images/pm-food-containers.jpg';
 import pmWraps from '../assets/images/pm-wraps.jpg';
+/* 22 Des 2026 (pemilik: foto menu dan Join Us kurang cocok dan kurang konsisten): satu set senada
+   hangat dan terang untuk Our Businesses, Media, Connect, dan kutipan beranda. */
+import bizTriptych from '../assets/images/biz-triptych.jpg';
+import mediaCameraGolden from '../assets/images/media-camera-golden.jpg';
+import contactPhoneSmile from '../assets/images/contact-phone-smile.jpg';
+import careersColleagues from '../assets/images/careers-colleagues.jpg';
+import partnerHandshake from '../assets/images/partner-handshake.jpg';
+import quoteJarField from '../assets/images/quote-jar-field.jpg';
+import socialPhoneFlowers from '../assets/images/social-phone-flowers.jpg';
 
 /* Satu-satunya tempat berkas gambar dipetakan ke kunci yang dipakai data.
  *
@@ -492,6 +501,14 @@ import pmWraps from '../assets/images/pm-wraps.jpg';
  *   pm-food-bags  deretan plastik klip berisi camilan dan buah di latar putih (Food Bags & Pouches)  [stock-photos/plastics-packaging/snacks-zipper-bags-flatlay-pexels-10361128.jpg, Pexels License]
  *   pm-food-containers  wadah takeaway engsel hitam terbuka di latar putih (Food Containers)  [stock-photos/plastics-packaging/black-takeaway-clamshell-white-pexels-38215430.jpg, Pexels License]
  *   pm-wraps  tangan membuka plastik wrap dari nampan adonan di dapur (Wraps & Films)  [stock-photos/plastics-packaging/chef-plastic-wrap-dough-pexels-32293383.jpg, Pexels License]
+ * 22 Des 2026, set foto menu, Connect, dan kutipan beranda (pemilik: kurang cocok dan kurang konsisten). Semua Pexels License.
+ *   biz-triptych  tiga irisan tegak foto ketiga lini: botol amber berlabel, lobster mutiara, gelas plastik bening (Our Businesses; disusun dari labelled-bottles, line-seafood, line-packaging)  [src/assets/images, susunan sendiri]
+ *   media-camera-golden  tangan memegang kamera di depan dedaunan keemasan, latar kabur (Media)  [stock-photos/group/media-hands-camera-golden-foliage-pexels-38329069.jpg, Pexels License]
+ *   contact-phone-smile  perempuan tersenyum menelepon di depan laptop, taman berlatar kabur (Contact Us)  [stock-photos/group/contact-woman-phone-smiling-outdoor-desk-pexels-3933576.jpg, Pexels License]
+ *   careers-colleagues  empat rekan kerja tertawa di bawah cahaya matahari (Careers; bukan staf Adhiloka)  [stock-photos/group/careers-colleagues-laughing-sunlight-pexels-8117545.jpg, Pexels License]
+ *   partner-handshake  pria berkacamata berjabat tangan di meja kafe terang (Partner with Us; bukan mitra Adhiloka)  [stock-photos/group/partner-handshake-cafe-warm-pexels-4344906.jpg, Pexels License]
+ *   social-phone-flowers  tangan memotret bunga lili merah muda dengan ponsel, latar kabur (Social Media)  [stock-photos/group/social-phone-photographing-lilies-pexels-34480849.jpg, Pexels License]
+ *   quote-jar-field  tangan memegang stoples kaca kecil di depan ladang bercahaya lembut, tegak (kutipan grup)  [stock-photos/group/quote-hand-glass-jar-field-pexels-10536606.jpg, Pexels License]
  */
 export const images = {
   'hero-still-hall': heroStillHall,
@@ -718,6 +735,13 @@ export const images = {
   'pm-food-bags': pmFoodBags,
   'pm-food-containers': pmFoodContainers,
   'pm-wraps': pmWraps,
+  'biz-triptych': bizTriptych,
+  'media-camera-golden': mediaCameraGolden,
+  'contact-phone-smile': contactPhoneSmile,
+  'careers-colleagues': careersColleagues,
+  'partner-handshake': partnerHandshake,
+  'quote-jar-field': quoteJarField,
+  'social-phone-flowers': socialPhoneFlowers,
 } satisfies Record<string, ImageMetadata>;
 
 export type ImageKey = keyof typeof images;
