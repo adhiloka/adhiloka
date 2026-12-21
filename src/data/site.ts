@@ -125,12 +125,12 @@ export const NAV: NavItem[] = [
     blurb: 'Careers, suppliers, partners and enquiries.',
     panel: {
       title: 'Connect',
-      shot: 'smiling woman on a phone call at her laptop',
+      shot: 'woman on a phone call beside a bookshelf',
       image: 'contact-phone-smile',
       links: [
-        { label: 'Careers', href: '/contact/careers/', image: 'careers-colleagues', shot: 'colleagues laughing together in the sun' },
-        { label: 'Partner with Us', href: '/contact/partners/', image: 'partner-handshake', shot: 'two people shaking hands across a table' },
-        { label: 'Contact Us', href: '/contact/', image: 'contact-phone-smile', shot: 'smiling woman on a phone call at her laptop' },
+        { label: 'Careers', href: '/contact/careers/', image: 'careers-colleagues', shot: 'colleagues smiling at a shared table' },
+        { label: 'Partner with Us', href: '/contact/partners/', image: 'partner-handshake', shot: 'two people shaking hands' },
+        { label: 'Contact Us', href: '/contact/', image: 'contact-phone-smile', shot: 'woman on a phone call beside a bookshelf' },
       ],
     },
   },
@@ -150,6 +150,17 @@ export const NAV_LINKS: NavLink[] = [
 export const SOCIAL: { label: string; href: string; handle: string }[] = [
   { label: 'Instagram', href: 'https://www.instagram.com/adhiloka.group/', handle: '@adhiloka.group' },
 ];
+
+/* WhatsApp usaha (pemilik, 22 Des 2026: "boleh pakai WhatsApp, buat aja icon
+   WhatsApp, masukkan aja di situ"). Nomor = nomor baku perusahaan di brand
+   guideline (+62 822 222 067), sama dengan tautan wa.me di email penawaran.
+   Tampil sebagai ikon di footer (di samping Instagram) dan di halaman Contact;
+   bukan profil sosial, jadi tidak masuk `sameAs`. */
+export const WHATSAPP = {
+  label: 'WhatsApp',
+  number: '+62 822 222 067',
+  href: 'https://wa.me/62822222067',
+} as const;
 
 export const SEARCH_SUGGESTIONS = [
   { label: 'Benzoin Sumatra', href: '/ingredients/catalog/benzoin-sumatra/' },

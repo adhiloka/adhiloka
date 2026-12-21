@@ -87,6 +87,27 @@ dengan situsnya. Rujukan disimpan di `../../../market-research/references/` (`We
   Jalankan tiap ada posting baru yang tayang, lalu commit hasilnya (Netlify tidak punya vault).
   `--check` keluar 3 bila vault dan situs berbeda. Akun di `SOCIAL` (`site.ts`): ikon footer dan
   `sameAs` JSON-LD ikut sendiri.
+- **Kartu Connect With Us, perbaikan 22 Des 2026 sore** (pemilik: "terpotong-potong, ada space kosong,
+  mukanya terpotong banyak, fotonya kebesaran"). Diukur ke Join Us adani.com pada 1440 px: kartu aktif
+  490 x 599, kartu sempit 229 x 599, celah 30 px (sama dengan kita), dan fotonya tegak 763 x 934
+  berisi **bidikan sedang dengan orang utuh di tengah**; kartu sempit hanya memperlihatkan ±39 %
+  tengah foto. Foto kita mendatar 3:2, jadi kartu sempit memperlihatkan sepertiga tengahnya. Aturan
+  foto kartu: bidikan sedang, subjek utuh di sepertiga tengah bingkai; bukan close-up wajah dan bukan
+  dua orang di tepi kiri dan kanan. Foto diganti: Contact (perempuan berdiri menelepon di samping rak
+  buku), Partner with Us (jabat tangan dari dekat), Careers (dua rekan tersenyum di meja); kuncinya
+  tetap. Rujukan foto Adani di `../../../design-references/website-photos/adani/`.
+- **WhatsApp** (`WHATSAPP` di `site.ts`, nomor baku perusahaan): ikon di footer di samping Instagram,
+  baris nomor berikon di halaman Contact, dan `contactPoint` di JSON-LD. Bukan profil sosial, jadi
+  tidak masuk `sameAs`.
+- **Seri edukasi di News & Stories** (pemilik: "anggap aja ini blog", edukasi seafood): dua belas
+  tulisan baru, sepuluh tentang hasil laut (apa itu teripang, nama dagang teripang, cara merendam,
+  teripang di dapur, empat jenis lobster, lobster hidup, lobster di meja, fish maw, abalon kering,
+  hidangan Imlek) dan dua tentang kemasan (PP/PET/OPS, plastik bening). Isinya pengetahuan umum
+  barangnya, dari catatan vault `learning/sea-cucumber`, `learning/fish-maw`, kartu Lobster dan
+  Product gallery; tanpa harga, tanpa cara kerja kami, tanpa klaim khasiat; jenis yang masuk CITES
+  tidak diangkat. Tiap tulisan satu foto sendiri (`story-*`) dan satu tombol ke katalognya. Nama
+  ilmiah diapit `*bintang*` di `media.ts` dan dicetak miring di halaman artikel. **Jadwal terbit
+  seluruh daftar: Selasa ketiga tiap bulan genap** (tulisan baru mengisi slot berikutnya).
 - **Data.** Teripang duri kini *Stichopus horrens* (dulu "Stichopus spp."), lobster pasir ditulis
   hijau zaitun sampai cokelat berbintik putih (vault `catalog/Item names.xlsx`, `Product gallery`).
   125 kode produk situs dicocokkan dengan master database, register dan katalog PDF: sama.
@@ -137,7 +158,7 @@ ikut sendiri. "Life at Adhiloka" dilepas.
 | `/ingredients/catalog/<slug>/` | Halaman bahan: kepala berwarna keluarga · strip fakta (nama botani, keluarga, bagian tanaman, asal) · nota aroma, deskripsi dan pemakaian · Did you know? · **Products** (semua kode bahan itu) · Samples & Documents · slider Other Ingredients (keluarga sama dulu, maks 9) |
 | `/ingredients/catalog/<slug>/<produk>/` | Halaman produk (13 Nov 2026): kepala dengan kode dan jenis · strip fakta (kode, jenis, nama botani, asal) · Specification (nilai tipikal) · Identification (proses, pelarut, INCI, CAS, EC, FEMA, HS) · Use & handling · Samples & Documents · slider produk lain dari bahan yang sama |
 | `/ingredients/working-with-us/` | Dulu Ordering & Documents (`/ingredients/ordering/` dialihkan): 6 langkah pesan · Documents (jenis dokumen + Request Documents) · Logistics dengan dua tombol · Explore More |
-| `/media/news/` | News (enam cerita, Februari 2025 sampai November 2026): cari, kategori, tahun, urutan, tag filter + Clear All, Load More (6 per langkah), laci filter di ≤767 px |
+| `/media/news/` | News & Stories (19 tulisan, Februari 2024 sampai Desember 2026; kategori Harvest, Works, Sourcing, Perfumery, Company, Seafood, Packaging): cari, kategori, tahun, urutan, tag filter + Clear All, Load More (6 per langkah), laci filter di ≤767 px |
 | `/media/news/<slug>/` | Banner setengah layar (remah saja) · judul dan isi · slider Other Releases |
 | `/contact/` | Formulir + satu kontak (info@adhiloka.com) · Explore More (tiga halaman Connect); `?material=slug&kind=sample\|specification\|quotation\|bespoke\|supplier\|partnership\|careers` mengisi jenis permintaan dan pesan |
 | `/contact/careers/`, `/contact/partners/` | Banner · satu blok singkat bergambar bertombol ke formulir dengan `?kind=` (`data/pages/connect.ts`) · Explore More. Dipersingkat 22 Nov 2026 (formalitas); Become a Supplier digabung ke Partner with Us, `/contact/suppliers/` dialihkan. Tanpa lowongan, angka atau nama |

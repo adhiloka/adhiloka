@@ -1,6 +1,6 @@
 ---
 import { Font, getImage } from 'astro:assets';
-import { SITE, SOCIAL } from '../data/site';
+import { SITE, SOCIAL, WHATSAPP } from '../data/site';
 import { images, type ImageKey } from '../data/images';
 import SiteHeader from '../components/SiteHeader.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
@@ -53,6 +53,8 @@ const organization = {
   email: SITE.email,
   // Akun resmi (site.ts): mesin pencari menautkan profilnya ke organisasi ini.
   ...(SOCIAL.length ? { sameAs: SOCIAL.map((s) => s.href) } : {}),
+  // WhatsApp usaha (pemilik, 22 Des 2026) sebagai titik kontak penjualan.
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: WHATSAPP.number.replace(/\s/g, ''), url: WHATSAPP.href },
   // Telepon, foundingDate dan address menunggu data asli (formulir A2–A5);
   // nilai lama karangan dan sudah dicabut 2 Okt 2026.
 };

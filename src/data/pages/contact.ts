@@ -7,9 +7,9 @@ export const CONTACT_INTRO: PageIntro = {
   lede: '',
   description:
     'Contact Adhiloka Group for natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
-  caption: 'smiling woman on a phone call at her laptop',
+  caption: 'woman on a phone call beside a bookshelf',
   image: 'contact-phone-smile',
-  focus: '50% 28%',
+  focus: '50% 24%',
 };
 
 /* Satu-satunya kontak yang sudah pasti (2 Okt 2026). Alamat, nomor dan kantor
@@ -22,6 +22,8 @@ export const OFFICES = [
     address: 'Samples, quotations, partnerships and press, for all our businesses.',
     contact: 'info@adhiloka.com',
     href: 'mailto:info@adhiloka.com',
+    /* WhatsApp usaha (pemilik, 22 Des 2026); nomor dari WHATSAPP di site.ts. */
+    whatsapp: true,
   },
 ];
 

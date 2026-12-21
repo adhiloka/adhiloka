@@ -235,11 +235,22 @@ import pmWraps from '../assets/images/pm-wraps.jpg';
    hangat dan terang untuk Our Businesses, Media, Connect, dan kutipan beranda. */
 import bizTriptych from '../assets/images/biz-triptych.jpg';
 import mediaCameraGolden from '../assets/images/media-camera-golden.jpg';
-import contactPhoneSmile from '../assets/images/contact-phone-smile.jpg';
-import careersColleagues from '../assets/images/careers-colleagues.jpg';
-import partnerHandshake from '../assets/images/partner-handshake.jpg';
+import contactPhoneSmile from '../assets/images/contact-phone-bookshelf.jpg';
+import careersColleagues from '../assets/images/careers-colleagues-table.jpg';
+import partnerHandshake from '../assets/images/partner-handshake-close.jpg';
 import quoteJarField from '../assets/images/quote-jar-field.jpg';
 import socialPhoneFlowers from '../assets/images/social-phone-flowers.jpg';
+/* 22 Des 2026: foto seri blog edukasi seafood (pemilik: "anggap aja ini blog"); satu foto per tulisan. */
+import storySeaCucumberSeabed from '../assets/images/story-sea-cucumber-seabed.jpg';
+import storySeaCucumberHand from '../assets/images/story-sea-cucumber-hand.jpg';
+import storySeaCucumberBroth from '../assets/images/story-sea-cucumber-broth.jpg';
+import storySeaCucumberBanquet from '../assets/images/story-sea-cucumber-banquet.jpg';
+import storyLobsterTank from '../assets/images/story-lobster-tank.jpg';
+import storyLobsterBananaLeaf from '../assets/images/story-lobster-banana-leaf.jpg';
+import storyLobsterRocks from '../assets/images/story-lobster-rocks.jpg';
+import storyFishMawSoup from '../assets/images/story-fish-maw-soup.jpg';
+import storyAbaloneBraised from '../assets/images/story-abalone-braised.jpg';
+import storyReunionDinner from '../assets/images/story-reunion-dinner.jpg';
 
 /* Satu-satunya tempat berkas gambar dipetakan ke kunci yang dipakai data.
  *
@@ -504,9 +515,20 @@ import socialPhoneFlowers from '../assets/images/social-phone-flowers.jpg';
  * 22 Des 2026, set foto menu, Connect, dan kutipan beranda (pemilik: kurang cocok dan kurang konsisten). Semua Pexels License.
  *   biz-triptych  tiga irisan tegak foto ketiga lini: botol amber berlabel, lobster mutiara, gelas plastik bening (Our Businesses; disusun dari labelled-bottles, line-seafood, line-packaging)  [src/assets/images, susunan sendiri]
  *   media-camera-golden  tangan memegang kamera di depan dedaunan keemasan, latar kabur (Media)  [stock-photos/group/media-hands-camera-golden-foliage-pexels-38329069.jpg, Pexels License]
- *   contact-phone-smile  perempuan tersenyum menelepon di depan laptop, taman berlatar kabur (Contact Us)  [stock-photos/group/contact-woman-phone-smiling-outdoor-desk-pexels-3933576.jpg, Pexels License]
- *   careers-colleagues  empat rekan kerja tertawa di bawah cahaya matahari (Careers; bukan staf Adhiloka)  [stock-photos/group/careers-colleagues-laughing-sunlight-pexels-8117545.jpg, Pexels License]
- *   partner-handshake  pria berkacamata berjabat tangan di meja kafe terang (Partner with Us; bukan mitra Adhiloka)  [stock-photos/group/partner-handshake-cafe-warm-pexels-4344906.jpg, Pexels License]
+ *   contact-phone-smile  perempuan berdiri menelepon di samping rak buku, ruang terang (Contact Us; sejak 22 Des 2026 sore, pengganti foto close-up yang terpotong di kartu)  [stock-photos/group/contact-woman-phone-bookshelf-standing-pexels-8837456.jpg, Pexels License]
+ *   careers-colleagues  dua rekan kerja tersenyum di meja, dinding kayu hangat (Careers; bukan staf Adhiloka)  [stock-photos/group/careers-smiling-colleagues-wood-wall-pexels-5429006.jpg, Pexels License]
+ *   partner-handshake  jabat tangan dari dekat, latar terang polos (Partner with Us; bukan mitra Adhiloka)  [stock-photos/group/partner-handshake-close-bright-pexels-9301860.jpg, Pexels License]
+ * 22 Des 2026, seri blog edukasi seafood. Semua Pexels License.
+ *   story-sea-cucumber-seabed  teripang hidup di dasar pasir putih di samping karang (tulisan What Is Sea Cucumber?)  [stock-photos/seafood/sea-cucumber-on-seabed-sand-pexels-16125716.jpg, Pexels License]
+ *   story-sea-cucumber-hand  teripang berbintil dipegang tangan di atas laut (tulisan Sea Cucumber by Name)  [stock-photos/seafood/sea-cucumber-warty-held-in-hand-pexels-8824652.jpg, Pexels License]
+ *   story-sea-cucumber-broth  teripang dalam kuah bening di mangkuk bertutup (tulisan How to Soak Dried Sea Cucumber)  [stock-photos/seafood/sea-cucumber-in-broth-lidded-bowl-pexels-27381538.jpg, Pexels License]
+ *   story-sea-cucumber-banquet  teripang dalam saus keemasan di piring putih di meja perjamuan (tulisan Sea Cucumber in the Kitchen)  [stock-photos/seafood/sea-cucumber-dish-banquet-table-pexels-32860315.jpg, Pexels License]
+ *   story-lobster-tank  lobster hidup berantena panjang di akuarium, dekat (tulisan Spiny Lobster: Pearl, Sand, Bamboo and Batik)  [stock-photos/seafood/spiny-lobster-live-tank-close-pexels-5147257.jpg, Pexels License]
+ *   story-lobster-banana-leaf  lobster matang jingga di atas daun pisang dengan nasi (tulisan Spiny Lobster on the Table)  [stock-photos/seafood/spiny-lobsters-cooked-banana-leaf-pexels-29838572.jpg, Pexels License]
+ *   story-lobster-rocks  lobster hidup merah muda di batu akuarium (tulisan Live Lobster, From Sea to Tank; pengganti foto pasar yang ternyata lobster bercapit)  [stock-photos/seafood/spiny-lobster-live-rocks-aquarium-pexels-13446484.jpg, Pexels License]
+ *   story-fish-maw-soup  lembaran fish maw bening dalam kuah keemasan dengan biji teratai (tulisan What Is Fish Maw?)  [stock-photos/seafood/fish-maw-style-soup-golden-broth-pexels-27039903.jpg, Pexels License]
+ *   story-abalone-braised  abalon braise utuh dengan pakcoy dan wortel di piring putih (tulisan Dried Abalone, a Short Guide)  [stock-photos/seafood/braised-abalone-bok-choy-plate-pexels-20943920.jpg, Pexels License]
+ *   story-reunion-dinner  keluarga makan bersama di meja penuh hidangan perayaan (tulisan The Dried Treasures of the Lunar New Year Table)  [stock-photos/seafood/family-reunion-dinner-festive-table-pexels-7363743.jpg, Pexels License]
  *   social-phone-flowers  tangan memotret bunga lili merah muda dengan ponsel, latar kabur (Social Media)  [stock-photos/group/social-phone-photographing-lilies-pexels-34480849.jpg, Pexels License]
  *   quote-jar-field  tangan memegang stoples kaca kecil di depan ladang bercahaya lembut, tegak (kutipan grup)  [stock-photos/group/quote-hand-glass-jar-field-pexels-10536606.jpg, Pexels License]
  */
@@ -742,6 +764,16 @@ export const images = {
   'partner-handshake': partnerHandshake,
   'quote-jar-field': quoteJarField,
   'social-phone-flowers': socialPhoneFlowers,
+  'story-sea-cucumber-seabed': storySeaCucumberSeabed,
+  'story-sea-cucumber-hand': storySeaCucumberHand,
+  'story-sea-cucumber-broth': storySeaCucumberBroth,
+  'story-sea-cucumber-banquet': storySeaCucumberBanquet,
+  'story-lobster-tank': storyLobsterTank,
+  'story-lobster-banana-leaf': storyLobsterBananaLeaf,
+  'story-lobster-rocks': storyLobsterRocks,
+  'story-fish-maw-soup': storyFishMawSoup,
+  'story-abalone-braised': storyAbaloneBraised,
+  'story-reunion-dinner': storyReunionDinner,
 } satisfies Record<string, ImageMetadata>;
 
 export type ImageKey = keyof typeof images;

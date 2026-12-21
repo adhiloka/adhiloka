@@ -15,6 +15,8 @@ export function getStaticPaths() {
 
 const { article } = Astro.props as { article: Article };
 const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
+/* Nama ilmiah di naskah diapit *bintang* (media.ts) dan dicetak miring. */
+const parts = (p: string) => p.split(/(\*[^*]+\*)/).filter(Boolean).map((t) => (t.startsWith('*') ? { i: t.slice(1, -1) } : { t }));
 ---
 
 <BaseLayout
@@ -30,7 +32,7 @@ const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
   jsonLd={articleLd(article)}
   inner
 >
-  <PageBanner title={article.title} image={article.image} alt={article.shot} half />
+  <PageBanner title={article.title} image={article.image} alt={article.shot} focus={article.focus} half />
 
   <article class="sec art">
     <div class="wrap">
@@ -43,7 +45,7 @@ const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
         <p class="art__standfirst">{article.standfirst}</p>
       </div>
       <div class="art__body prose">
-        {article.body.map((p) => <p>{p}</p>)}
+        {article.body.map((p) => <p>{parts(p).map((x) => ('i' in x ? <i>{x.i}</i> : x.t))}</p>)}
         <p class="art__back">
           {article.link && <a class="btn" href={article.link.href}><span class="btn__label">{article.link.label}</span></a>}
           <a class="btn" href="/media/news/"><span class="btn__label">All Stories</span></a>

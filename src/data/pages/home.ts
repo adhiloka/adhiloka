@@ -284,14 +284,20 @@ export const GROUP_PANES: BusinessPane[] = [
  * "bagusnya ada 3 kartu"): tiga kartu = tiga halaman menu Connect, judul
  * ikut menunya, fotonya satu set senada (foto banner tiap halaman). Contact
  * Us di depan dan lebar sejak awal: itu yang dicari pembeli. `focus` =
- * object-position, supaya wajah dan tangan tetap masuk saat kartu sempit. */
+ * object-position, supaya wajah dan tangan tetap masuk saat kartu sempit.
+ * 22 Des 2026 sore (pemilik: "terpotong-potong, ada space kosong, mukanya
+ * terpotong banyak, fotonya kebesaran"; diukur ke Join Us adani.com: kartu
+ * sempit hanya memperlihatkan sepertiga tengah foto, dan foto Adani semuanya
+ * bidikan sedang dengan orang utuh di tengah): foto kartu = bidikan sedang,
+ * subjek utuh di sepertiga tengah bingkai, bukan close-up wajah dan bukan
+ * dua orang di tepi kiri dan kanan. */
 
 export const JOIN_US = {
   title: 'Connect With Us',
   cards: [
-    { label: 'Contact Us', href: '/contact/', image: 'contact-phone-smile' as ImageKey, alt: 'Smiling woman on a phone call at her laptop', focus: '66% 40%' },
-    { label: 'Partner with Us', href: '/contact/partners/', image: 'partner-handshake' as ImageKey, alt: 'Two people shaking hands across a table', focus: '58% 50%' },
-    { label: 'Careers', href: '/contact/careers/', image: 'careers-colleagues' as ImageKey, alt: 'Colleagues laughing together in the sun', focus: '52% 40%' },
+    { label: 'Contact Us', href: '/contact/', image: 'contact-phone-smile' as ImageKey, alt: 'Woman on a phone call beside a bookshelf', focus: '50% 50%' },
+    { label: 'Partner with Us', href: '/contact/partners/', image: 'partner-handshake' as ImageKey, alt: 'Two people shaking hands', focus: '44% 50%' },
+    { label: 'Careers', href: '/contact/careers/', image: 'careers-colleagues' as ImageKey, alt: 'Colleagues smiling at a shared table', focus: '42% 50%' },
   ],
 };
 
