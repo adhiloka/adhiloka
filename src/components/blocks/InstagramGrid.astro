@@ -12,12 +12,14 @@ import { INSTAGRAM, INSTAGRAM_POSTS } from '../../data/instagram';
 
 interface Props {
   title?: string;
-  /** Jumlah posting yang ditampilkan (kelipatan tiga). */
+  /** Paling banyak posting yang ditampilkan. Hanya baris penuh yang tampil
+   *  (kelipatan tiga, seperti 3 × 2 kotak di Robertet); sisanya menunggu. */
   limit?: number;
   grey?: boolean;
 }
 const { title = 'Follow Us on Instagram', limit = 9, grey = false } = Astro.props;
-const posts = INSTAGRAM_POSTS.slice(0, limit);
+const available = Math.min(limit, INSTAGRAM_POSTS.length);
+const posts = INSTAGRAM_POSTS.slice(0, available < 3 ? available : available - (available % 3));
 ---
 
 <section class:list={['sec', { 'sec--grey': grey }]}>
