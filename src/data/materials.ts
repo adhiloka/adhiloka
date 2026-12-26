@@ -126,7 +126,7 @@ export const SCENTS: { name: string; notes: string[] }[] = [
   { name: 'Spicy', notes: ['Spicy', 'Peppery', 'Pungent', 'Phenolic'] },
   { name: 'Warm', notes: ['Warm', 'Rich'] },
   { name: 'Woody', notes: ['Woody', 'Deep'] },
-  { name: 'Earthy', notes: ['Earthy', 'Bitter'] },
+  { name: 'Earthy', notes: ['Earthy', 'Bitter', 'Rooty'] },
   { name: 'Balsamic', notes: ['Balsamic', 'Soft'] },
   { name: 'Sweet', notes: ['Sweet', 'Caramel'] },
   { name: 'Fruity', notes: ['Fruity', 'Sour'] },

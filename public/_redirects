@@ -136,3 +136,7 @@
 /contact/suppliers/                     /contact/partners/          301!
 /about/our-business/                    /our-businesses/            301!
 /ingredients/working-with-us/           /contact/                   301!
+
+# Lembar data yang tidak lagi diterbitkan (27 Des 2026).
+/downloads/tds/massoia-bark-oil-966111-tds.pdf   /ingredients/catalog/massoia/massoia-bark-oil/   301
+/downloads/tds/massoia-bark-co2-966511-tds.pdf   /ingredients/catalog/massoia/massoia-bark-co2/   301

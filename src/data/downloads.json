@@ -1,12 +1,12 @@
 {
   "edition": "2026",
-  "issued": "November 2026",
-  "revision": "00",
+  "issued": "December 2026",
+  "revision": "01",
   "catalog": {
     "href": "/downloads/adhiloka-ingredients-catalog.pdf",
     "thumb": "catalog",
-    "pages": 47,
-    "bytes": 9929464
+    "pages": 28,
+    "bytes": 10128597
   },
   "specs": {}
 }

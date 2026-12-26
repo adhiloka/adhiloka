@@ -411,7 +411,10 @@ section berikutnya saat digulir.
 `npm run pdf` (tools/pdf/, Chrome headless) membangun `public/downloads/adhiloka-ingredients-catalog.pdf`
 dari `materials.ts` dan `pages/ingredients.ts`, sampulnya ke `src/assets/downloads/catalog.jpg`, dan
 manifes `src/data/downloads.json`. Jalankan ulang setiap kali data bahan berubah, lalu commit
-hasilnya (Netlify tidak punya Chrome). Lembar spesifikasi per bahan (ADH-PS-xx) dilepas 10 Nov 2026
+hasilnya (Netlify tidak punya Chrome). Templatnya `catalog-ingredients.mjs`, disusun ulang
+27 Des 2026: susunan tiap halaman di `PLAN` (bahan baru harus dimasukkan ke situ, kalau tidak
+skripnya berhenti), bingkai tiap foto di `FRAMES`, gagasan dan takarannya di kepala berkas. Nama,
+CAS, EC, atau INCI berubah: jalankan juga `npm run pdf:tds`. Lembar spesifikasi per bahan (ADH-PS-xx) dilepas 10 Nov 2026
 karena nilai spesifikasinya belum ada; templatnya ada di riwayat git (commit `847d673`).
 
 ## Tautan kosong

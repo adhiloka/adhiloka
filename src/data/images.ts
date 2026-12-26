@@ -64,8 +64,8 @@ import stillFire from '../assets/images/still-fire.jpg';
 import cargoShip from '../assets/images/cargo-ship.jpg';
 import burlapSacks from '../assets/images/burlap-sacks.jpg';
 
-/* Pengganti foto yang salah isi, 13 Nov 2026. Dua foto Wikimedia berlisensi
-   CC BY 3.0 (Forest & Kim Starr); kreditnya wajib dan tercantum di /legal/. */
+/* Pengganti foto yang salah isi, 13 Nov 2026; nilam dan akar wangi diganti lagi
+   27 Des 2026 dengan foto CC0. */
 import patchouliLeaves from '../assets/images/patchouli-leaves.jpg';
 import vetiverClump from '../assets/images/vetiver-clump.jpg';
 import labVials from '../assets/images/lab-vials.jpg';
@@ -77,8 +77,8 @@ import botanicalJars from '../assets/images/botanical-jars.jpg';
 import spiceBox from '../assets/images/spice-box.jpg';
 import labelledBottles from '../assets/images/labelled-bottles.jpg';
 
-/* Foto bahan katalog baru, 13 Nov 2026 (stock-photos/, Pexels dan Wikimedia
-   Commons; yang CC BY/CC BY-SA wajib kredit, tercantum di /legal/). */
+/* Foto bahan katalog, 13 Nov 2026 (stock-photos/). Sejak 27 Des 2026 semua foto
+   bahan yang dipakai bebas kredit (Pexels, Unsplash, Pixabay, CC0). */
 import blackPeppercorns from '../assets/images/black-peppercorns.jpg';
 import whitePeppercorn from '../assets/images/white-peppercorn.jpg';
 import fenugreekSeeds from '../assets/images/fenugreek-seeds.jpg';
@@ -119,6 +119,14 @@ import fenugreekJar from '../assets/images/fenugreek-jar.jpg';
 import goldenSap from '../assets/images/golden-sap.jpg';
 import cubebDried from '../assets/images/cubeb-dried.jpg';
 import homalomenaLeaves from '../assets/images/homalomena-leaves.jpg';
+/* 27 Des 2026: foto bahan yang diperbarui bersama katalog PDF. */
+import roseDamask from '../assets/images/rose-damask.jpg';
+import lavenderSpikes from '../assets/images/lavender-spikes.jpg';
+import lemongrassStalks from '../assets/images/lemongrass-stalks.jpg';
+import coffeeCherriesBranch from '../assets/images/coffee-cherries-branch.jpg';
+import cajeputFlowers from '../assets/images/cajeput-flowers.jpg';
+import dipterocarpusFruits from '../assets/images/dipterocarpus-fruits.jpg';
+import redGingerRhizomes from '../assets/images/red-ginger-rhizomes.jpg';
 import reedDiffuserHome from '../assets/images/reed-diffuser-home.jpg';
 import pepperHarvestHands from '../assets/images/pepper-harvest-hands.jpg';
 import taggedSampleBottles from '../assets/images/tagged-sample-bottles.jpg';
@@ -304,10 +312,10 @@ import storyReunionDinner from '../assets/images/story-reunion-dinner.jpg';
  *   hero-smelling-vial  perempuan memejamkan mata mencium botol kecil, cahaya jendela lembut (hero Perfumery dan halaman Perfumery; bukan staf Adhiloka)  [stock-photos/hero-2026-11-21/P-woman-smelling-vial-window-light-pexels-11401969.jpg, Pexels License]  (beranda 4 slide, 21 Nov 2026)
  *   hero-blossom-golden  kuncup bunga apel disinari matahari senja, latar keemasan (hero Ingredients dan halaman Ingredients)  [stock-photos/hero-2026-11-21/F-blossom-backlit-golden-sunset-pexels-732088.jpg, Pexels License]  (beranda 4 slide, 21 Nov 2026)
  *   hero-hands-seedling  tangan menangkup tunas di segenggam tanah, cahaya hangat (hero Sustainability dan halaman Sustainability)  [stock-photos/hero-2026-11-21/S-hands-seedling-soil-warm-pexels-12969371.jpg, Pexels License]  (beranda 4 slide, 21 Nov 2026)
- *   cloves-dried         cengkih kering, makro  [stock-photos/clove/11000777]
+ *   cloves-dried         cengkih kering, makro  [stock-photos/clove/11000777] (merahnya diturunkan ke cokelat, 27 Des 2026)
  *   cloves-in-hand       cengkih kering di telapak tangan  [stock-photos/clove/8804299]
  *   cloves-sorting       cengkih disortir di rak jemur (bukan petani Adhiloka)  [stock-photos/clove/40319393]
- *   nutmeg-mace          buah pala terbelah dengan fuli merah  [stock-photos/nutmeg/13093699]
+ *   nutmeg-mace          buah pala terbelah dengan fuli merah  [stock-photos/nutmeg/13093699] (jamur putih di latar dihapus, 27 Des 2026)
  *   nutmeg-on-tree       buah pala di pohon  [stock-photos/nutmeg/24268416]
  *   grass-blades         daun rumput tegak, makro (dipakai untuk vetiver)  [stock-photos/botanical/37969527]
  *   spices-spoons        rempah utuh di sendok kayu  [stock-photos/spices/68563]
@@ -326,8 +334,8 @@ import storyReunionDinner from '../assets/images/story-reunion-dinner.jpg';
  *   burlap-sacks         tumpukan kain karung goni  [stock-photos/logistics/unsplash-ERB2nH1Jz3U]
  *
  * 13 Nov 2026 (pemilik: masih banyak foto yang tidak sesuai):
- *   patchouli-leaves     daun nilam asli, Pogostemon cablin  [stock-photos/wikimedia/patchouli, Starr 070906-8832, CC BY 3.0]
- *   vetiver-clump        rumpun akar wangi, Chrysopogon zizanioides  [stock-photos/wikimedia/vetiver, Starr 090721-3248, CC BY 3.0]
+ *   patchouli-leaves     tanaman nilam, Pogostemon cablin  [stock-photos/botanical/patchouli-plant-daderot-DSC01147-cc0.jpg, CC0; label kebun dihapus, 27 Des 2026]
+ *   vetiver-clump        rumpun akar wangi, Chrysopogon zizanioides  [stock-photos/botanical/vetiver-clump-inaturalist-739267117-cc0.jpg, CC0, 27 Des 2026]
  *   lab-vials            tangan bersarung memegang vial kaca  [stock-photos/perfumery/5922103]
  *   botanical-jars       toples kaca berisi bahan kering dan minyak kuning di meja marmer  [stock-photos/perfumery/glass-jars-botanicals-oil-8450519]
  *   spice-box            kotak kayu bersekat berisi kayu manis, jeruk kering, lada merah muda, adas bintang  [stock-photos/perfumery/29172136]
@@ -339,7 +347,7 @@ import storyReunionDinner from '../assets/images/story-reunion-dinner.jpg';
  *   black-peppercorns  black-peppercorns-macro-8559086.jpg  [Pexels License, Frank Cone]
  *   white-peppercorn   white-peppercorn-delso.jpg  [CC BY-SA 4.0, Diego Delso]
  *   fenugreek-seeds    fenugreek-seeds-chandrakala-01.jpg  [CC BY-SA 4.0, சந்திரகலா (Chandrakala)]
- *   turmeric-roots     turmeric-roots-31346461.jpg  [Pexels License]
+ *   turmeric-roots     turmeric-roots-31346461.jpg  [Pexels License] (serat ungu dihilangkan, 27 Des 2026)
  *   betel-leaves       betel-leaves-40190512.jpg  [Pexels License]
  *   basil-plant        basil-plant-6133135.jpg  [Pexels License]
  *   tea-leaves         tea-plant-close-11669658.jpg  [Pexels License]
@@ -348,8 +356,8 @@ import storyReunionDinner from '../assets/images/story-reunion-dinner.jpg';
  *   cocoa-beans        cocoa-beans-dry-32597040.jpg  [Pexels License]
  *   tamarind-pods      tamarind-pods-basket-11536825.jpg  [Pexels License]
  *   vanilla-beans      vanilla-beans-bundle-unsplash-fIGw-jVGy5g.jpg  [Unsplash License] (Vanilla Planifolia)
- *   vanilla-beans-white  vanilla-beans-two-white-unsplash-GA6WtJ7DtSo.jpg  [Unsplash License] (Vanilla Tahitensis)
- *   jasmine-grandiflorum-flowers  jasmine-white-flowers-unsplash--cF4m5LEmlA.jpg  [Unsplash License] (Jasmine Grandiflorum)
+ *   vanilla-beans-white  vanilla-beans-two-white-unsplash-GA6WtJ7DtSo.jpg  [Unsplash License] (Vanilla Tahitensis; latar ditambah di atas dan bawah, 27 Des 2026)
+ *   jasmine-grandiflorum-flowers  jasmine-grandiflorum-flower-and-leaves-39598411.jpg  [Pexels License] (Jasmine Grandiflorum, 27 Des 2026)
  *   jasmine-sambac     jasmine-sambac-bud-unsplash-Zqai2COyXBw.jpg  [Unsplash License] (Jasmine Sambac)
  *   lavender-flowers   lavender-bed-closeup-unsplash-bIHJ4oxQlYs.jpg  [Unsplash License] (Lavender)
  *   rose-bush          pink-roses-bush-unsplash--pldRipVgx4.jpg  [Unsplash License] (Rose)
@@ -359,28 +367,36 @@ import storyReunionDinner from '../assets/images/story-reunion-dinner.jpg';
  *   lemongrass-field   pexels-38004213.jpg  [Pexels License]
  *   ginger-fresh       pile-of-fresh-ginger-in-close-up-photography-7543128.jpg  [Pexels License]
  *   ginger-roots       roots-of-ginger-20234970.jpg  [Pexels License]
- *   dried-bark         dried-bark-for-herbal-tea-and-natural-remedies-36863456.jpg  [Pexels License]
+ *   dried-bark         dried-bark-for-herbal-tea-and-natural-remedies-36863456.jpg  [Pexels License] (dipotong ke kulit kayunya, karung dibuang, 27 Des 2026)
  *   cubeb-vine         piper-cubeba-kenraiz-kz01.jpg  [CC BY-SA 4.0, Krzysztof Ziarnek, Kenraiz]
- *   cananga-flowers    cananga-odorata-prenn-02.jpg  [CC BY-SA 3.0, Prenn]
- *   ylang-flowers      cananga-odorata-starr-071024-0356.jpg  [CC BY 3.0, Forest and Kim Starr]
- *   citronella-grass   cymbopogon-nardus-steakley-DITSL.jpg  [CC BY-SA 3.0, James Steakley]
+ *   cananga-flowers    cananga-flowers-inaturalist-249495034-cc0.jpg  [CC0] (27 Des 2026)
+ *   ylang-flowers      ylang-ylang-flower-cS5mycIS78Q.jpg  [Unsplash License] (27 Des 2026)
+ *   citronella-grass   citronella-grass-nardus-inaturalist-74968054-cc0.jpg  [CC0] (27 Des 2026)
  *   kencur-dried       kaempferia-galanga-dried-sagisavas.jpg  [CC0, Fumikas Sagisavas]
  *   temulawak-plant    curcuma-zanthorrhiza-rahmatlahay-01.jpg  [CC BY-SA 4.0, Rahmatlahay]
- *   rhubarb-plant      rheum-officinale-salicyna-8064.jpg  [CC BY-SA 4.0, Salicyna]
+ *   rhubarb-plant      rheum-officinale-flowers-commons-cc0.jpg  [CC0] (27 Des 2026)
  *   cajeput-tree       melaleuca-leucadendra-ayuwadala-1.jpg  [CC BY 4.0, Ayuwadala]
  *   homalomena-plant   homalomena-aromatica-medhijyoti.jpg  [CC BY 4.0, Medhi jyoti]
  *   dipterocarp-tree   dipterocarpus-turbinatus-anupsadi-3.jpg  [CC BY-SA 4.0, Anup Sadi]
- *   palmarosa-grass    cymbopogon-martini-upadhyay.jpg  [CC BY 4.0, Ravi Upadhyay]
- *   kaffir-lime-leaves daun-jeruk-purut-herusutimbul.jpg  [CC BY-SA 4.0, Herusutimbul]
+ *   palmarosa-grass    palmarosa-grass-inaturalist-521913443-cc0.jpg  [CC0] (27 Des 2026)
+ *   kaffir-lime-leaves kaffir-lime-leaves-on-white-tjG6JNTg3oA.jpg  [Unsplash License] (satu daun kecil dan noda latar dihapus, 27 Des 2026)
  * 13 Nov 2026, pengganti (koreksi pemilik: foto bahan kurang cocok). Yang lama
  * (white-peppercorn, fenugreek-seeds, dipterocarp-tree, cubeb-vine,
  * homalomena-plant, temulawak-plant) tidak dipakai lagi; berkasnya tetap di repo:
  *   white-pepper-bowl  white-pepper-bowl-pexels-10902536.jpg  [Pexels License]
  *   fenugreek-jar      fenugreek-seeds-jar-pexels-35156984.jpg  [Pexels License]
  *   golden-sap         golden-sap-dripping-pexels-28343754.jpg  [Pexels License]
- *   cubeb-dried        piper-cubeba-dried-pannet.jpg  [CC BY-SA 4.0, Pannet]
- *   homalomena-leaves  homalomena-stang-1zz.jpg  [CC BY-SA 4.0, David J. Stang]
- *   temulawak-rhizomes tomulawa-curcuma-zanthorrhiza-03-jpg-commons-79e6369e.jpg  [CC BY-SA 4.0, Rahmatlahay]
+ *   cubeb-dried        cubeb-tailed-pepper-pixabay-233961.jpg  [Pixabay Content License] (latar diperluas, 27 Des 2026)
+ *   homalomena-leaves  homalomena-heart-leaves-29370792.jpg  [Pexels License] (27 Des 2026)
+ *   temulawak-rhizomes curcuma-rhizome-slices-pixabay-3676167.jpg  [Pixabay Content License] (27 Des 2026)
+ * 27 Des 2026, kunci baru (yang lama rose-bush, cajeput-tree, golden-sap, ginger-roots, lavender-flowers, lemongrass-field, coffee-cherries tidak dipakai lagi; berkasnya tetap di repo):
+ *   rose-damask        damask-type-rose-soft-pink-12303832.jpg  [Pexels License] (Rose)
+ *   cajeput-flowers    cajuput-flowers-inaturalist-460116584-cc0.jpg  [CC0] (Cajeput; tiga serangga di bunganya dihapus)
+ *   lavender-spikes    lavender-spikes-field-pexels-6750380.jpg  [Pexels License] (Lavender; bagian atasnya, latar di atas pucuk ditambah)
+ *   lemongrass-stalks  lemongrass-stalks-bundles-pexels-41283931.jpg  [Pexels License] (Lemongrass)
+ *   coffee-cherries-branch  coffee-cherries-on-branch-pexels-7125409.jpg  [Pexels License] (Coffee Arabica)
+ *   dipterocarpus-fruits  dipterocarpus-winged-fruits-inaturalist-366766538-cc0.jpg  [CC0] (Gurjun Balsam)
+ *   red-ginger-rhizomes  a-bowl-of-ginger-10899474.jpg  [Pexels License] (Red Ginger; rimpang jahe)
  *   reed-diffuser-home reed-diffuser-home-pexels-7795650.jpg  [Pexels License] (Consumer Fragrance, ganti amber-bottles)
  *   pepper-harvest-hands  tangan memetik buah lada dari sulurnya, tegak  [stock-photos/spices/pexels-36292687, Pexels License]
  *   tagged-sample-bottles  tangan meraih botol sampel amber berlabel gantung (Connect/Contact, 15 Nov 2026)  [stock-photos/perfumery/pexels-8450361, Pexels License]
@@ -651,6 +667,13 @@ export const images = {
   'golden-sap': goldenSap,
   'cubeb-dried': cubebDried,
   'homalomena-leaves': homalomenaLeaves,
+  'rose-damask': roseDamask,
+  'lavender-spikes': lavenderSpikes,
+  'lemongrass-stalks': lemongrassStalks,
+  'coffee-cherries-branch': coffeeCherriesBranch,
+  'cajeput-flowers': cajeputFlowers,
+  'dipterocarpus-fruits': dipterocarpusFruits,
+  'red-ginger-rhizomes': redGingerRhizomes,
   'temulawak-rhizomes': temulawakRhizomes,
   'reed-diffuser-home': reedDiffuserHome,
   'pepper-harvest-hands': pepperHarvestHands,

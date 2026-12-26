@@ -141,6 +141,12 @@ function composition(p) {
 
 /* ── Baris ───────────────────────────────────────────────────────────── */
 const row = (label, value, cls = '') => `    <div class="row${cls ? ` ${cls}` : ''}"><span>${label}</span><span>${value}</span></div>`;
+/** Nomor CAS dan EC tidak putus di tengah angka; garis miring ikut nomor di depannya. */
+const numbers = (t) =>
+  esc(t || '–')
+    .split(' / ')
+    .map((x, i, all) => `<bdi style="white-space:nowrap">${x}${i < all.length - 1 ? ' /' : ''}</bdi>`)
+    .join(' ');
 /** Kelompok baris: yang pertama diberi `gap` (kecuali kelompok pertama), yang terakhir `end`. */
 const groups = (list, closeLast = false) =>
   list
@@ -228,7 +234,7 @@ function pages(p) {
     '    <div class="row th cols-5"><span>Component</span><span>INCI Name</span><span>CAS No.</span><span>EC No.</span><span class="r">% w/w</span></div>',
     ...comp.map(
       (c, i) =>
-        `    <div class="row cols-5${i === comp.length - 1 ? ' end' : ''}"><span>${esc(c[0])}</span><span>${esc(c[1])}</span><span>${esc(c[2] || '–')}</span><span>${esc(c[3] || '–')}</span><span class="r">${c[4]}</span></div>`,
+        `    <div class="row cols-5${i === comp.length - 1 ? ' end' : ''}"><span>${esc(c[0])}</span><span>${esc(c[1])}</span><span>${numbers(c[2])}</span><span>${numbers(c[3])}</span><span class="r">${c[4]}</span></div>`,
     ),
   ].join('\n');
   const s03 = groups([
