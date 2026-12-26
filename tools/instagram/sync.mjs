@@ -54,14 +54,15 @@ function parse(md) {
   return { meta, body: m[2] };
 }
 
-/** Caption untuk situs: paragraf naskahnya saja. Baris tagar dan baris kredit
+/** Caption untuk situs: paragraf pertama saja, karena tampil di atas foto grid
+ *  (caption bab pengetahuan bisa beberapa paragraf). Baris tagar dan baris kredit
  *  foto (tidak tampil di situs: slide pertama saja yang dipakai) dibuang. */
 const captionOf = (body) =>
   body
     .split(/\r?\n\s*\r?\n/)
     .map((p) => p.replace(/\s+/g, ' ').trim())
     .filter((p) => p && !p.startsWith('#') && !/^Photo \d/i.test(p))
-    .join(' ');
+    .at(0) ?? '';
 
 const posts = [];
 for (const dir of readdirSync(POSTS).sort()) {
