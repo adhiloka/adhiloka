@@ -8,7 +8,7 @@ import type { PageIntro } from './types';
 
 export const PACKAGING_INTRO: PageIntro = {
   title: 'Packaging & Plastic Solutions',
-  metaTitle: 'Packaging & Plastic Solutions: Garbage Bags, T-Shirt Bags, Food Containers, Cups & Wraps',
+  metaTitle: 'Packaging & Plastic Solutions: Bags, Cups & Wraps',
   lede: '',
   description:
     'Garbage bags, T-shirt bags, kitchen bags, food bags and pouches, food containers, cups and lids, and wraps and films for food service and retail.',

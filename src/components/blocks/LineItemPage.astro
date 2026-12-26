@@ -1,4 +1,5 @@
 ---
+import { fitTitle } from '../../data/titles';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardSlider from './CardSlider.astro';
@@ -43,11 +44,11 @@ const facts = (
 const shown = new Set(facts.map((f) => f.label));
 const spec = m.spec.filter(([k]) => !shown.has(k));
 const handling = m.handling.filter(([, v]) => !facts.some((f) => f.value === v));
-const title = sea ? `${m.name} (${m.latin ?? m.local})` : `${m.name} (${specOf(m, 'Material')})`;
+const title = sea ? `${m.name} (${m.latin ?? m.local?.replace(' (', ', ').replace(')', '')})` : `${m.name} (${specOf(m, 'Material')})`;
 ---
 
 <BaseLayout
-  title={`${title} | ${biz.name}`}
+  title={fitTitle([`${title} | ${biz.name}`, title, `${m.name} | ${biz.name}`, m.name])}
   description={`${localOf(m) ? `${m.name} (${m.local})` : m.name} from Adhiloka. ${m.note}`}
   image={m.image}
   crumbs={[

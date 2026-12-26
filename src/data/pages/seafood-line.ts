@@ -8,7 +8,7 @@ import type { PageIntro } from './types';
 
 export const SEAFOOD_INTRO: PageIntro = {
   title: 'Fine Seafood',
-  metaTitle: 'Fine Seafood: Live Lobster, Sea Cucumber, Fish Maw & Abalone',
+  metaTitle: 'Fine Seafood: Lobster, Sea Cucumber & Fish Maw',
   lede: '',
   description:
     'Live lobster and dried delicacies of the sea from Indonesia: sea cucumber, fish maw, shark fin and abalone.',

@@ -4,7 +4,9 @@ import { BUSINESSES, BUSINESS_LINKS } from './businesses';
 export const SITE = {
   name: 'Adhiloka',
   legalName: 'Adhiloka Group',
-  tagline: 'Natural Ingredients & Perfumery · Fine Seafood · Packaging & Plastic Solutions',
+  /** Judul tab beranda; kalimat hero pemilik. Ketiga nama lini tidak muat di 60
+   *  karakter, jadi disebut di deskripsi (27 Des 2026). */
+  tagline: 'Beyond Boundaries, Building Possibilities',
   description:
     'Adhiloka Group is a family of businesses in Indonesia: natural ingredients and perfumery, fine seafood, and packaging and plastic solutions.',
   locale: 'en_ID',

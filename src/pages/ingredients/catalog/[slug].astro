@@ -1,4 +1,5 @@
 ---
+import { materialTitle } from '../../../data/titles';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CardSlider from '../../../components/blocks/CardSlider.astro';
@@ -41,7 +42,7 @@ const last = (t: string) => t.split(' ').pop();
 const types = [...new Set(products.map((p) => titleCase(p.type)))]
   .slice(0, 2)
   .filter((t, i, a) => i === 0 || last(t) !== last(a[0]));
-const pageTitle = `${m.name}${types.length ? ` ${types.join(' & ')}` : ''} (${m.latin}), ${m.origin}`;
+const pageTitle = materialTitle(m, types.join(' & '));
 const crumbs = [
   { name: 'Natural Ingredients & Perfumery', href: '/natural-ingredients-perfumery/' },
   { name: 'Ingredient Catalog', href: '/ingredients/catalog/' },
