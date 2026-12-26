@@ -118,3 +118,21 @@
 /ingredients/catalog/patchouli/patchouli-oil-heart-55/* /ingredients/catalog/patchouli/patchouli-heart-55/      301
 /ingredients/catalog/sweet-basil/sweet-basil-oil/*      /ingredients/catalog/sweet-basil/sweet-basil-oil-estragole/  301
 /ingredients/catalog/sugandh-mantri/*                   /ingredients/catalog/homalomena/                        301
+
+# Alamat lama yang juga ada di `redirects` astro.config.mjs (27 Des 2026). Astro membuatnya
+# sebagai halaman pengalih berstatus 200; tanda ! membuat Netlify menjawab 301 sebelum halaman itu.
+/our-story/                             /about/                     301!
+/about/our-leadership/                  /about/                     301!
+/about/our-history/                     /about/                     301!
+/about/our-locations/                   /about/                     301!
+/fragrances/                            /perfumery/                 301!
+/perfumery/fine-fragrance/              /perfumery/                 301!
+/perfumery/fragrance-innovation/        /perfumery/                 301!
+/perfumery/signature-creations/         /perfumery/                 301!
+/perfumery/beyond-fragrance/            /perfumery/                 301!
+/perfumery/mindful-naturals/            /perfumery/                 301!
+/raw-materials/                         /ingredients/catalog/       301!
+/ingredients/ordering/                  /contact/                   301!
+/contact/suppliers/                     /contact/partners/          301!
+/about/our-business/                    /our-businesses/            301!
+/ingredients/working-with-us/           /contact/                   301!

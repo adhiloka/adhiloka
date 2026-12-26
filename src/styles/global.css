@@ -14,6 +14,8 @@
   --brand-green-deep: #034c44;
   --brand-green: #026a5b;
   --brand-green-light: #248f76;
+  /* Hijau untuk teks kecil; di mode gelap dicerahkan supaya terbaca. */
+  --green-text: #026a5b;
   --brand-sage: #5c6d68;
 
   /* Pengganti gradien Adani (#0180a3 → #8e278f). Versi `-bar` untuk garis dan
@@ -121,6 +123,7 @@ html.dark-mode {
   --bg-header: rgb(24 33 31 / 0.72);
   --hairline: rgb(255 255 255 / 0.1);
   --error: #ff8a80;
+  --green-text: #5cc4a6;
   --brand-number: #d9aa5a;
   --grad-bar: linear-gradient(to right, #248f76, #3fae92, #d9aa5a, #d58207);
   --grad-text: linear-gradient(to right, #5cc4a6, #9fd8c4, #e3cca5, #d9aa5a);

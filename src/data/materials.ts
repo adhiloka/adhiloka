@@ -191,7 +191,7 @@ export const FAMILY_IMAGE: Record<Family, { image: ImageKey; shot: string }> = {
  *  jenuh tetapi tidak gelap, tidak ada yang abu-hijau seperti logo, dan semua
  *  kontras teks putih >= 4,5:1. */
 export const FAMILY_COLOR: Record<Family, string> = {
-  Resin: '#a76a00', // madu ambar
+  Resin: '#a56900', // madu ambar
   Wood: '#9f5b27', // tembaga cedar
   Spice: '#b24133', // merah cengkih
   Flower: '#a74469', // mawar beri
@@ -199,5 +199,5 @@ export const FAMILY_COLOR: Record<Family, string> = {
   Root: '#435d8e', // biru asap (vetiver)
   Herbal: '#197587', // hijau laut
   Leaf: '#0a7d51', // zamrud
-  Citrus: '#5c8311', // hijau limau
+  Citrus: '#5b8111', // hijau limau
 };

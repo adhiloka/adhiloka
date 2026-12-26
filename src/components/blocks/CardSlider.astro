@@ -44,10 +44,10 @@ const { title, items, perView = 3, viewAll, grey = false } = Astro.props;
 
     <div class="cs__frame">
       <div class="swiper">
-        <ul class="swiper-wrapper" data-anim="columns">
+        <div class="swiper-wrapper" data-anim="columns">
           {
             items.map((c) => (
-              <li class="swiper-slide">
+              <div class="swiper-slide">
                 <a class="cs__card" href={c.href} data-anim-item>
                   <span class="cs__media cover">
                     {c.image ? (
@@ -61,10 +61,10 @@ const { title, items, perView = 3, viewAll, grey = false } = Astro.props;
                   <h3 class="cs__title">{c.title}</h3>
                   {c.body && <span class="cs__body">{c.body}</span>}
                 </a>
-              </li>
+              </div>
             ))
           }
-        </ul>
+        </div>
       </div>
       <div class="cs__nav">
         <button class="cs__btn" type="button" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
