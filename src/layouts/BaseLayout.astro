@@ -78,7 +78,13 @@ const WITH_IMAGE = new Set(['Product', 'ProductGroup', 'NewsArticle']);
 const entities = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map((e) =>
   image && !e.image && WITH_IMAGE.has(String(e['@type'])) ? { ...e, image: ogImageUrl } : e,
 );
-const structured = [organization, breadcrumb, ...entities].filter(Boolean);
+/* Beranda: entitas WebSite, supaya mesin pencari memakai "Adhiloka" sebagai
+   nama situs di hasil telusur (31 Des 2026). */
+const website =
+  Astro.url.pathname === '/'
+    ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: SITE.legalName, url: (Astro.site ?? Astro.url.origin).toString(), inLanguage: SITE.lang }
+    : null;
+const structured = [organization, website, breadcrumb, ...entities].filter(Boolean);
 ---
 
 <!doctype html>

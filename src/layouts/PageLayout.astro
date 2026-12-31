@@ -16,11 +16,13 @@ interface Props {
   bannerMeta?: string;
   /** Data terstruktur halaman (mis. ItemList katalog), diteruskan ke BaseLayout. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Remah untuk mesin pencari (BreadcrumbList), diteruskan ke BaseLayout. */
+  crumbs?: { name: string; href: string }[];
 }
-const { intro, bannerTitle, lineInBanner = false, bannerMeta, jsonLd } = Astro.props;
+const { intro, bannerTitle, lineInBanner = false, bannerMeta, jsonLd, crumbs } = Astro.props;
 ---
 
-<BaseLayout title={intro.metaTitle ?? intro.title} description={intro.description} image={intro.image} jsonLd={jsonLd} inner>
+<BaseLayout title={intro.metaTitle ?? intro.title} description={intro.description} image={intro.image} jsonLd={jsonLd} crumbs={crumbs} inner>
   <PageBanner
     title={bannerTitle ?? intro.metaTitle ?? intro.title}
     image={intro.image}

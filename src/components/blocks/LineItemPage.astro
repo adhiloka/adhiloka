@@ -5,8 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardSlider from './CardSlider.astro';
 import { images } from '../../data/images';
 import { businessByKey } from '../../data/businesses';
-import { lineItemLd } from '../../data/structured';
-import { LINE_CATALOG, lineItemHref, categoryLabel, lineCategoryHref, localOf, specOf, type LineItem } from '../../data/line-products';
+import { lineItemDescription, lineItemLd, lineItemTitles } from '../../data/structured';
+import { LINE_CATALOG, lineItemHref, categoryLabel, categoryOf, lineCategoryHref, localOf, specOf, type LineItem } from '../../data/line-products';
 
 /* Halaman satu item katalog Fine Seafood / Packaging & Plastic Solutions,
  * susunannya sama dengan halaman bahan di Ingredient Catalog: kepala berwarna
@@ -31,6 +31,7 @@ const facts = (
         { label: 'Scientific name', value: m.latin ?? '', latin: true },
         { label: 'Local name', value: m.local ?? '' },
         { label: 'Form', value: specOf(m, 'Form') ?? '' },
+        { label: 'Also known as', value: m.aka ?? '' },
       ]
     : [
         { label: 'Category', value: cat },
@@ -44,15 +45,15 @@ const facts = (
 const shown = new Set(facts.map((f) => f.label));
 const spec = m.spec.filter(([k]) => !shown.has(k));
 const handling = m.handling.filter(([, v]) => !facts.some((f) => f.value === v));
-const title = sea ? `${m.name} (${m.latin ?? m.local?.replace(' (', ', ').replace(')', '')})` : `${m.name} (${specOf(m, 'Material')})`;
 ---
 
 <BaseLayout
-  title={fitTitle([`${title} | ${biz.name}`, title, `${m.name} | ${biz.name}`, m.name])}
-  description={`${localOf(m) ? `${m.name} (${m.local})` : m.name} from Adhiloka. ${m.note}`}
+  title={fitTitle(lineItemTitles(m, biz.name))}
+  description={lineItemDescription(m)}
   image={m.image}
   crumbs={[
     { name: biz.name, href: biz.href },
+    ...(m.category && categoryOf(m.line, m.category)?.page ? [{ name: cat, href: lineCategoryHref(m.line, m.category) }] : []),
     { name: m.name, href: lineItemHref(m) },
   ]}
   jsonLd={lineItemLd(m, biz.name)}
@@ -89,7 +90,7 @@ const title = sea ? `${m.name} (${m.latin ?? m.local?.replace(' (', ', ').replac
     <dl class="wrap pf__grid">
       {
         facts.map((f) => (
-          <div>
+          <div class:list={{ 'pf__wide': f.label === 'Also known as' }}>
             <dt>{f.label}</dt>
             <dd class:list={{ 'is-latin': f.latin }}>{f.value}</dd>
           </div>
@@ -248,6 +249,7 @@ const title = sea ? `${m.name} (${m.latin ?? m.local?.replace(' (', ', ').replac
     color: var(--ink);
   }
   .pf__grid .is-latin { font-style: italic; }
+  .pf__wide { grid-column: span 2; }
 
   /* ── Deskripsi ────────────────────────────────────────────────────── */
   .pd__grid {

@@ -1,6 +1,6 @@
 import { SITE } from './site';
 import { materialHref, productHref, productsOf, type Material, type Product } from './materials';
-import { categoryLabel, lineItemHref, type LineItem } from './line-products';
+import { categoryLabel, lineItemHref, namesOf, specOf, type LineItem } from './line-products';
 import type { Article } from './pages/media';
 
 /* Data terstruktur (schema.org) dan meta halaman katalog (15 Des 2026).
@@ -84,15 +84,47 @@ export const materialLd = (m: Material): Ld => ({
   })),
 });
 
+/* Judul tab dan meta description item lini (31 Des 2026). Hasil laut: bentuk
+ * (Live/Dried), nama, nama dagang Indonesia, asal; kata yang diketik pembeli
+ * ("dried sea cucumber", "teripang gosok", "haisom") ada di kalimat pertama.
+ * Kemasan: nama dan bahannya, tanpa asal. */
+const formOf = (i: LineItem) => (/^live/i.test(specOf(i, 'Form') ?? '') ? 'Live' : 'Dried');
+const listOf = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}` : xs[0] ?? '');
+
+export const lineItemTitles = (i: LineItem, lineName: string) => {
+  if (i.line !== 'seafood') {
+    const t = `${i.name} (${specOf(i, 'Material')})`;
+    return [`${t} | ${lineName}`, t, `${i.name} | ${lineName}`, i.name];
+  }
+  const local = (i.local ?? '').replace(' (', ', ').replace(')', '');
+  const named = local && local.toLowerCase() !== i.name.toLowerCase() ? `${i.name} (${local})` : i.name;
+  return [`${formOf(i)} ${named}, Indonesia`, `${formOf(i)} ${named}`, `${named}, Indonesia`, named, i.name];
+};
+
+/** Nama di tengah kalimat: huruf kecil, kecuali yang diawali nama tempat. */
+const inline = (n: string) => n.split(' ').map((w) => (/^(Asian|Bali)$/.test(w) ? w : w.toLowerCase())).join(' ');
+const firstSentence = (t: string) => sentence(t.split(/(?<=\.)\s/)[0]);
+
+export const lineItemDescription = (i: LineItem) => {
+  const names = namesOf(i);
+  if (i.line !== 'seafood') return `${i.name}${names.length ? ` (${names[0]})` : ''} from Adhiloka. ${i.note}`;
+  return [
+    `${formOf(i)} ${i.name}${i.latin ? ` (${i.latin})` : ''} from Indonesia${names.length ? `, also known as ${listOf(names.slice(0, 3).map(inline))}` : ''}.`,
+    firstSentence(i.note),
+  ].join(' ');
+};
+
 export const lineItemLd = (i: LineItem, lineName: string): Ld => ({
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: i.name,
+  ...(namesOf(i).length ? { alternateName: namesOf(i) } : {}),
   url: absUrl(lineItemHref(i)),
-  description: sentence(i.note),
+  description: lineItemDescription(i),
   category: categoryLabel(i.line, i.category) || lineName,
   brand,
-  additionalProperty: [...prop('Scientific name', i.latin), ...prop('Local name', i.local)],
+  ...(i.line === 'seafood' ? { countryOfOrigin: { '@type': 'Country', name: 'Indonesia' } } : {}),
+  additionalProperty: [...prop('Scientific name', i.latin), ...prop('Local name', i.local), ...(i.line === 'seafood' ? prop('Form', formOf(i)) : [])],
 });
 
 export const articleLd = (a: Article): Ld => ({

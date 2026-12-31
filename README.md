@@ -34,6 +34,7 @@ bilah sub-menu tiap lini: `src/data/businesses.ts`.
 | `/natural-ingredients-perfumery/` | Sub-halaman lini ringkas: banner · pembuka + satu tombol · dua kartu (Ingredients, Perfumery). Tanpa bilah sub-menu lini (`BusinessSubnav` tidak dipakai): remah banner + kartu, pola adani.com/businesses/materials |
 | `/fine-seafood/` | Banner · pembuka + Request a Quotation · **katalog** (`LineCatalog`, `#catalog`) berbentuk Ingredient Catalog, **tanpa kode produk** (28 Nov 2026): cari, tab kategori (`?cat=` = kelompok spesies), kartu berfoto 3 kolom |
 | `/packaging-plastic-solutions/` | Banner · pembuka + Request a Quotation · **tujuh produk umum berderet** (`#products`, blok `Feature` berselang kiri-kanan, pola karyagroup.co.id/products; 5 Des 2026): foto plastik, satu kalimat, daftar varian (`types`), Discover More ke halaman produk. Tanpa cari, filter, kategori, atau tabel perbandingan |
+| `/fine-seafood/<kategori>/` | **Halaman kategori** (`LineCategoryPage`, 31 Des 2026): banner berfoto wakil kategori · satu blok pembuka dengan nama dagangnya (teripang, haisom, hupio) + Request a Quotation · kartu item kategori itu (`LineCatalog only`) · tulisan News & Stories yang menaut ke kategori itu · kategori lain. Ada untuk Lobster, Sea Cucumber, Fish Maw, Abalone (`page` di `SEAFOOD_CATEGORIES`); Shark Fin berisi satu item, tautannya langsung ke halaman itemnya |
 | `/fine-seafood/<spesies>/` · `/packaging-plastic-solutions/<produk>/` | Halaman item (`LineItemPage`): kepala berwarna lini, strip fakta, Overview/Uses + Storage & packing, **Specification** (tabel), Samples & Quotations, slider item lain |
 Nama lini sejak 28 Nov 2026 = baris kecil slide hero beranda: **Natural Ingredients & Perfumery**
 (`/natural-ingredients-perfumery/`), **Fine Seafood** (`/fine-seafood/`), **Packaging & Plastic Solutions** (`/packaging-plastic-solutions/`);
@@ -488,6 +489,31 @@ Tahap 1 proyek vault `projects/Website for overseas buyers.md`:
 
 - **Tulisan bahan di News**: satu bahan per tulisan, pengetahuan umum bahan itu dan bentuk yang ada di katalog, tanpa angka dan tanpa cara kerja kami. Pertama: `benzoin-sumatra-from-tears-to-resinoid` (sumber FAO 2001 lewat catatan vault `learning/benzoin/`). `Article.link` (opsional) memasang satu tombol ke halaman bahannya di samping All News. Halaman berita kini punya `NewsArticle` dan `BreadcrumbList`.
 - **Also known as**: kolom baru di sheet Ingredients master Excel (`aka` di `catalog-data.json` dan `Material`), terisi untuk enam bahan inti. Tampil di strip fakta halaman bahan (dua kolom), ikut `alternateName` JSON-LD, `/llms.txt`, dan pencarian katalog ("korintje", "gum benjamin"). Bahan lain diisi di Excel lalu diekspor.
+
+## Kata kunci dan halaman kategori (31 Des 2026)
+
+Permintaan pemilik: pencarian "sea cucumber", "haisom", "teripang" dan barang lain memunculkan situs
+ini. Dasar teknis sudah ada (sitemap, robots, canonical, data terstruktur, Search Console); yang
+kurang kata yang diketik orang dan halaman untuk kata umum barangnya.
+
+- **Halaman kategori Fine Seafood** (`/fine-seafood/lobster/`, `sea-cucumber/`, `fish-maw/`,
+  `abalone/`). Dulu kategori hanya tab penyaring (`?cat=`, canonical-nya halaman lini), jadi tidak
+  ada halaman yang bisa muncul untuk "dried sea cucumber" atau "teripang". Naskahnya di `page` tiap
+  kategori (`seafood.ts`). `lineCategoryHref()` kini menuju halaman kategori; remah halaman item,
+  chip beranda, tombol tulisan News, dan alamat lama di `_redirects` ikut.
+- **Nama lain** (`aka` di `LineItem`, dari vault `seafood/species/*trade names.md`): tampil sebagai
+  "Also known as" di strip fakta, masuk `alternateName` JSON-LD, meta description, `/llms.txt`, dan
+  pencarian katalog ("haisom", "gondrong", "hupio"). `namesOf()` menggabung nama lokal dan `aka`.
+- **Judul dan deskripsi item hasil laut** (`lineItemTitles`, `lineItemDescription` di
+  `structured.ts`): bentuk + nama + nama dagang Indonesia + asal, mis. "Dried Spiky Sea Cucumber
+  (Teripang Duri)"; deskripsi memuat nama ilmiah dan tiga nama lain di kalimat pertama. Tetap paling
+  panjang 60 karakter dan tidak kembar.
+- **WebSite** JSON-LD di beranda (nama situs di hasil telusur).
+- **IndexNow** (`npm run indexnow`, `tools/indexnow.mjs`, kunci `public/<kunci>.txt`): memberi tahu
+  Bing, Yandex, Naver, dan Seznam alamat yang berubah. Dijalankan sesudah versi baru tayang. Google
+  tidak ikut IndexNow; Google membaca sitemap di Search Console.
+- Yang belum: halaman berbahasa Indonesia (orang yang mengetik "jual teripang kering" mendapat halaman
+  berbahasa Indonesia lebih dulu), Bing Webmaster Tools, Google Business Profile.
 
 ## Yang belum dikerjakan
 

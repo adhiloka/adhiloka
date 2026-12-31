@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { images } from '../../data/images';
-import { LINE_CATALOG, LINE_FACETS, facetOptions, lineItemHref, localOf, specOf, type LineItem, type LineKey } from '../../data/line-products';
+import { LINE_CATALOG, LINE_FACETS, facetOptions, lineItemHref, localOf, namesOf, specOf, type LineItem, type LineKey } from '../../data/line-products';
 import ComparePick from './ComparePick.astro';
 import CompareBar from './CompareBar.astro';
 import '../../styles/catalog-bar.css';
@@ -16,19 +16,24 @@ import '../../styles/catalog-bar.css';
  * tautan: nama, nama ilmiah (seafood) atau nama Indonesia (plastik), baris
  * hijau kapital (nama lokal / bahan), lalu dua baris deskripsi. Plastik punya
  * kotak "Compare" dan tabel perbandingan. Tanpa hitungan, tanpa "Discover →",
- * tanpa fade saat menyaring. `?cat=` memilih tab. */
+ * tanpa fade saat menyaring. `?cat=` memilih tab.
+ * `only` (31 Des 2026): halaman kategori memakai kartu yang sama untuk satu
+ * kategori saja, tanpa bilah cari, tab, dan laci filter. */
 interface Props {
   line: LineKey;
+  /** Hanya item kategori ini; bilah cari dan tab tidak dicetak. */
+  only?: string;
+  title?: string;
 }
-const { line } = Astro.props;
+const { line, only, title = 'Catalog' } = Astro.props;
 const { categories, compare } = LINE_CATALOG[line];
-const items = LINE_CATALOG[line].items as readonly LineItem[];
+const items = (LINE_CATALOG[line].items as readonly LineItem[]).filter((i) => !only || i.category === only);
 const facets = LINE_FACETS[line].map((f) => ({ ...f, options: facetOptions(line, f) }));
 /** Pasangan `norm` di scripts/catalog-filter.ts. */
 const norm = (s: string) =>
   s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.]/g, '').replace(/[^a-z0-9%]+/g, ' ').trim();
 const haystack = (i: LineItem) =>
-  norm([i.name, i.local, i.latin, i.note, categories.find((c) => c.key === i.category)?.label, ...i.spec.map((s) => s[1])].join(' '));
+  norm([i.name, i.local, ...namesOf(i), i.latin, i.note, categories.find((c) => c.key === i.category)?.label, ...i.spec.map((s) => s[1])].join(' '));
 const sub = (i: LineItem) => (line === 'seafood' ? i.latin : localOf(i));
 const tag = (i: LineItem) => (line === 'seafood' ? localOf(i) : specOf(i, 'Material'));
 const sugId = `${line}-suggest`;
@@ -38,13 +43,14 @@ const drawerId = `${line}-drawer`;
 <section
   class="sec lc"
   id="catalog"
-  data-catalog
-  data-facets={['cat', ...facets.map((f) => f.name)].join(' ')}
+  data-catalog={only ? undefined : ''}
+  data-facets={only ? undefined : ['cat', ...facets.map((f) => f.name)].join(' ')}
   data-compare-root={compare ? line : undefined}
 >
   <div class="wrap">
-    <h2 class="h2 lc__title" data-anim="title">Catalog</h2>
+    <h2 class="h2 lc__title" data-anim="title">{title}</h2>
 
+    {!only && (<Fragment>
     <form class="cat__form" data-cat-form role="search" aria-label="Search the catalog">
       <div class="cat__bar">
         <div class="cat__find" data-find>
@@ -134,6 +140,7 @@ const drawerId = `${line}-drawer`;
     </form>
 
     <ul class="cat__tags" data-cat-tags aria-label="Active filters" hidden></ul>
+    </Fragment>)}
 
     <ul class="lc__grid" data-filter-grid>
       {
@@ -162,7 +169,7 @@ const drawerId = `${line}-drawer`;
         ))
       }
     </ul>
-    <p class="cat__empty" data-cat-empty hidden>Nothing matches your search.</p>
+    {!only && <p class="cat__empty" data-cat-empty hidden>Nothing matches your search.</p>}
   </div>
 
   {

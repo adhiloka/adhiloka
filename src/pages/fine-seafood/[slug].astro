@@ -1,12 +1,19 @@
 ---
 import LineItemPage from '../../components/blocks/LineItemPage.astro';
-import { SEAFOOD_ITEMS } from '../../data/seafood';
-import type { LineItem } from '../../data/line-products';
+import LineCategoryPage from '../../components/blocks/LineCategoryPage.astro';
+import { SEAFOOD_CATEGORIES, SEAFOOD_ITEMS } from '../../data/seafood';
+import type { LineCategory, LineItem } from '../../data/line-products';
 
+/* Satu rute untuk halaman item (satu spesies) dan halaman kategori (kategori
+   yang punya `page` di SEAFOOD_CATEGORIES, 31 Des 2026). Kunci kategori dan
+   slug item tidak boleh sama. */
 export function getStaticPaths() {
-  return SEAFOOD_ITEMS.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+  return [
+    ...SEAFOOD_ITEMS.map((item) => ({ params: { slug: item.slug }, props: { item } })),
+    ...SEAFOOD_CATEGORIES.filter((c) => c.page).map((category) => ({ params: { slug: category.key }, props: { category } })),
+  ];
 }
-const { item } = Astro.props as { item: LineItem };
+const { item, category } = Astro.props as { item?: LineItem; category?: LineCategory };
 ---
 
-<LineItemPage item={item} />
+{category ? <LineCategoryPage line="seafood" category={category} /> : <LineItemPage item={item!} />}

@@ -13,7 +13,8 @@
     "photos": "node tools/photo-usage.mjs --report",
     "pdf:tds": "node tools/pdf/tds.mjs",
     "instagram": "node tools/instagram/sync.mjs",
-    "triptych": "node tools/triptych.mjs"
+    "triptych": "node tools/triptych.mjs",
+    "indexnow": "node tools/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

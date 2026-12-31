@@ -18,12 +18,73 @@ import type { LineCategory, LineItem } from './line-products';
  * Stichopus horrens (dulu "Stichopus spp."); lobster pasir hijau zaitun
  * sampai cokelat berbintik putih halus (dulu ditulis "pale, sandy shell"). */
 
+/* `page` = halaman kategori sendiri (/fine-seafood/<key>/, 31 Des 2026): halaman
+ * yang bisa ditemukan mesin pencari untuk kata umum barangnya beserta nama
+ * dagangnya (teripang, haisom, hupio). Nama dagang dari vault
+ * seafood/species/*trade names.md. Kategori berisi satu item (Shark Fin)
+ * tidak punya halaman kategori; tautannya langsung ke halaman itemnya. */
 export const SEAFOOD_CATEGORIES: LineCategory[] = [
-  { key: 'lobster', label: 'Lobster', body: 'Tropical spiny lobster, delivered live, prized for its colour and sweet, firm meat.' },
-  { key: 'sea-cucumber', label: 'Sea Cucumber', body: 'Dried sea cucumber for banquet dishes, soups and braises.' },
-  { key: 'fish-maw', label: 'Fish Maw', body: 'Sun-dried fish maw with a soft, silky texture once soaked.' },
+  {
+    key: 'lobster',
+    label: 'Lobster',
+    body: 'Tropical spiny lobster, delivered live, prized for its colour and sweet, firm meat.',
+    page: {
+      title: 'Live Lobster',
+      metaTitle: 'Live Spiny Lobster: Pearl, Sand, Bamboo & Batik',
+      description:
+        'Live tropical spiny lobster from Indonesia: pearl lobster (lobster mutiara), sand lobster (lobster pasir), bamboo lobster (lobster bambu) and batik lobster.',
+      heading: 'Mutiara, Pasir, Bambu and Batik',
+      paragraphs: [
+        'Tropical spiny lobster is udang karang in Indonesian, and each kind is named for its shell: lobster mutiara, pasir, bambu and batik. We supply them live, prized for their colour and sweet, firm meat.',
+      ],
+    },
+  },
+  {
+    key: 'sea-cucumber',
+    label: 'Sea Cucumber',
+    body: 'Dried sea cucumber for banquet dishes, soups and braises.',
+    page: {
+      title: 'Dried Sea Cucumber',
+      metaTitle: 'Dried Sea Cucumber (Teripang, Haisom), Indonesia',
+      description:
+        'Dried sea cucumber (teripang, haisom, 海參) from Indonesia: sandfish, golden sandfish, white teatfish, blackfish, stonefish, curryfish and spiky sea cucumber.',
+      heading: 'Known as Teripang and Haisom',
+      paragraphs: [
+        'Dried sea cucumber is teripang in Indonesian and haisom (海參) in Hokkien, and trades as trepang or bêche-de-mer. We supply sandfish, teatfish, curryfish and the other tropical kinds prized for banquet dishes, soups and braises.',
+      ],
+    },
+  },
+  {
+    key: 'fish-maw',
+    label: 'Fish Maw',
+    body: 'Sun-dried fish maw with a soft, silky texture once soaked.',
+    page: {
+      title: 'Dried Fish Maw',
+      metaTitle: 'Dried Fish Maw (Hupio, Gelembung Ikan), Indonesia',
+      description:
+        'Dried fish maw (hupio, 魚鰾, gelembung ikan) from Indonesia: croaker, barramundi and sea catfish maw, sun-dried whole.',
+      heading: 'Known as Hupio and Gelembung Ikan',
+      paragraphs: [
+        'Fish maw is the dried swim bladder of the fish, hupio (魚鰾) in Hokkien and gelembung ikan in Indonesian. We supply croaker, barramundi and sea catfish maw, sun-dried whole, with a soft, silky texture once soaked.',
+      ],
+    },
+  },
   { key: 'shark-fin', label: 'Shark Fin', body: 'Dried whole fin for celebration soups.' },
-  { key: 'abalone', label: 'Abalone', body: 'Dried abalone with a firm bite and deep, savoury flavour.' },
+  {
+    key: 'abalone',
+    label: 'Abalone',
+    body: 'Dried abalone with a firm bite and deep, savoury flavour.',
+    page: {
+      title: 'Dried Abalone',
+      metaTitle: 'Dried Abalone (Abalon Mata Tujuh), Indonesia',
+      description:
+        'Dried abalone from Indonesia: donkey’s ear abalone (Haliotis asinina, abalon mata tujuh) and Bali abalone (Haliotis squamata), dried whole.',
+      heading: 'Abalon, Dried Whole',
+      paragraphs: [
+        'Dried abalone, abalon in Indonesian, with a firm bite and deep, savoury flavour. We supply donkey’s ear abalone, known as abalon mata tujuh, and the rounder Bali abalone for slow braises and festive platters.',
+      ],
+    },
+  },
 ];
 
 const I = (i: Omit<LineItem, 'line'>): LineItem => ({ ...i, line: 'seafood' });
@@ -57,6 +118,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'pearl-lobster',
     name: 'Pearl Lobster',
     local: 'Lobster Mutiara',
+    aka: 'Ornate spiny lobster, tropical rock lobster, udang mutiara',
     latin: 'Panulirus ornatus',
     category: 'lobster',
     image: 'fs-pearl-lobster' as ImageKey,
@@ -70,6 +132,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'sand-lobster',
     name: 'Sand Lobster',
     local: 'Lobster Pasir',
+    aka: 'Scalloped spiny lobster, green lobster, lobster hijau pasir',
     latin: 'Panulirus homarus',
     category: 'lobster',
     image: 'fs-sand-lobster' as ImageKey,
@@ -83,6 +146,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'bamboo-lobster',
     name: 'Bamboo Lobster',
     local: 'Lobster Bambu',
+    aka: 'Painted spiny lobster, painted rock lobster',
     latin: 'Panulirus versicolor',
     category: 'lobster',
     image: 'fs-bamboo-lobster' as ImageKey,
@@ -96,6 +160,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'batik-lobster',
     name: 'Batik Lobster',
     local: 'Lobster Batik',
+    aka: 'Longlegged spiny lobster, udang batik',
     latin: 'Panulirus longipes',
     category: 'lobster',
     image: 'fs-batik-lobster' as ImageKey,
@@ -110,6 +175,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'sandfish-sea-cucumber',
     name: 'Sandfish Sea Cucumber',
     local: 'Teripang Gosok (Pasir)',
+    aka: 'Teripang putih, haisom gosok',
     latin: 'Holothuria scabra',
     category: 'sea-cucumber',
     image: 'fs-sc-sandfish' as ImageKey,
@@ -123,6 +189,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'golden-sandfish-sea-cucumber',
     name: 'Golden Sandfish Sea Cucumber',
     local: 'Teripang Emas',
+    aka: 'Teripang gosok, ugai, kimtoot',
     latin: 'Holothuria lessoni',
     category: 'sea-cucumber',
     image: 'fs-sc-golden' as ImageKey,
@@ -136,6 +203,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'white-teatfish-sea-cucumber',
     name: 'White Teatfish Sea Cucumber',
     local: 'Teripang Susu',
+    aka: 'Teripang susu putih, bissawa',
     latin: 'Holothuria fuscogilva',
     category: 'sea-cucumber',
     image: 'fs-sc-teatfish' as ImageKey,
@@ -149,6 +217,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'blackfish-sea-cucumber',
     name: 'Blackfish Sea Cucumber',
     local: 'Teripang Lotong',
+    aka: 'Hairy blackfish, teripang kapok',
     latin: 'Actinopyga miliaris',
     category: 'sea-cucumber',
     image: 'fs-sc-blackfish' as ImageKey,
@@ -162,6 +231,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'stonefish-sea-cucumber',
     name: 'Stonefish Sea Cucumber',
     local: 'Teripang Batu (Balibi)',
+    aka: 'Teripang kapok',
     latin: 'Actinopyga lecanora',
     category: 'sea-cucumber',
     image: 'fs-sc-stonefish' as ImageKey,
@@ -175,6 +245,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'curryfish-sea-cucumber',
     name: 'Curryfish Sea Cucumber',
     local: 'Teripang Gamat',
+    aka: 'Gamat emas',
     latin: 'Stichopus herrmanni',
     category: 'sea-cucumber',
     image: 'fs-sc-curryfish' as ImageKey,
@@ -188,6 +259,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'spiky-sea-cucumber',
     name: 'Spiky Sea Cucumber',
     local: 'Teripang Duri',
+    aka: 'Teripang gondrong, hoisom duri, gamat duri, dragonfish',
     latin: 'Stichopus horrens',
     category: 'sea-cucumber',
     image: 'fs-sea-cucumber' as ImageKey,
@@ -202,6 +274,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'croaker-fish-maw',
     name: 'Croaker Fish Maw',
     local: 'Gelembung Ikan Gulama',
+    aka: 'Hupio, black-spotted croaker maw',
     latin: 'Protonibea diacanthus',
     category: 'fish-maw',
     image: 'fs-fish-maw' as ImageKey,
@@ -215,6 +288,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'barramundi-fish-maw',
     name: 'Barramundi Fish Maw',
     local: 'Gelembung Ikan Kakap Putih',
+    aka: 'Hupio, Asian seabass maw',
     latin: 'Lates calcarifer',
     category: 'fish-maw',
     image: 'fs-fish-maw-barramundi' as ImageKey,
@@ -228,6 +302,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'catfish-fish-maw',
     name: 'Catfish Fish Maw',
     local: 'Gelembung Ikan Manyung',
+    aka: 'Hupio, sea catfish maw',
     latin: 'Netuma thalassina',
     category: 'fish-maw',
     image: 'fs-fish-maw-catfish' as ImageKey,
@@ -255,6 +330,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'donkeys-ear-abalone',
     name: 'Donkey’s Ear Abalone',
     local: 'Abalon',
+    aka: 'Abalon mata tujuh',
     latin: 'Haliotis asinina',
     category: 'abalone',
     image: 'fs-abalone' as ImageKey,
@@ -268,6 +344,7 @@ export const SEAFOOD_ITEMS: LineItem[] = [
     slug: 'bali-abalone',
     name: 'Bali Abalone',
     local: 'Abalon',
+    aka: 'Abalon Bali',
     latin: 'Haliotis squamata',
     category: 'abalone',
     image: 'fs-abalone-bali' as ImageKey,

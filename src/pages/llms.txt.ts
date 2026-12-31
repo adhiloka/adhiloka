@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE } from '../data/site';
 import { BUSINESSES } from '../data/businesses';
 import { MATERIALS, materialHref, productHref, productsOf } from '../data/materials';
-import { LINE_CATALOG, lineItemHref, type LineItem } from '../data/line-products';
+import { LINE_CATALOG, lineCategoryHref, lineItemHref, namesOf, type LineItem } from '../data/line-products';
 import { CATALOG_DOWNLOAD } from '../data/downloads';
 import { absUrl } from '../data/structured';
 import { tdsOf } from '../data/tds';
@@ -43,7 +43,11 @@ export const GET: APIRoute = () => {
   for (const key of ['seafood', 'packaging'] as const) {
     const biz = BUSINESSES.find((b) => b.key === key)!;
     lines.push(`## ${biz.name}`);
-    for (const i of LINE_CATALOG[key].items as readonly LineItem[]) lines.push(link(i.name, lineItemHref(i), i.note));
+    for (const c of LINE_CATALOG[key].categories) if (c.page) lines.push(link(c.page.title, lineCategoryHref(key, c.key), c.page.description));
+    for (const i of LINE_CATALOG[key].items as readonly LineItem[]) {
+      const names = namesOf(i);
+      lines.push(link(i.name, lineItemHref(i), [i.latin, i.note].filter(Boolean).join('. ') + (names.length ? ` Also known as: ${names.join(', ')}.` : '')));
+    }
     lines.push('');
   }
 

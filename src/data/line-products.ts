@@ -15,7 +15,11 @@ import { PACKAGING_ITEMS } from './packaging';
 export type LineKey = Exclude<BusinessKey, 'naturals'>;
 
 /** `image`: foto salah satu item kategori ini yang mewakilinya (tile beranda). Kosong = item pertama. */
-export type LineCategory = { key: string; label: string; body: string; image?: ImageKey };
+export type LineCategory = { key: string; label: string; body: string; image?: ImageKey; page?: CategoryPage };
+
+/** Naskah halaman kategori (/fine-seafood/<key>/): judul banner, judul tab,
+ *  deskripsi meta, lalu satu blok pembuka (judul + satu paragraf). */
+export type CategoryPage = { title: string; metaTitle: string; description: string; heading: string; paragraphs: string[]; focus?: string };
 
 export type LineItem = {
   line: LineKey;
@@ -23,6 +27,8 @@ export type LineItem = {
   name: string;
   /** Nama dagang Indonesia. */
   local?: string;
+  /** Nama lain yang dipakai pasar (nama FAO, nama dagang), dipisah koma. */
+  aka?: string;
   /** Nama ilmiah (seafood). Kosong = tidak dicetak. */
   latin?: string;
   /** Kelompok di katalog (seafood). Plastik tanpa kategori. */
@@ -45,15 +51,31 @@ export const LINE_CATALOG = {
 } as const;
 
 export const lineItemHref = (i: LineItem) => `${LINE_CATALOG[i.line].base}${i.slug}/`;
-/** Tab kategori di katalog halaman lini. */
-export const lineCategoryHref = (line: LineKey, cat: string) => `${LINE_CATALOG[line].base}?cat=${cat}#catalog`;
+export const lineItemsOf = (line: LineKey, cat: string) => (LINE_CATALOG[line].items as readonly LineItem[]).filter((i) => i.category === cat);
+export const categoryOf = (line: LineKey, cat: string) => LINE_CATALOG[line].categories.find((c) => c.key === cat);
+/** Alamat kategori: halaman kategorinya bila ada (31 Des 2026), halaman item
+ *  bila kategori itu hanya berisi satu item, selain itu tab di katalog lini. */
+export const lineCategoryHref = (line: LineKey, cat: string) => {
+  const base = LINE_CATALOG[line].base;
+  if (categoryOf(line, cat)?.page) return `${base}${cat}/`;
+  const items = lineItemsOf(line, cat);
+  return items.length === 1 ? lineItemHref(items[0]) : `${base}?cat=${cat}#catalog`;
+};
 export const categoryLabel = (line: LineKey, cat?: string) => !cat ? '' : LINE_CATALOG[line].categories.find((c) => c.key === cat)?.label ?? cat;
 export const categoryImage = (line: LineKey, cat: string): ImageKey =>
   LINE_CATALOG[line].categories.find((c) => c.key === cat)?.image ?? LINE_CATALOG[line].items.find((i) => i.category === cat)!.image;
-export const lineItemsOf = (line: LineKey, cat: string) => (LINE_CATALOG[line].items as readonly LineItem[]).filter((i) => i.category === cat);
 /** Semua item lini, untuk formulir kontak dan pencarian. */
 export const LINE_ITEMS = [...SEAFOOD_ITEMS, ...PACKAGING_ITEMS] as LineItem[];
 export const specOf = (i: LineItem, key: string) => i.spec.find(([k]) => k === key)?.[1];
+
+/** Semua nama lain satu item (nama lokal lalu `aka`), tanpa kembar: untuk
+ *  meta description, alternateName, llms.txt, dan pencarian katalog. */
+export const namesOf = (i: LineItem) => {
+  const local = (i.local ?? '').replace(/\)$/, '').split(' (');
+  const all = [...local.map((x, n) => (n && !/\s/.test(x) && /^Teripang /.test(local[0]) ? `Teripang ${x}` : x)), ...(i.aka ?? '').split(',')];
+  const seen = new Set([i.name.toLowerCase()]);
+  return all.map((x) => x.trim()).filter((x) => x && !seen.has(x.toLowerCase()) && !!seen.add(x.toLowerCase()));
+};
 
 /** Nama lokal item, hanya bila beda dari namanya (Lobster / Lobster tidak dicetak dua kali). */
 export const localOf = (i: { name: string; local?: string }) =>

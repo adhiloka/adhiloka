@@ -47,23 +47,23 @@ Tidak ada.
 | `footer-leaves` | daun muda hijau kekuningan disinari matahari, latar kabur (latar footer, ganti agroforest-canopy; pemilik 22 Nov 2026) | mendatar | `blok src/components/SiteFooter.astro · ICONS` | src/components/SiteFooter.astro:88 (blok ICONS) |
 | `fragrance-petal` |  | mendatar | `blok /perfumery/ · Contact Us` | src/pages/perfumery/index.astro:30 (blok Contact Us) |
 | `fragrance-resin` |  | tegak | `/ingredients/catalog/?family=Root` | src/data/materials.ts:175 (keluarga Root) |
-| `fs-abalone` | abalon kering bertumpuk (Abalone) | persegi | `/fine-seafood/?cat=abalone#catalog` | src/data/seafood.ts:260 (item Donkey’s Ear Abalone) |
-| `fs-abalone-bali` | cangkang abalon Bali, sisi luar dan dalam (Bali Abalone) | mendatar | `/fine-seafood/?cat=abalone#catalog` | src/data/seafood.ts:273 (item Bali Abalone) |
-| `fs-bamboo-lobster` | lobster bambu berantena putih di antara karang (Bamboo Lobster) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:88 (item Bamboo Lobster) |
-| `fs-batik-lobster` | lobster batik berbintik putih di akuarium (Batik Lobster) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:101 (item Batik Lobster) |
-| `fs-fish-maw` | satu fish maw kering, dipotong ke teksturnya seperti katalog PDF (Fish Maw) | persegi | `/fine-seafood/?cat=fish-maw#catalog` | src/data/seafood.ts:207 (item Croaker Fish Maw) |
-| `fs-fish-maw-barramundi` | fish maw kering berjajar di toko (Barramundi Fish Maw) | tegak | `/fine-seafood/?cat=fish-maw#catalog` | src/data/seafood.ts:220 (item Barramundi Fish Maw) |
-| `fs-fish-maw-catfish` | dua fish maw kering di rak pajang (Catfish Fish Maw) | mendatar | `/fine-seafood/?cat=fish-maw#catalog` | src/data/seafood.ts:233 (item Catfish Fish Maw) |
-| `fs-pearl-lobster` | lobster mutiara di papan kayu (Lobster; sampul katalog PDF) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:62 (item Pearl Lobster) |
-| `fs-sand-lobster` | lobster pasir pucat di akuarium berbatu (Sand Lobster) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:75 (item Sand Lobster) |
-| `fs-sc-blackfish` | teripang lotong hitam di pasir karang (Blackfish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:154 (item Blackfish Sea Cucumber) |
-| `fs-sc-curryfish` | teripang gamat di pasir (Curryfish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:180 (item Curryfish Sea Cucumber) |
-| `fs-sc-golden` | teripang cokelat keemasan di tangan, latar laut (Golden Sandfish; spesies di foto belum dipastikan, ganti bila ada foto H. lessoni yang layak) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:128 (item Golden Sandfish Sea Cucumber) |
-| `fs-sc-sandfish` | teripang pasir di dasar berpasir (Sandfish Sea Cucumber) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:115 (item Sandfish Sea Cucumber) |
-| `fs-sc-stonefish` | teripang batu berbercak jingga di tangan, latar karang (Stonefish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:167 (item Stonefish Sea Cucumber) |
-| `fs-sc-teatfish` | teripang susu di dasar karang (White Teatfish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:141 (item White Teatfish Sea Cucumber) |
-| `fs-sea-cucumber` | teripang duri kering, close-up (Sea Cucumber; sama dengan katalog PDF Marine Products, 28 Nov 2026) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:193 (item Spiky Sea Cucumber) |
-| `fs-shark-fin` | satu sirip hiu kering diperbesar seperti katalog PDF (Shark Fin) | tegak | `/fine-seafood/?cat=shark-fin#catalog` | src/data/seafood.ts:246 (item Shark Fin) |
+| `fs-abalone` | abalon kering bertumpuk (Abalone) | persegi | `/fine-seafood/?cat=abalone#catalog` | src/data/seafood.ts:336 (item Donkey’s Ear Abalone) |
+| `fs-abalone-bali` | cangkang abalon Bali, sisi luar dan dalam (Bali Abalone) | mendatar | `/fine-seafood/?cat=abalone#catalog` | src/data/seafood.ts:350 (item Bali Abalone) |
+| `fs-bamboo-lobster` | lobster bambu berantena putih di antara karang (Bamboo Lobster) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:152 (item Bamboo Lobster) |
+| `fs-batik-lobster` | lobster batik berbintik putih di akuarium (Batik Lobster) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:166 (item Batik Lobster) |
+| `fs-fish-maw` | satu fish maw kering, dipotong ke teksturnya seperti katalog PDF (Fish Maw) | persegi | `/fine-seafood/?cat=fish-maw#catalog` | src/data/seafood.ts:280 (item Croaker Fish Maw) |
+| `fs-fish-maw-barramundi` | fish maw kering berjajar di toko (Barramundi Fish Maw) | tegak | `/fine-seafood/?cat=fish-maw#catalog` | src/data/seafood.ts:294 (item Barramundi Fish Maw) |
+| `fs-fish-maw-catfish` | dua fish maw kering di rak pajang (Catfish Fish Maw) | mendatar | `/fine-seafood/?cat=fish-maw#catalog` | src/data/seafood.ts:308 (item Catfish Fish Maw) |
+| `fs-pearl-lobster` | lobster mutiara di papan kayu (Lobster; sampul katalog PDF) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:124 (item Pearl Lobster) |
+| `fs-sand-lobster` | lobster pasir pucat di akuarium berbatu (Sand Lobster) | mendatar | `/fine-seafood/?cat=lobster#catalog` | src/data/seafood.ts:138 (item Sand Lobster) |
+| `fs-sc-blackfish` | teripang lotong hitam di pasir karang (Blackfish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:223 (item Blackfish Sea Cucumber) |
+| `fs-sc-curryfish` | teripang gamat di pasir (Curryfish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:251 (item Curryfish Sea Cucumber) |
+| `fs-sc-golden` | teripang cokelat keemasan di tangan, latar laut (Golden Sandfish; spesies di foto belum dipastikan, ganti bila ada foto H. lessoni yang layak) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:195 (item Golden Sandfish Sea Cucumber) |
+| `fs-sc-sandfish` | teripang pasir di dasar berpasir (Sandfish Sea Cucumber) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:181 (item Sandfish Sea Cucumber) |
+| `fs-sc-stonefish` | teripang batu berbercak jingga di tangan, latar karang (Stonefish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:237 (item Stonefish Sea Cucumber) |
+| `fs-sc-teatfish` | teripang susu di dasar karang (White Teatfish) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:209 (item White Teatfish Sea Cucumber) |
+| `fs-sea-cucumber` | teripang duri kering, close-up (Sea Cucumber; sama dengan katalog PDF Marine Products, 28 Nov 2026) | mendatar | `/fine-seafood/?cat=sea-cucumber#catalog` | src/data/seafood.ts:265 (item Spiky Sea Cucumber) |
+| `fs-shark-fin` | satu sirip hiu kering diperbesar seperti katalog PDF (Shark Fin) | tegak | `/fine-seafood/?cat=shark-fin#catalog` | src/data/seafood.ts:321 (item Shark Fin) |
 | `ginger-fresh` | pile-of-fresh-ginger-in-close-up-photography-7543128.jpg | mendatar | `/ingredients/catalog/ginger/` | catalog-data.json (bahan Ginger) |
 | `grain-drying` | petani perempuan meratakan hasil panen yang dijemur (berita The Rhythm of the Harvest) | mendatar | `blok src/data/pages/media.ts · The Rhythm of the Harvest` | src/data/pages/media.ts:164 (blok The Rhythm of the Harvest) |
 | `green-hills-tea` | bukit kebun teh hijau di bawah langit cerah (penutup Sustainability) | mendatar | `blok /sustainability/ · Partner with Us` | src/pages/sustainability/index.astro:24 (blok Partner with Us) |

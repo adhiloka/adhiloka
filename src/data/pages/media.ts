@@ -213,7 +213,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'sea cucumber resting on white sand beside coral',
     image: 'story-sea-cucumber-seabed',
-    link: { label: 'Sea Cucumber', href: '/fine-seafood/?cat=sea-cucumber#catalog' },
+    link: { label: 'Sea Cucumber', href: '/fine-seafood/sea-cucumber/' },
   },
   {
     slug: 'spiny-lobster-pearl-sand-bamboo-batik',
@@ -230,7 +230,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'live spiny lobster with long antennae in a seawater tank',
     image: 'story-lobster-tank',
-    link: { label: 'Lobster', href: '/fine-seafood/?cat=lobster#catalog' },
+    link: { label: 'Lobster', href: '/fine-seafood/lobster/' },
   },
   {
     slug: 'what-is-fish-maw',
@@ -247,7 +247,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'sheets of fish maw in a golden broth with lotus seeds',
     image: 'story-fish-maw-soup',
-    link: { label: 'Fish Maw', href: '/fine-seafood/?cat=fish-maw#catalog' },
+    link: { label: 'Fish Maw', href: '/fine-seafood/fish-maw/' },
   },
   {
     slug: 'sea-cucumber-by-name',
@@ -265,7 +265,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'warty sea cucumber held in the hand above the sea',
     image: 'story-sea-cucumber-hand',
-    link: { label: 'Sea Cucumber', href: '/fine-seafood/?cat=sea-cucumber#catalog' },
+    link: { label: 'Sea Cucumber', href: '/fine-seafood/sea-cucumber/' },
   },
   {
     slug: 'dried-abalone-a-short-guide',
@@ -282,7 +282,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'whole braised abalone with bok choy and carrot on a white plate',
     image: 'story-abalone-braised',
-    link: { label: 'Abalone', href: '/fine-seafood/?cat=abalone#catalog' },
+    link: { label: 'Abalone', href: '/fine-seafood/abalone/' },
   },
   {
     slug: 'how-to-soak-dried-sea-cucumber',
@@ -299,7 +299,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'sea cucumber in clear broth in a lidded porcelain bowl',
     image: 'story-sea-cucumber-broth',
-    link: { label: 'Sea Cucumber', href: '/fine-seafood/?cat=sea-cucumber#catalog' },
+    link: { label: 'Sea Cucumber', href: '/fine-seafood/sea-cucumber/' },
   },
   {
     slug: 'signs-of-a-lively-lobster',
@@ -313,7 +313,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'live spiny lobster on the rocks of a seawater tank',
     image: 'story-lobster-rocks',
-    link: { label: 'Lobster', href: '/fine-seafood/?cat=lobster#catalog' },
+    link: { label: 'Lobster', href: '/fine-seafood/lobster/' },
   },
   {
     slug: 'pp-pet-or-ops-choosing-a-food-container',
@@ -362,7 +362,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'cooked spiny lobsters on a banana leaf with rice',
     image: 'story-lobster-banana-leaf',
-    link: { label: 'Lobster', href: '/fine-seafood/?cat=lobster#catalog' },
+    link: { label: 'Lobster', href: '/fine-seafood/lobster/' },
   },
   {
     slug: 'clear-bags-for-food-opp-zipper-vacuum',
@@ -394,7 +394,7 @@ export const NEWS: Article[] = [
     ],
     shot: 'sea cucumber in a golden sauce on a white plate at a banquet table',
     image: 'story-sea-cucumber-banquet',
-    link: { label: 'Sea Cucumber', href: '/fine-seafood/?cat=sea-cucumber#catalog' },
+    link: { label: 'Sea Cucumber', href: '/fine-seafood/sea-cucumber/' },
   },
 ];
 
