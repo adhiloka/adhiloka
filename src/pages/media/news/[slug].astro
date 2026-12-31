@@ -4,6 +4,7 @@ import PageBanner from '../../../components/blocks/PageBanner.astro';
 import CardSlider from '../../../components/blocks/CardSlider.astro';
 import { NEWS, byDate, formatDate, type Article } from '../../../data/pages/media';
 import { articleLd } from '../../../data/structured';
+import { langOf, tr } from '../../../i18n';
 
 /* Halaman rilis ala adani.com/newsroom/media-releases/…: banner setengah
  * layar berisi remah roti saja (`halfbanner press-release-banner`), lalu
@@ -13,7 +14,11 @@ export function getStaticPaths() {
   return NEWS.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 
-const { article } = Astro.props as { article: Article };
+const { article: source } = Astro.props as { article: Article };
+/* Versi Indonesia (src/i18n): judul, ringkasan, dan tiap paragraf diambil dari
+   kamus sebelum nama ilmiahnya dicetak miring; yang tidak ada di kamus tetap Inggris. */
+const lang = langOf(Astro.url);
+const article: Article = lang === 'id' ? { ...source, title: tr(source.title, lang), standfirst: tr(source.standfirst, lang), body: source.body.map((p) => tr(p, lang)) } : source;
 const others = [...NEWS].sort(byDate).filter((a) => a.slug !== article.slug);
 /* Nama ilmiah di naskah diapit *bintang* (media.ts) dan dicetak miring. */
 const parts = (p: string) => p.split(/(\*[^*]+\*)/).filter(Boolean).map((t) => (t.startsWith('*') ? { i: t.slice(1, -1) } : { t }));
@@ -29,7 +34,7 @@ const parts = (p: string) => p.split(/(\*[^*]+\*)/).filter(Boolean).map((t) => (
     { name: 'News & Stories', href: '/media/news/' },
     { name: article.title, href: `/media/news/${article.slug}/` },
   ]}
-  jsonLd={articleLd(article)}
+  jsonLd={{ ...articleLd(article), ...(lang === 'id' ? { url: new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString(), inLanguage: 'id' } : {}) }}
   inner
 >
   <PageBanner title={article.title} image={article.image} alt={article.shot} focus={article.focus} half />
@@ -39,7 +44,7 @@ const parts = (p: string) => p.split(/(\*[^*]+\*)/).filter(Boolean).map((t) => (
       <div class="art__head">
         <p class="art__meta">
           <span>{article.category}</span>
-          <time datetime={article.date}>{formatDate(article.date)}</time>
+          <time datetime={article.date}>{formatDate(article.date, lang)}</time>
         </p>
         <h1 class="art__title">{article.title}</h1>
         <p class="art__standfirst">{article.standfirst}</p>
@@ -64,7 +69,7 @@ const parts = (p: string) => p.split(/(\*[^*]+\*)/).filter(Boolean).map((t) => (
       image: a.image,
       shot: a.shot,
       tag: a.category,
-      meta: formatDate(a.date),
+      meta: formatDate(a.date, lang),
       datetime: a.date,
     }))}
     grey

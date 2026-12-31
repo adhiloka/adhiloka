@@ -1,4 +1,5 @@
 ---
+import { stripLang } from '../../i18n';
 import { businessOf } from '../../data/businesses';
 
 /* TIDAK DIPAKAI sejak 27 Nov 2026 (pemilik: terkesan dua menu bar; navigasi
@@ -10,7 +11,7 @@ import { businessOf } from '../../data/businesses';
  * adani.com. Tanpa label grup atau sub-menu (aturan menu 13 Nov 2026).
  * Tautan aktif = awalan jalur terpanjang; garis bawah bergradien seperti tab
  * katalog. Di layar sempit digeser mendatar. */
-const path = Astro.url.pathname;
+const path = stripLang(Astro.url);
 const biz = businessOf(path);
 const links = biz?.subnav ?? [];
 const plain = links.filter((l) => !l.href.includes('#'));

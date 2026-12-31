@@ -490,6 +490,48 @@ Tahap 1 proyek vault `projects/Website for overseas buyers.md`:
 - **Tulisan bahan di News**: satu bahan per tulisan, pengetahuan umum bahan itu dan bentuk yang ada di katalog, tanpa angka dan tanpa cara kerja kami. Pertama: `benzoin-sumatra-from-tears-to-resinoid` (sumber FAO 2001 lewat catatan vault `learning/benzoin/`). `Article.link` (opsional) memasang satu tombol ke halaman bahannya di samping All News. Halaman berita kini punya `NewsArticle` dan `BreadcrumbList`.
 - **Also known as**: kolom baru di sheet Ingredients master Excel (`aka` di `catalog-data.json` dan `Material`), terisi untuk enam bahan inti. Tampil di strip fakta halaman bahan (dua kolom), ikut `alternateName` JSON-LD, `/llms.txt`, dan pencarian katalog ("korintje", "gum benjamin"). Bahan lain diisi di Excel lalu diekspor.
 
+## Versi Indonesia: tombol ENG/IND dan /id/ (31 Des 2026)
+
+Pemilik: versi Indonesia lewat tombol bahasa, tidak dicampur di halaman Inggris; seluruh situs
+kecuali katalog di web dan PDF ("yang bentuknya memang sudah resmi dari Adhiloka"); yang diganti
+hanya naskah dan caption, "beberapa hal sebaiknya dibiarkan aja english". Keputusan vault
+`decisions/2026-12-31 Indonesian version behind language switch.md`. Rujukan: japfacomfeed.co.id
+(tombol EN/ID di header, alamat sendiri per bahasa, nama merek tidak diterjemahkan).
+
+- **Alamat.** Halaman Indonesia = kembaran halaman Inggris di bawah `/id/`, sisanya sama
+  (`/about/` ↔ `/id/about/`). Berkasnya pembungkus tipis di `src/pages/id/` yang dibuat
+  `tools/i18n/pages.mjs` (jalan di `npm run build`); **jangan disunting**, isi halaman tetap satu
+  sumber. Halaman baru otomatis punya kembaran, kecuali yang didaftar di `SKIP` skrip itu.
+- **Tanpa kembaran (tetap Inggris):** Ingredient Catalog, halaman bahan dan produk, halaman item
+  hasil laut dan kemasan, Legal, 404, katalog PDF dan TDS. Daftarnya di `hasId()`
+  (`src/i18n/index.ts`) dan `SKIP` (`tools/i18n/pages.mjs`); keduanya harus sejalan.
+- **Bahasa dibaca dari alamat**, bukan dari prop: `langOf(Astro.url)`. Komponen yang mencocokkan
+  jalur (menu aktif, remah, Explore More) memakai `stripLang(Astro.url)`, bukan `Astro.url.pathname`.
+- **Terjemahan = kamus** `src/i18n/id.ts`, kuncinya naskah Inggris persis seperti di `src/data/`.
+  `ID_HEAD`: judul tab dan meta description (`trHead` di `BaseLayout`). `ID_TEXT`: naskah isi.
+  `src/middleware.ts` mengganti **teks utuh satu elemen** di halaman `/id/` dan mengarahkan tautan
+  dalam ke `/id/` bila halamannya punya kembaran. Naskah yang tidak ada di kamus tampil Inggris.
+  Naskah yang dipecah tag (isi tulisan News dengan nama ilmiah miring) diterjemahkan di
+  halamannya dengan `tr()` sebelum dipecah (`media/news/[slug].astro`).
+- **Yang diterjemahkan:** paragraf dan caption semua halaman, judul, ringkasan, dan isi 19 tulisan
+  News, tanggal tulisan, judul tab dan meta description, serta judul banner dan judul blok empat
+  halaman kategori hasil laut (tempat kata "teripang", "haisom", "hupio" berada).
+  **Tetap Inggris:** menu, judul section, tombol, nama lini, judul hero dan kutipan beranda, nama
+  produk, kartu katalog, daftar varian kemasan, tabel, formulir, posting Instagram.
+- **Mesin pencari.** `<html lang>`, canonical ke dirinya, `hreflang` en / id / x-default di `<head>`
+  dan di sitemap (`i18n` di `astro.config.mjs`). Judul tab Indonesia tidak boleh sama dengan
+  judul Inggrisnya.
+- **Tombol bahasa** (`SiteHeader`): halaman dengan kembaran menuju kembarannya; halaman tanpa
+  kembaran menuju beranda Indonesia. Tautannya ber-`hreflang`, penanda supaya middleware tidak
+  mengubahnya.
+- **Memeriksa:** `npm run build`, lalu `node tools/i18n/check.mjs`: kunci basi (naskah Inggris
+  berubah, terjemahan tidak terpakai lagi), judul kembar atau lebih dari 60 huruf, paragraf yang
+  belum diterjemahkan. `node tools/i18n/extract.mjs --json <berkas>` mengeluarkan semua naskah
+  halaman Indonesia. Mengubah naskah Inggris berarti kuncinya di `id.ts` ikut diubah.
+- Halaman kategori hasil laut versi Inggris kembali Inggris murni (judul "Dried Sea Cucumber
+  (Bêche-de-Mer) from Indonesia"); nama dagang Indonesia ada di kembarannya dan di "Also known as"
+  halaman item, yang tidak punya kembaran.
+
 ## Kata kunci dan halaman kategori (31 Des 2026)
 
 Permintaan pemilik: pencarian "sea cucumber", "haisom", "teripang" dan barang lain memunculkan situs
@@ -512,10 +554,10 @@ kurang kata yang diketik orang dan halaman untuk kata umum barangnya.
 - **IndexNow** (`npm run indexnow`, `tools/indexnow.mjs`, kunci `public/<kunci>.txt`): memberi tahu
   Bing, Yandex, Naver, dan Seznam alamat yang berubah. Dijalankan sesudah versi baru tayang. Google
   tidak ikut IndexNow; Google membaca sitemap di Search Console.
-- Yang belum: halaman berbahasa Indonesia (orang yang mengetik "jual teripang kering" mendapat halaman
-  berbahasa Indonesia lebih dulu), Bing Webmaster Tools, Google Business Profile.
+- Yang belum: Bing Webmaster Tools, Google Business Profile. Halaman berbahasa Indonesia: lihat
+  "Versi Indonesia" di atas.
 
 ## Yang belum dikerjakan
 
-- **Dwibahasa.** Belum ada rute `/id/`.
+- **Bahasa ketiga.** Versi Indonesia sudah ada (`/id/`, 31 Des 2026); Mandarin dan Arab belum.
 - **Sertifikasi** (ISO 9001, IFRA, Halal, CITES, EUDR): belum ada yang bisa dicantumkan.

@@ -7,6 +7,7 @@ import SearchOverlay from '../components/SearchOverlay.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BackToTop from '../components/BackToTop.astro';
 import EnquiryBar from '../components/blocks/EnquiryBar.astro';
+import { ID_PREFIX, hasId, langOf, localHref, stripLang, trHead } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -25,11 +26,28 @@ interface Props {
   inner?: boolean;
 }
 
-const { title, description, active = Astro.url.pathname, ogImage, image, crumbs, jsonLd, inner = false } = Astro.props;
+/* Bahasa dibaca dari alamat (/id/… = Indonesia, lihat src/i18n). `path` =
+   jalur tanpa awalan bahasa, dipakai menu aktif dan pencocokan halaman. */
+const lang = langOf(Astro.url);
+const path = stripLang(Astro.url);
+const props = Astro.props;
+const { ogImage, image, crumbs, jsonLd, inner = false } = props;
+const active = props.active ?? path;
+const description = trHead(props.description, lang);
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
 // Pemisah "|" seperti judul tab Givaudan (keputusan pemilik 18 Okt 2026).
-const pageTitle = title === SITE.name ? `${SITE.legalName} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const home = props.title === SITE.name;
+const homeTitle = `${SITE.legalName} | ${SITE.tagline}`;
+const pageTitle = home ? trHead(homeTitle, lang) : `${trHead(props.title, lang)} | ${SITE.name}`;
+/* Kembaran bahasa: mesin pencari diberi tahu pasangan halaman ini. */
+const twins = hasId(path)
+  ? [
+      { hreflang: 'en', href: new URL(path, Astro.site ?? Astro.url.origin).toString() },
+      { hreflang: 'id', href: new URL(`${ID_PREFIX}${path}`, Astro.site ?? Astro.url.origin).toString() },
+      { hreflang: 'x-default', href: new URL(path, Astro.site ?? Astro.url.origin).toString() },
+    ]
+  : [];
 
 // Kartu bagikan: JPEG 1200×630 dihasilkan saat build.
 const og = await getImage({
@@ -69,8 +87,8 @@ const breadcrumb = crumbs?.length
       itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: c.name,
-        item: abs(c.href),
+        name: trHead(c.name, lang),
+        item: abs(localHref(c.href, lang)),
       })),
     }
   : null;
@@ -81,14 +99,14 @@ const entities = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map((
 /* Beranda: entitas WebSite, supaya mesin pencari memakai "Adhiloka" sebagai
    nama situs di hasil telusur (31 Des 2026). */
 const website =
-  Astro.url.pathname === '/'
-    ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: SITE.legalName, url: (Astro.site ?? Astro.url.origin).toString(), inLanguage: SITE.lang }
+  path === '/'
+    ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: SITE.legalName, url: canonical, inLanguage: lang }
     : null;
 const structured = [organization, website, breadcrumb, ...entities].filter(Boolean);
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -97,6 +115,7 @@ const structured = [organization, website, breadcrumb, ...entities].filter(Boole
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {twins.map((t) => <link rel="alternate" hreflang={t.hreflang} href={t.href} />)}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.legalName} />
@@ -104,7 +123,7 @@ const structured = [organization, website, breadcrumb, ...entities].filter(Boole
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : SITE.locale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />

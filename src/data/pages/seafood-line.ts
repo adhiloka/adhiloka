@@ -11,7 +11,7 @@ export const SEAFOOD_INTRO: PageIntro = {
   metaTitle: 'Fine Seafood: Lobster, Sea Cucumber & Fish Maw',
   lede: '',
   description:
-    'Live lobster and dried seafood from Indonesia: sea cucumber (teripang, haisom), fish maw (hupio), shark fin and abalone.',
+    'Live lobster and dried delicacies of the sea from Indonesia: sea cucumber, fish maw, shark fin and abalone.',
   image: 'line-seafood',
   focus: '55% 55%',
   caption: 'live pearl lobsters close up in a seawater tank',

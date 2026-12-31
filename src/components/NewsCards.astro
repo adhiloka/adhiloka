@@ -3,6 +3,7 @@ import { altText } from '../data/alt';
 import { Image } from 'astro:assets';
 import { images } from '../data/images';
 import { formatDate, type Article } from '../data/pages/media';
+import { langOf, stripLang } from '../i18n';
 
 /* Kartu berita ala "LATEST NEWS" adani.com: foto dengan label kategori di
  * kiri bawahnya, tanggal abu 16 px, judul 20 px. Dipakai beranda (tiga
@@ -20,6 +21,7 @@ interface Props {
 }
 const { articles, title, viewAll, grey = false, filterable = false, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
+const lang = langOf(Astro.url);
 ---
 
 {
@@ -27,7 +29,7 @@ const H = headingLevel;
     <section class:list={['sec', { 'sec--grey': grey }]}>
       <div class="wrap">
         <div class="head-row">
-          <h2 class="h2" data-anim={Astro.url.pathname === '/' ? undefined : 'title'}>{title}</h2>
+          <h2 class="h2" data-anim={stripLang(Astro.url) === '/' ? undefined : 'title'}>{title}</h2>
           {viewAll && (
             <a class="btn" href={viewAll} data-anim="title"><span class="btn__label">View All</span></a>
           )}
@@ -40,7 +42,7 @@ const H = headingLevel;
                   {a.image ? <Image quality={70} src={images[a.image]} alt={altText(a.shot, a.title)} widths={[400, 720]} sizes="(max-width: 767px) 85vw, 28vw" loading="lazy" /> : <span class="plate">{a.shot}</span>}
                   <span class="news__cat">{a.category}</span>
                 </span>
-                <time class="news__date" datetime={a.date}>{formatDate(a.date)}</time>
+                <time class="news__date" datetime={a.date}>{formatDate(a.date, lang)}</time>
                 <H class="news__title">{a.title}</H>
               </a>
             </li>
@@ -64,7 +66,7 @@ const H = headingLevel;
               {a.image ? <Image quality={70} src={images[a.image]} alt={altText(a.shot, a.title)} widths={[400, 720]} sizes="(max-width: 767px) 90vw, 28vw" loading="lazy" /> : <span class="plate">{a.shot}</span>}
               <span class="news__cat">{a.category}</span>
             </span>
-            <time class="news__date" datetime={a.date}>{formatDate(a.date)}</time>
+            <time class="news__date" datetime={a.date}>{formatDate(a.date, lang)}</time>
             <H class="news__title">{a.title}</H>
           </a>
         </li>

@@ -19,10 +19,12 @@ import type { LineCategory, LineItem } from './line-products';
  * sampai cokelat berbintik putih halus (dulu ditulis "pale, sandy shell"). */
 
 /* `page` = halaman kategori sendiri (/fine-seafood/<key>/, 31 Des 2026): halaman
- * yang bisa ditemukan mesin pencari untuk kata umum barangnya beserta nama
- * dagangnya (teripang, haisom, hupio). Nama dagang dari vault
- * seafood/species/*trade names.md. Kategori berisi satu item (Shark Fin)
- * tidak punya halaman kategori; tautannya langsung ke halaman itemnya. */
+ * yang bisa ditemukan mesin pencari untuk kata umum barangnya. Naskah di sini
+ * Inggris murni (pemilik, 31 Des 2026: bahasa tidak digabung); nama dagang
+ * Indonesia (teripang, haisom, hupio) ada di kembaran Indonesianya, lewat
+ * kamus src/i18n/id.ts, dan di "Also known as" halaman item. Kategori berisi
+ * satu item (Shark Fin) tidak punya halaman kategori; tautannya langsung ke
+ * halaman itemnya. */
 export const SEAFOOD_CATEGORIES: LineCategory[] = [
   {
     key: 'lobster',
@@ -32,10 +34,10 @@ export const SEAFOOD_CATEGORIES: LineCategory[] = [
       title: 'Live Lobster',
       metaTitle: 'Live Spiny Lobster: Pearl, Sand, Bamboo & Batik',
       description:
-        'Live tropical spiny lobster from Indonesia: pearl lobster (lobster mutiara), sand lobster (lobster pasir), bamboo lobster (lobster bambu) and batik lobster.',
-      heading: 'Mutiara, Pasir, Bambu and Batik',
+        'Live tropical spiny lobster from Indonesia: pearl lobster, sand lobster, bamboo lobster and batik lobster, supplied live.',
+      heading: 'Tropical Spiny Lobster, Live',
       paragraphs: [
-        'Tropical spiny lobster is udang karang in Indonesian, and each kind is named for its shell: lobster mutiara, pasir, bambu and batik. We supply them live, prized for their colour and sweet, firm meat.',
+        'Tropical spiny lobster in four kinds, each named for its shell: pearl, sand, bamboo and batik. We supply them live, prized for their colour and sweet, firm meat.',
       ],
     },
   },
@@ -45,12 +47,12 @@ export const SEAFOOD_CATEGORIES: LineCategory[] = [
     body: 'Dried sea cucumber for banquet dishes, soups and braises.',
     page: {
       title: 'Dried Sea Cucumber',
-      metaTitle: 'Dried Sea Cucumber (Teripang, Haisom), Indonesia',
+      metaTitle: 'Dried Sea Cucumber (Bêche-de-Mer) from Indonesia',
       description:
-        'Dried sea cucumber (teripang, haisom, 海參) from Indonesia: sandfish, golden sandfish, white teatfish, blackfish, stonefish, curryfish and spiky sea cucumber.',
-      heading: 'Known as Teripang and Haisom',
+        'Dried sea cucumber (bêche-de-mer, trepang) from Indonesia: sandfish, golden sandfish, white teatfish, blackfish, stonefish, curryfish and spiky sea cucumber.',
+      heading: 'Dried for the Banquet Table',
       paragraphs: [
-        'Dried sea cucumber is teripang in Indonesian and haisom (海參) in Hokkien, and trades as trepang or bêche-de-mer. We supply sandfish, teatfish, curryfish and the other tropical kinds prized for banquet dishes, soups and braises.',
+        'Dried sea cucumber, known in the trade as trepang or bêche-de-mer. We supply sandfish, teatfish, curryfish and the other tropical kinds prized for banquet dishes, soups and braises.',
       ],
     },
   },
@@ -60,12 +62,12 @@ export const SEAFOOD_CATEGORIES: LineCategory[] = [
     body: 'Sun-dried fish maw with a soft, silky texture once soaked.',
     page: {
       title: 'Dried Fish Maw',
-      metaTitle: 'Dried Fish Maw (Hupio, Gelembung Ikan), Indonesia',
+      metaTitle: 'Dried Fish Maw, Indonesia: Croaker & Barramundi',
       description:
-        'Dried fish maw (hupio, 魚鰾, gelembung ikan) from Indonesia: croaker, barramundi and sea catfish maw, sun-dried whole.',
-      heading: 'Known as Hupio and Gelembung Ikan',
+        'Dried fish maw from Indonesia: croaker, barramundi and sea catfish maw, sun-dried whole.',
+      heading: 'Sun-Dried, Soft and Silky',
       paragraphs: [
-        'Fish maw is the dried swim bladder of the fish, hupio (魚鰾) in Hokkien and gelembung ikan in Indonesian. We supply croaker, barramundi and sea catfish maw, sun-dried whole, with a soft, silky texture once soaked.',
+        'Fish maw is the dried swim bladder of the fish. We supply croaker, barramundi and sea catfish maw, sun-dried whole, with a soft, silky texture once soaked.',
       ],
     },
   },
@@ -76,12 +78,12 @@ export const SEAFOOD_CATEGORIES: LineCategory[] = [
     body: 'Dried abalone with a firm bite and deep, savoury flavour.',
     page: {
       title: 'Dried Abalone',
-      metaTitle: 'Dried Abalone (Abalon Mata Tujuh), Indonesia',
+      metaTitle: 'Dried Abalone, Indonesia: Donkey’s Ear & Bali',
       description:
-        'Dried abalone from Indonesia: donkey’s ear abalone (Haliotis asinina, abalon mata tujuh) and Bali abalone (Haliotis squamata), dried whole.',
-      heading: 'Abalon, Dried Whole',
+        'Dried abalone from Indonesia: donkey’s ear abalone (Haliotis asinina) and Bali abalone (Haliotis squamata), dried whole.',
+      heading: 'Dried Whole, Braised Slow',
       paragraphs: [
-        'Dried abalone, abalon in Indonesian, with a firm bite and deep, savoury flavour. We supply donkey’s ear abalone, known as abalon mata tujuh, and the rounder Bali abalone for slow braises and festive platters.',
+        'Dried abalone with a firm bite and deep, savoury flavour. We supply donkey’s ear abalone and the rounder Bali abalone for slow braises and festive platters.',
       ],
     },
   },

@@ -5,12 +5,14 @@ import CardSlider from '../../components/blocks/CardSlider.astro';
 import CardGrid from '../../components/blocks/CardGrid.astro';
 import PressContact from '../../components/blocks/PressContact.astro';
 import { MEDIA_INTRO, MEDIA_CARDS, NEWS, byDate, formatDate } from '../../data/pages/media';
+import { langOf } from '../../i18n';
 
 /* Hub Media ala adani.com/newsroom: News berupa slider tiga kartu bertanggal,
  * lalu kartu Media Centre dan kontak pers. Judul banner "Media" sama dengan
  * menunya (dulu "Newsroom"); promosi Media Kit dilepas bersama logo di Media
  * Resources (pemilik, 15 Nov 2026). */
 const releases = [...NEWS].sort(byDate);
+const lang = langOf(Astro.url);
 ---
 
 <PageLayout intro={MEDIA_INTRO} bannerTitle="Media">
@@ -23,7 +25,7 @@ const releases = [...NEWS].sort(byDate);
       image: a.image,
       shot: a.shot,
       tag: a.category,
-      meta: formatDate(a.date),
+      meta: formatDate(a.date, lang),
       datetime: a.date,
     }))}
   />

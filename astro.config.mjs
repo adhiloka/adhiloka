@@ -13,7 +13,15 @@ export default defineConfig({
 
   // Toolbar dev Astro menutupi kontrol slider hero di kanan bawah.
   devToolbar: { enabled: false },
-  integrations: [sitemap({ filter: (page) => !page.includes('/under-construction/') }), reviewComments()],
+  // Sitemap memasangkan halaman Inggris dengan kembaran Indonesianya (/id/…)
+  // lewat xhtml:link hreflang (31 Des 2026, lihat src/i18n).
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/under-construction/'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', id: 'id' } },
+    }),
+    reviewComments(),
+  ],
 
   // Tiga rute lama dari susunan menu sebelumnya. Tautan luar dan hasil telusur
   // masih menunjuk ke sini, jadi mereka diarahkan, bukan dibiarkan jadi 404.

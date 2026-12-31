@@ -1,4 +1,5 @@
 ---
+import { stripLang } from '../../i18n';
 import CardGrid from './CardGrid.astro';
 import CardSlider from './CardSlider.astro';
 import { ABOUT_CARDS, ABOUT_MORE } from '../../data/pages/about';
@@ -21,7 +22,7 @@ const SECTIONS: Record<string, LinkCard[]> = {
   '/media/': MEDIA_CARDS,
   '/contact/': CONNECT_CARDS,
 };
-const path = Astro.url.pathname;
+const path = stripLang(Astro.url);
 const section = `/${path.split('/').filter(Boolean)[0]}/`;
 const cards = (SECTIONS[section] ?? []).filter((c) => c.href !== path);
 

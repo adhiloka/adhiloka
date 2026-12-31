@@ -401,8 +401,8 @@ export const NEWS: Article[] = [
 /* Terbaru dulu; tanggal sama: urutan larik dipertahankan (sort stabil). */
 export const byDate = (a: Article, b: Article) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
 
-export const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+export const formatDate = (iso: string, lang: 'en' | 'id' = 'en') =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

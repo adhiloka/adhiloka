@@ -3,6 +3,7 @@ import { altText } from '../data/alt';
 import { Image } from 'astro:assets';
 import { MENU } from '../data/menu';
 import { getImageFor } from '../data/images';
+import { hasId, langOf, localHref, stripLang } from '../i18n';
 
 /* Header ala adani.com: tetap di atas, putih 70 % dengan blur, lockup di kiri
  * dan menu kapital di kanan. Mega-menu desktop terbuka saat hover (≥1027 px),
@@ -29,7 +30,13 @@ interface Props {
 const { active } = Astro.props;
 
 const isActive = (href: string, match: string[] = []) => active === href || active.startsWith(href) || match.some((m) => active.startsWith(m));
-const path = Astro.url.pathname;
+const path = stripLang(Astro.url);
+/* Tombol bahasa (pemilik, 31 Des 2026): halaman yang punya kembaran menuju
+   kembarannya; halaman tanpa kembaran (katalog, Legal) menuju beranda
+   Indonesia. `hreflang` menandai tautan ini supaya middleware tidak mengubahnya. */
+const lang = langOf(Astro.url);
+const enHref = path;
+const idHref = localHref(hasId(path) ? path : '/', 'id');
 ---
 
 <header class="hdr" data-header>
@@ -142,8 +149,13 @@ const path = Astro.url.pathname;
             </div>
           </div>
         </li>
-        {/* Pemilih bahasa ENG/IND dilepas 10 Nov 2026: belum ada rute /id/, jadi
-            tautannya kosong. Gayanya (.lang) masih ada di bawah untuk nanti. */}
+        <li class="hdr__item hdr__item--lang" data-item>
+          <a class="hdr__link has-child" href={lang === 'id' ? idHref : enHref} hreflang={lang} data-top>{lang === 'id' ? 'IND' : 'ENG'}</a>
+          <div class="lang" data-mega>
+            <a href={enHref} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>ENG</a>
+            <a href={idHref} hreflang="id" lang="id" aria-current={lang === 'id' ? 'true' : undefined}>IND</a>
+          </div>
+        </li>
         <li class="hdr__item hdr__item--search">
           <button class="hdr__icon" type="button" data-search-open aria-label="Search">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
